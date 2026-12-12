@@ -7,7 +7,7 @@
 Открывает сборки Mod Organizer 2 как есть — и умеет больше.</p>
 
 <p align="center">
-  <a href="#русский">Русский</a> · <a href="#english">English</a> · <a href="https://boosty.to/doryx">Поддержать автора на Boosty</a>
+  <a href="https://github.com/Dorogix/DXMod/releases/latest">Скачать</a> · <a href="https://www.nexusmods.com/skyrimspecialedition/mods/202963">Nexus Mods</a> · <a href="https://dorogix.github.io">Сайт</a> · <a href="#русский">Русский</a> · <a href="#english">English</a> · <a href="https://boosty.to/doryx">Поддержать автора на Boosty</a>
 </p>
 
 > Репозиторий: https://github.com/Dorogix/DXMod
@@ -63,7 +63,7 @@ DXMod — менеджер модов для Skyrim SE / AE от DoryX. Он о�
 
 ### Установка
 
-1. Скачайте `DXMod-Setup-0.1.0.exe` (≈ 28,5 МБ) со страницы выпуска.
+1. Скачайте `DXMod-Setup-0.1.0.exe` (≈ 28,6 МБ) со [страницы выпуска на GitHub](https://github.com/Dorogix/DXMod/releases/latest) или с [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/202963).
 2. Запустите. У программы пока нет цифровой подписи, поэтому Windows SmartScreen может показать «Windows защитила ваш компьютер» / «Неизвестный издатель». Нажмите **«Подробнее» → «Выполнить в любом случае»**.
 3. Выберите папку. По умолчанию это `D:\Program Files\DXMod`, если в компьютере есть диск D:, иначе `%LOCALAPPDATA%\Programs\DXMod`. Настройки и кэш окна хранятся рядом с программой, в `dxmod-data`.
 4. Отметьте ярлыки и нажмите «Установить».
@@ -139,7 +139,7 @@ DXMod бесплатен для всех. Если программа вам п�
 - Skyrim SE / AE (`SkyrimSE.exe`). Steam is tested; GOG is supported in code but untested. VR and LE are not supported.
 - A Nexus API key for downloads. Fully automatic downloads need Nexus Premium (a Nexus rule).
 
-**Install:** run `DXMod-Setup-0.1.0.exe`. The exe is not code-signed yet, so SmartScreen may warn: click "More info" → "Run anyway". The default folder is `D:\Program Files\DXMod` (or `%LOCALAPPDATA%\Programs\DXMod`). To uninstall, use Settings → Apps; your game builds and mods are never touched.
+**Install:** download `DXMod-Setup-0.1.0.exe` from [GitHub releases](https://github.com/Dorogix/DXMod/releases/latest) or [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/202963) and run it. The exe is not code-signed yet, so SmartScreen may warn: click "More info" → "Run anyway". The default folder is `D:\Program Files\DXMod` (or `%LOCALAPPDATA%\Programs\DXMod`). To uninstall, use Settings → Apps; your game builds and mods are never touched.
 
 **Build from source:** Rust (MSVC), Node.js, Python 3.8+, Git Bash. Put usvfs 0.5.6.1 into `vendor/usvfs/0.5.6.1/` (see `vendor/usvfs/README.md`), then run `bash tools/package-release.sh` and `bash tools/package-setup.sh`.
 
