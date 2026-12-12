@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["app/src-tauri", "installer", "crates/doryx-dedup", "crates/doryx-core", "crates/doryx-vfs", "crates/doryx-launch", "crates/doryx-unrar", "crates/doryx-sort", "crates/doryx-install", "crates/doryx-insight", "crates/doryx-nexus"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# Faster debug builds while keeping dependencies optimised (big lists must stay smooth in dev too)
+[profile.dev.package."*"]
+opt-level = 2

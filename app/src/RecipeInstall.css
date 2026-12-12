@@ -1,0 +1,561 @@
+/* «Рецепты» D1 «План установки» (RecipeInstall.tsx): the look comes from RecipeExport.css (rex-). */
+
+.rin-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rin-root *,
+.rin-root *::before,
+.rin-root *::after {
+  box-sizing: border-box;
+}
+
+.rin-root .rex-card,
+.rin-root .rex-warnings,
+.rin-root .rex-error-card,
+.rin-root .rex-export-progress {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rin-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 230px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.rin-empty-card h3 {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.rin-empty-card p {
+  max-width: 440px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rin-recipe,
+.rin-profile-card,
+.rin-list-card {
+  min-width: 0;
+  padding: 14px;
+}
+
+.rin-summary-card {
+  min-width: 0;
+}
+
+.rin-recipe-heading,
+.rin-profile-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rin-recipe-title {
+  min-width: 0;
+}
+
+.rin-recipe-title h2 {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.rin-recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rin-adult {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.rin-file-path {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rin-readme {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.rin-readme summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rin-readme__body {
+  max-height: 220px;
+  margin-top: 9px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.rin-profile-heading {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rin-profile-heading label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rin-profile-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.rin-profile-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.rin-profile-problem {
+  margin-top: 7px;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-field-caption {
+  margin-top: 7px;
+  line-height: 1.45;
+}
+
+.rin-root .rex-updating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.rin-progress {
+  padding: 12px 14px;
+}
+
+.rin-root .rex-export-progress__heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-progress__label {
+  font-size: 12px;
+}
+
+.rin-root .rex-warning {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rin-summary-heading {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.rin-root .rex-decision-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rin-root .rex-decision-chip {
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rin-root .rex-decision-chip__name {
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rin-chip-active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.rin-root .rex-summary__bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.rin-root .rex-summary-stat {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-summary-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rin-root .rex-summary-stat strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.rin-root .rex-summary-stat--warning strong {
+  color: var(--danger);
+}
+
+.rin-root .rex-warnings__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rin-root .rex-list-toolbar {
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rin-root .rex-list-toolbar__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rin-list-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.rin-root .rex-list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rin-root .rin-filter {
+  max-width: 100%;
+  min-width: 145px;
+  font-size: 12px;
+}
+
+.rin-root .rin-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 150px;
+  max-width: 100%;
+}
+
+.rin-search-wrap input {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.rin-search-wrap input::placeholder {
+  color: var(--muted);
+}
+
+.rin-root .rex-mod-list {
+  min-width: 0;
+}
+
+.rin-root .rex-mod-row {
+  min-width: 0;
+}
+
+.rin-root .rex-mod-row__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rin-row-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-mod-row__name {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.rin-name-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.rin-name-button:hover {
+  text-decoration: underline;
+}
+
+.rin-root .rex-mod-row__meta,
+.rin-root .rex-nexus-meta,
+.rin-root .rex-mod-row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.rin-row-note {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-nexus-meta {
+  align-items: center;
+  margin-top: 5px;
+}
+
+.rin-root .rex-nexus-meta .rex-text-button,
+.rin-row-link .rex-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.rin-root .rex-mod-row__badges {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.rin-row-link {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.rin-link-error {
+  margin-top: 4px;
+  color: var(--danger);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-mod-row__notes {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-mod-row__decision {
+  min-width: 0;
+  max-width: 160px;
+  justify-self: end;
+}
+
+.rin-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.rin-action svg {
+  flex: 0 0 auto;
+}
+
+.rin-action--have {
+  color: var(--good);
+}
+
+.rin-action--install,
+.rin-action--bundled {
+  color: var(--accent);
+}
+
+.rin-action--download,
+.rin-action--choose,
+.rin-action--manual {
+  color: color-mix(in srgb, #d69a32 72%, var(--text));
+}
+
+.rin-action--missing {
+  color: var(--danger);
+}
+
+.rin-action--generate,
+.rin-action--game,
+.rin-action--dxmod,
+.rin-action--separator {
+  color: var(--muted);
+}
+
+.rin-separator {
+  padding: 9px 2px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rin-root .rex-empty-state {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rin-more {
+  margin: 12px auto 0;
+}
+
+.rin-install-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 8px;
+}
+
+.rin-install-button {
+  min-width: 180px;
+}
+
+.rin-install-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rin-install-footer .rex-info-note {
+  max-width: 100%;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .rin-recipe-heading {
+    flex-direction: column;
+  }
+
+  .rin-root .rex-summary__bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rin-root .rex-list-toolbar {
+    flex-direction: column;
+  }
+
+  .rin-root .rex-list-filters {
+    width: 100%;
+  }
+
+  .rin-root .rin-filter,
+  .rin-root .rin-search-wrap {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .rin-root .rex-mod-row__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .rin-root .rex-mod-row__decision {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .rin-action {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rin-root *,
+  .rin-root *::before,
+  .rin-root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.rin-row-instructions{margin-top:6px;font-size:12px;line-height:1.5;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.rin-collection,.rir-collection{padding:12px 14px;font-size:12px;line-height:1.5}.rin-collection__heading{font-weight:700;font-size:13px;margin-bottom:4px}.rin-collection ul,.rir-collection ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px}.rin-collection__optional{color:var(--muted)}.rir-collection__failed{color:var(--danger)}
+.rin-collection__tweaks{margin:3px 0 0;padding-left:16px;display:grid;gap:2px}

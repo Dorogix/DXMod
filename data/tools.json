@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "checked": "2026-11-15",
+  "about": "Built-in tools of DXMod (FEATURES step 9). Facts come from the official pages and the tools' source code listed in `sources` of each tool; a value marked in `unverified` was not confirmed and DXMod does not depend on it. Placeholders in argument formats: {data} = the build's game Data folder (Stock Game\\Data), {game} = the game folder (Stock Game), {out} = DXMod's output folder for tools that must not write into the virtual Data. Delphi tools (xEdit, xLODGen, TexGen, DynDOLOD) read quotes without backslash escapes, so `-D:\"...\\Data\\\"` is safe for them; .NET tools (Pandora) get paths without a trailing backslash.",
+  "tools": [
+    {
+      "id": "xedit",
+      "name": "SSEEdit",
+      "purpose": "Просмотр и правка плагинов, поиск конфликтов, патчи",
+      "defaultTitle": "SSEEdit",
+      "exe": ["SSEEdit64.exe", "SSEEdit.exe", "xEdit64.exe", "xEdit.exe"],
+      "notArgs": ["-qac", "-quickautoclean", "-lodgen"],
+      "version": ["folder", "pe", "log"],
+      "logFiles": ["SSEEdit_log.txt"],
+      "gameArg": { "arg": "-sse", "unlessExeContains": "sse" },
+      "dataArg": { "prefix": "-D:", "format": "-D:\"{data}\\\"" },
+      "outputKind": "vfs",
+      "suggestedOutput": "xEdit Output",
+      "outputMatch": ["xedit output", "sseedit output", "xedit_output", "sseedit_output"],
+      "download": {
+        "site": "github",
+        "url": "https://github.com/TES5Edit/TES5Edit/releases/latest",
+        "githubRepo": "TES5Edit/TES5Edit",
+        "tagPrefix": "xedit-",
+        "assets": [{ "glob": "xEdit.*.7z", "exclude": ["*EXPERIMENTAL*"] }],
+        "nexusModId": 164,
+        "installAs": "tool",
+        "folder": "xEdit"
+      },
+      "requires": [],
+      "sources": [
+        "https://github.com/TES5Edit/TES5Edit/releases/latest",
+        "https://github.com/TES5Edit/TES5Edit/blob/xedit-4.1.5f/xEdit/xeInit.pas",
+        "https://tes5edit.github.io/docs/2-overview.html",
+        "https://www.nexusmods.com/skyrimspecialedition/mods/164"
+      ],
+      "facts": [
+        "Data folder order in xeInit.pas (4.1.5f): -D:<path>, then a folder with SkyrimSE.exe + Data above the working directory or the exe, then the Steam install by app id, then the registry 'Installed Path'. With a Steam copy on another drive the Steam or registry copy is found unless -D: is given.",
+        "Game mode comes from a switch (-sse) or from the exe name (SSEEdit*.exe); xEdit64.exe needs -sse.",
+        "The docs ask for a trailing backslash on path switches; xeInit adds one when it is missing.",
+        "GitHub release 4.1.5f ships xEdit.4.1.5f.7z (31 345 110 bytes); the Nexus page 164 carries the SSE-named build."
+      ],
+      "unverified": ["the exact file names inside xEdit.4.1.5f.7z (not downloaded)"]
+    },
+    {
+      "id": "xedit-autoclean",
+      "name": "SSEEdit Quick Auto Clean",
+      "purpose": "Быстрая чистка плагина: ITM, UDR и ссылки навигации",
+      "defaultTitle": "SSEEditQuickAutoClean",
+      "exe": ["SSEEditQuickAutoClean.exe"],
+      "withArgs": ["-qac", "-quickautoclean"],
+      "fallback": { "tool": "xedit", "addArgs": "-qac" },
+      "version": ["folder", "pe", "log"],
+      "logFiles": ["SSEEditQuickAutoClean_log.txt", "SSEEdit_log.txt"],
+      "gameArg": { "arg": "-sse", "unlessExeContains": "sse" },
+      "dataArg": { "prefix": "-D:", "format": "-D:\"{data}\\\"" },
+      "outputKind": "vfs",
+      "suggestedOutput": null,
+      "outputMatch": [],
+      "download": {
+        "site": "github",
+        "url": "https://github.com/TES5Edit/TES5Edit/releases/latest",
+        "githubRepo": "TES5Edit/TES5Edit",
+        "tagPrefix": "xedit-",
+        "assets": [{ "glob": "xEdit.*.7z", "exclude": ["*EXPERIMENTAL*"] }],
+        "nexusModId": 164,
+        "installAs": "tool",
+        "folder": "xEdit",
+        "sameAs": "xedit"
+      },
+      "requires": [],
+      "sources": [
+        "https://github.com/TES5Edit/TES5Edit/blob/xedit-4.1.5f/xEdit/xeInit.pas",
+        "https://tes5edit.github.io/docs/2-overview.html"
+      ],
+      "facts": [
+        "Quick auto clean starts when the exe name contains 'quickautoclean' / 'qac' or with -quickautoclean / -qac; it cleans three times and saves between the steps. A plugin named on the command line skips the plugin selection.",
+        "Cleaned plugins are saved in place (in the mod that owns them); the output mod only receives new files such as backups."
+      ],
+      "unverified": []
+    },
+    {
+      "id": "bodyslide",
+      "name": "BodySlide",
+      "purpose": "Сборка тел и одежды под выбранный пресет",
+      "defaultTitle": "BodySlide x64",
+      "exe": ["BodySlide x64.exe", "BodySlide.exe"],
+      "modSubdirs": ["CalienteTools\\BodySlide"],
+      "version": ["pe", "meta", "folder"],
+      "outputKind": "vfs",
+      "config": "bodyslide",
+      "realOutput": true,
+      "userData": { "files": ["CalienteTools\\BodySlide\\Config.xml", "CalienteTools\\BodySlide\\BuildSelection.xml"], "folders": ["CalienteTools\\BodySlide\\SliderPresets", "CalienteTools\\BodySlide\\SliderGroups"] },
+      "suggestedOutput": "BodySlide Output",
+      "outputMatch": ["bodyslide output", "bodyslide_output"],
+      "download": {
+        "site": "nexus",
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/201",
+        "nexusModId": 201,
+        "githubRepo": "ousnius/BodySlide-and-Outfit-Studio",
+        "installAs": "mod",
+        "fileGlob": "BodySlide and Outfit Studio*"
+      },
+      "requires": [],
+      "sources": [
+        "https://www.nexusmods.com/skyrimspecialedition/mods/201",
+        "https://github.com/ousnius/BodySlide-and-Outfit-Studio",
+        "https://github.com/ousnius/BodySlide-and-Outfit-Studio/blob/dev/src/program/BodySlideApp.cpp"
+      ],
+      "facts": [
+        "Installed as a mod: it must see the slider sets and presets of other mods in the virtual Data (CalienteTools\\BodySlide).",
+        "BodySlideApp.cpp: the game Data folder is Config.xml <GameDataPath>, else the registry 'Installed Path'; outputs go to <OutputDataPath> when it is set, else to <GameDataPath>.",
+        "GitHub releases v5.9.0..v6.1.0 have no downloadable assets: Nexus mod 201 is the download.",
+        "Batch build switches exist (-gbuild / --groupbuild, -t / --targetdir, -p / --preset); DXMod passes none by default."
+      ],
+      "unverified": ["the main file name on Nexus 201 (read live through DXMod's Nexus client)"]
+    },
+    {
+      "id": "outfitstudio",
+      "name": "Outfit Studio",
+      "purpose": "Подгонка одежды и брони под тело, свои слайдеры",
+      "defaultTitle": "Outfit Studio x64",
+      "exe": ["OutfitStudio x64.exe", "OutfitStudio.exe"],
+      "modSubdirs": ["CalienteTools\\BodySlide"],
+      "version": ["pe", "meta", "folder"],
+      "outputKind": "vfs",
+      "config": "bodyslide",
+      "userData": { "files": ["CalienteTools\\BodySlide\\Config.xml", "CalienteTools\\BodySlide\\BuildSelection.xml"], "folders": ["CalienteTools\\BodySlide\\SliderPresets", "CalienteTools\\BodySlide\\SliderGroups"] },
+      "suggestedOutput": null,
+      "outputMatch": [],
+      "download": {
+        "site": "nexus",
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/201",
+        "nexusModId": 201,
+        "githubRepo": "ousnius/BodySlide-and-Outfit-Studio",
+        "installAs": "mod",
+        "fileGlob": "BodySlide and Outfit Studio*",
+        "sameAs": "bodyslide"
+      },
+      "requires": [],
+      "sources": [
+        "https://www.nexusmods.com/skyrimspecialedition/mods/201",
+        "https://github.com/ousnius/BodySlide-and-Outfit-Studio"
+      ],
+      "facts": ["Ships in the same archive and folder as BodySlide."],
+      "unverified": []
+    },
+    {
+      "id": "pandora",
+      "name": "Pandora Behaviour Engine+",
+      "purpose": "Сборка поведения и анимаций (замена Nemesis и FNIS)",
+      "defaultTitle": "Pandora Behaviour Engine+",
+      "exe": ["Pandora Behaviour Engine+.exe"],
+      "version": ["pe", "folder", "meta"],
+      "gameRootArg": { "prefix": "--tesv", "alsoPrefix": ["-tesv"], "format": "--tesv:\"{game}\"" },
+      "outputKind": "vfs",
+      "config": "pandora",
+      "realOutput": true,
+      "hideOutputMod": true,
+      "unattendedArgs": "--auto_run|-ar --auto_close|-ac",
+      "userData": { "files": ["Settings.json"], "folders": [] },
+      "suggestedOutput": "Pandora_Output",
+      "outputMatch": ["pandora_output", "pandora output"],
+      "download": {
+        "site": "github",
+        "url": "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/releases/latest",
+        "githubRepo": "Monitor221hz/Pandora-Behaviour-Engine-Plus",
+        "tagPrefix": "v",
+        "assets": [
+          { "glob": "Pandora_Behaviour_Engine_v*_win-x64_net.zip", "needs": { "framework": "Microsoft.NETCore.App", "major": 10 } },
+          { "glob": "Pandora_Behaviour_Engine_v*.zip", "exclude": ["*_net.zip"] }
+        ],
+        "nexusModId": 133232,
+        "installAs": "mod"
+      },
+      "requires": [],
+      "sources": [
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus#readme",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/releases/latest",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Settings/SubSettings/PathSettings.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/CLI/CommandLineParser.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Paths/OutputPaths.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Models/Patch.IO/Skyrim64/BasePackFileExporter.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Models/Patch.IO/Skyrim64/PackFileExporter.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Models/Patch.Skyrim64/ProjectManager.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Views/Controls/LaunchElementViewModel.cs",
+        "https://github.com/Monitor221hz/Pandora-Behaviour-Engine-Plus/blob/v4.4.0-beta/Pandora%20Behaviour%20Engine/Program.cs",
+        "https://www.nexusmods.com/skyrimspecialedition/mods/133232"
+      ],
+      "facts": [
+        "--tesv sets the game root (or Data); System.CommandLine accepts --tesv:\"path\", --tesv=\"path\" and --tesv \"path\".",
+        "PathSettings.cs (4.4.0-beta and 5.0.0-beta): the Data folder is Settings.json games.SkyrimSE.gameDataPath first, then --tesv, Steam, GOG, registry; the output is Settings.json outputPath, else the Data folder.",
+        "-o / --output is parsed but not used anywhere in 4.4.0-beta or 5.0.0-beta (only the parser tests read it), so the output folder is Pandora's own setting.",
+        "CommandLineParser.cs PreprocessArguments (4.4.0-beta): a token starting with an alias (longest first, any case) is that switch, its value after : or =, joined, or the next argument; so -o:x, -o=x, -ox, -other, --OUTPUT x are all --output. DXMod removes every one that names another folder than the real output for a run (a later version may use it).",
+        "Settings.json lives next to the exe (ApplicationPaths.cs), so a Pandora installed as a mod keeps one settings file per mod folder.",
+        "PathSettings.cs ResolveOutputDirectory (4.4.0-beta): outputPath is used only when that folder exists, else the output is the Data folder.",
+        "OutputPaths.cs (4.4.0-beta): ActiveMods.json and PreviousOutput.txt are <output>\\Pandora_Engine\\…; Engine.log is <output>\\Engine.log (UserLogPathProvider.cs, DeleteOldFileOnStartup).",
+        "BasePackFileExporter.cs LoadMetaData (4.4.0-beta): every absolute path in PreviousOutput.txt that exists is deleted before export; SaveMetaData writes the absolute paths of the exported files.",
+        "PackFileExporter.cs Export (4.4.0-beta): an existing output file is deleted, then created; through usvfs a create after a delete goes back to the deleted file's mod (maptracker.h k32DeleteTracker), i.e. an in-place rewrite of another mod's file when the output is the virtual Data.",
+        "ProjectManager.cs (4.4.0-beta): behaviour projects are loaded from <exe>\\Pandora_Engine\\Skyrim\\Template, output path = <output>\\meshes\\<path inside Template> (PackFile.cs); the virtual Data is read for patch mods, FNIS lists and graphs, FNIS AA animations.",
+        "CommandLineParser.cs / LaunchElementViewModel.cs (4.4.0-beta): --auto_run (-ar) starts the engine when the window opens, --auto_close (-ac) closes it after the run whether it succeeded or not; Program.Main is void, so the exit code is 0 either way. Engine.log gets 'Pandora Mod N : …' lines only on success (SkyrimPatcher.cs GetPostRunMessages).",
+        "Release v5.0.0-beta: a self-contained zip (217 958 168 bytes) and framework-dependent _net zips (win-x64: 83 108 908 bytes) that need the .NET 10 runtime (net10.0 in the project files)."
+      ],
+      "unverified": [
+        "a real run with outputPath = the output mod's real folder and the output mod left out of the VFS (source-read only; tested with a fake tool)",
+        "--auto_run reads the active patches when the window opens while the patch list loads in the background (App.axaml.cs, AppBootstrapper.InitializeAsync): a run could start with an empty list; DXMod checks Engine.log for 'Pandora Mod' lines in unattended runs",
+        "the facts above were read in 4.4.0-beta only (not re-read in 5.0.0-beta for this change)"
+      ]
+    },
+    {
+      "id": "texgen",
+      "name": "TexGen",
+      "purpose": "Текстуры LOD и билборды деревьев для DynDOLOD (шаг 1)",
+      "defaultTitle": "TexGenx64",
+      "exe": ["TexGenx64.exe", "TexGen.exe"],
+      "version": ["pe", "folder", "log"],
+      "logFiles": ["TexGen_SSE_log.txt"],
+      "gameArg": { "arg": "-sse", "unlessExeContains": "sse" },
+      "dataArg": { "prefix": "-d:", "format": "-d:\"{data}\\\"" },
+      "outputArg": { "prefix": "-o:", "format": "-o:\"{out}\\\"" },
+      "outputKind": "folder",
+      "suggestedOutput": "TexGen_Output",
+      "outputMatch": ["texgen_output", "texgen output"],
+      "download": {
+        "site": "nexus",
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68518",
+        "nexusModId": 68518,
+        "installAs": "tool",
+        "folder": "DynDOLOD",
+        "fileGlob": "DynDOLOD*",
+        "sameAs": "dyndolod"
+      },
+      "requires": [
+        { "kind": "vcredist", "name": "Microsoft Visual C++ Redistributable x64" },
+        { "kind": "dotnetRuntime", "name": ".NET Desktop Runtime 10 x64", "framework": "Microsoft.WindowsDesktop.App", "major": 10 }
+      ],
+      "sources": [
+        "https://dyndolod.info/Installation-Instructions",
+        "https://dyndolod.info/Help/Command-Line-Argument",
+        "https://dyndolod.info/Generation-Instructions",
+        "https://dyndolod.info/Downloads"
+      ],
+      "facts": [
+        "Ships in the DynDOLOD standalone archive (Nexus 68518).",
+        "Without a game mode switch a window asks for it; -sse selects Skyrim SE/AE.",
+        "Command-Line-Argument page: -o:\"[path to output folder]\", -d:\"[path to Data folder]\", -m:\"[INI folder]\", -p:\"[plugins.txt]\"; no spaces around the colon, backslashes, a trailing backslash on folders, straight double quotes.",
+        "Generation-Instructions: a dedicated output path outside special OS folders and not in SteamApps, game or any mod manager folders; install the contents of the output path as a mod.",
+        "The requirements (Visual C++ x64, .NET Desktop Runtime 10 x64) are listed for the DynDOLOD standalone package on the installation page."
+      ],
+      "unverified": ["the TexGen log file name"]
+    },
+    {
+      "id": "dyndolod",
+      "name": "DynDOLOD",
+      "purpose": "Дальние объекты, деревья и динамический LOD (шаг 2)",
+      "defaultTitle": "DynDOLODx64",
+      "exe": ["DynDOLODx64.exe", "DynDOLOD.exe"],
+      "version": ["pe", "folder", "log"],
+      "logFiles": ["DynDOLOD_SSE_log.txt"],
+      "gameArg": { "arg": "-sse", "unlessExeContains": "sse" },
+      "dataArg": { "prefix": "-d:", "format": "-d:\"{data}\\\"" },
+      "outputArg": { "prefix": "-o:", "format": "-o:\"{out}\\\"" },
+      "outputKind": "folder",
+      "suggestedOutput": "DynDOLOD_Output",
+      "outputMatch": ["dyndolod_output", "dyndolod output"],
+      "download": {
+        "site": "nexus",
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/68518",
+        "nexusModId": 68518,
+        "installAs": "tool",
+        "folder": "DynDOLOD",
+        "fileGlob": "DynDOLOD*"
+      },
+      "requires": [
+        { "kind": "mod", "name": "DynDOLOD Resources SE", "nexusModId": 52897, "match": ["dyndolod resources"] },
+        { "kind": "mod", "name": "DynDOLOD DLL NG and Scripts", "nexusModId": 97720, "match": ["dyndolod dll ng"] },
+        { "kind": "vcredist", "name": "Microsoft Visual C++ Redistributable x64" },
+        { "kind": "dotnetRuntime", "name": ".NET Desktop Runtime 10 x64", "framework": "Microsoft.WindowsDesktop.App", "major": 10 }
+      ],
+      "sources": [
+        "https://dyndolod.info/Installation-Instructions",
+        "https://dyndolod.info/Downloads",
+        "https://dyndolod.info/Help/Command-Line-Argument",
+        "https://dyndolod.info/Generation-Instructions",
+        "https://dyndolod.info/Updating",
+        "https://www.nexusmods.com/skyrimspecialedition/mods/68518",
+        "https://www.nexusmods.com/skyrimspecialedition/mods/52897",
+        "https://www.nexusmods.com/skyrimspecialedition/mods/97720"
+      ],
+      "facts": [
+        "Downloads page: DynDOLOD 3 standalone is Nexus 68518, DynDOLOD Resources SE is 52897, DynDOLOD DLL NG and Scripts is 97720.",
+        "Installation-Instructions: unpack into a new empty folder outside Program Files, the user folders, SteamApps, the game, Data and mod manager folders; install DynDOLOD Resources SE as a mod, DynDOLOD DLL NG and Scripts overwrites it.",
+        "Updating: 'Remove or backup old TexGen output, old DynDOLOD output' before generating from scratch. DXMod moves the output mod's previous files (not its meta.ini) to dxmod\\replaced\\<mod> <time> before TexGen / DynDOLOD / xLODGen start, then moves the new output in; when a run produces nothing the previous files come back. Nothing is deleted. Incremental updates with the old output active (also described on that page) are not done by DXMod."
+      ],
+      "unverified": ["the DynDOLOD log file name", "the version number inside DynDOLODx64.exe"]
+    },
+    {
+      "id": "xlodgen",
+      "name": "xLODGen",
+      "purpose": "LOD ландшафта (террейн) для всех мировых пространств",
+      "defaultTitle": "xLODGenx64",
+      "exe": ["xLODGenx64.exe", "SSELODGenx64.exe"],
+      "version": ["log", "folder", "pe"],
+      "logFiles": ["SSELODGen_log.txt"],
+      "gameArg": { "arg": "-sse", "unlessExeContains": "sse" },
+      "dataArg": { "prefix": "-d:", "format": "-d:\"{data}\\\"" },
+      "outputArg": { "prefix": "-o:", "format": "-o:\"{out}\\\"" },
+      "outputKind": "folder",
+      "suggestedOutput": "xLODGen_Output",
+      "outputMatch": ["xlodgen_output", "xlodgen output", "sse_lodgen", "lodgen_output", "lodgen output"],
+      "download": {
+        "site": "other",
+        "url": "https://stepmodifications.org/forum/topic/13451-xlodgen-terrain-lod-beta-for-fnv-fo3-fo4-fo4vr-tes5-sse-tes5vr-enderal-enderalse/",
+        "installAs": "tool",
+        "folder": "xLODGen"
+      },
+      "requires": [],
+      "sources": [
+        "https://stepmodifications.org/forum/topic/13451-xlodgen-terrain-lod-beta-for-fnv-fo3-fo4-fo4vr-tes5-sse-tes5vr-enderal-enderalse/",
+        "xLODGen Readme.txt (shipped with xLODGen)",
+        "https://github.com/TES5Edit/TES5Edit/blob/xedit-4.1.5f/xEdit/xeInit.pas"
+      ],
+      "facts": [
+        "Readme.txt: rename to [game mode]LODGenx64.exe or pass -sse; always set -o:\"c:\\OutputPath\\\"; the default output is the game folder; do not generate into game or mod manager folders that are part of the virtual file system, nor into MO2's Overwrite; install the output as a mod; -m:, -p:, -d: set the INI folder, plugins.txt and the Data folder.",
+        "xLODGen is xEdit in LODGen mode (xeInit.pas), so the Data folder lookup is the same as xEdit's.",
+        "Distributed only through the STEP forum thread (no Nexus page, no GitHub release); its log header names the build, e.g. 'SSELODGen 4.1.5g EXTREMELY EXPERIMENTAL Terrain LOD Beta x64'."
+      ],
+      "unverified": ["the latest beta number (forum only, no API)"]
+    },
+    {
+      "id": "synthesis",
+      "name": "Synthesis",
+      "purpose": "Автоматические патчи (патчеры на Mutagen) одним запуском",
+      "defaultTitle": "Synthesis",
+      "exe": ["Synthesis.exe"],
+      "version": ["pe", "folder"],
+      "outputKind": "vfs",
+      "config": "synthesis",
+      "suggestedOutput": "Synthesis_Output",
+      "outputMatch": ["synthesis_output", "synthesis output"],
+      "download": {
+        "site": "github",
+        "url": "https://github.com/Mutagen-Modding/Synthesis/releases/latest",
+        "githubRepo": "Mutagen-Modding/Synthesis",
+        "tagPrefix": "",
+        "assets": [{ "glob": "Synthesis.zip" }],
+        "installAs": "tool",
+        "folder": "Synthesis"
+      },
+      "requires": [
+        { "kind": "dotnetSdk", "name": ".NET SDK", "min": 5 }
+      ],
+      "sources": [
+        "https://mutagen-modding.github.io/Synthesis/Installation/",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/docs/DataFolder.md",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/docs/Starting-Into-Profile.md",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.Execution/DotNet/ParseNugetVersionString.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.Execution/DotNet/DotNetCommandPathProvider.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.Execution/Services/Singletons/Mo2EnvironmentDetector.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.GUI/ViewModels/Top/Mo2PrepModeProvider.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.Execution/Patchers/Running/Git/ShouldShortCircuitCompilation.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.Execution/Pathing/WorkingDirectoryProvider.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/Synthesis.Bethesda.Execution/Versioning/Query/QueryNewestLibraryVersions.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/blob/0.36.6/.github/workflows/publish.yml",
+        "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders",
+        "https://learn.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior",
+        "https://github.com/NuGet/NuGet.Client/blob/dev/src/NuGet.Core/NuGet.Common/PathUtil/NuGetEnvironment.cs",
+        "https://github.com/NuGet/NuGet.Client/blob/dev/src/NuGet.Core/NuGet.Configuration/Settings/Settings.cs",
+        "https://github.com/Mutagen-Modding/Synthesis/releases/latest"
+      ],
+      "facts": [
+        "Installation page: 'Be sure to install the SDK; The Runtime alone is not enough for Synthesis to compile patchers'; install the latest SDK; do not place Synthesis inside Data or the MO2 mods folder.",
+        "ParseNugetVersionString.cs: an SDK is accepted from major version 5 (MinVersion = 5); the SDK is found as 'dotnet' on PATH unless PipelineSettings.json DotNetPathOverride is set; patchers run as 'dotnet <dll>' (RunProcessInfoProvider.cs).",
+        "DataFolder.md: Synthesis locates the game through the registry areas unless the profile's Data folder override (PipelineSettings.json DataPathOverride) is set.",
+        "Mo2EnvironmentDetector.cs treats a process with usvfs_x64.dll loaded as 'inside MO2' (DXMod's VFS too); with BlockBuildingWithinMo2=true it refuses to build patchers there ('MO2's virtual file system (VFS) is incompatible with .NET SDK builds').",
+        "Starting-Into-Profile.md: -p ProfileName opens a profile.",
+        "Release 0.36.6 ships Synthesis.zip (293 690 229 bytes), a self-contained WPF app (its own runtime files); publish.yml publishes only Synthesis.Bethesda.GUI, so no CLI ships with it.",
+        "Mo2PrepModeProvider.cs: with BlockBuildingWithinMo2 on and Synthesis outside MO2 the window is in 'MO2 prep mode' — it only builds patchers, the run buttons become build status. prepareSynthesis starts it like that (not hooked) and waits for the window to close.",
+        "ShouldShortCircuitCompilation.cs: a patcher is not rebuilt when <working dir>\\<profile id>\\Git\\<patcher id>\\Build.meta matches its commit, the Mutagen / Synthesis versions and its exe exists (Shortcircuit, on by default). The working dir is Path.GetTempPath()\\Synthesis (WorkingDirectoryProvider.cs), so DXMod gives both runs the same TEMP (<instance>\\tools\\dotnet\\temp).",
+        "QueryNewestLibraryVersions.cs: every start restores a version-query project with 'dotnet restore', inside the VFS too. NuGet on .NET reads APPDATA / LOCALAPPDATA from the environment (NuGetEnvironment.cs) and creates %APPDATA%\\NuGet\\NuGet.Config on the first restore (Settings.cs); its caches move with NUGET_PACKAGES, NUGET_HTTP_CACHE_PATH, NUGET_PLUGINS_CACHE_PATH, NUGET_SCRATCH (Microsoft's cache-folders page). DXMod sets all of them under <instance>\\tools\\dotnet for Synthesis."
+      ],
+      "unverified": []
+    }
+  ]
+}

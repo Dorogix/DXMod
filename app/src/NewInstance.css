@@ -1,0 +1,190 @@
+.ni-root {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+}
+.ni-form {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.ni-section { display: grid; gap: 8px; min-width: 0; }
+.ni-section h3, .ni-done h3 { margin: 0; font-size: 14px; }
+.ni-hint, .ni-footnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.ni-game {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.ni-game--active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+.ni-game:disabled { cursor: default; opacity: .65; }
+.ni-game-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.ni-store {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+.ni-version, .ni-game-source, .ni-game-skse {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ni-game-path, .ni-done-path {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.ni-game-skse { color: var(--good); }
+.ni-game-skse--missing { color: var(--muted); }
+.ni-field { display: grid; gap: 5px; min-width: 0; }
+.ni-field > span { font-size: 12px; font-weight: 600; }
+.ni-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.ni-folder-row { display: flex; gap: 6px; min-width: 0; }
+.ni-folder-row input { flex: 1 1 auto; }
+.ni-folder-row button { flex: 0 0 auto; }
+.ni-more {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.ni-more summary {
+  margin-bottom: 1px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ni-more[open] { display: grid; gap: 10px; }
+.ni-check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ni-check-option input {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+.ni-check-option span { display: grid; gap: 2px; }
+.ni-check-option small { color: var(--muted); font-size: 12px; }
+.ni-problems {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 10px 8px 27px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ni-warning {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, #d69b32 13%, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ni-error { margin: 0; color: var(--danger); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.ni-check-info { display: grid; gap: 4px; font-size: 12px; line-height: 1.45; }
+.ni-check-info p { margin: 0; overflow-wrap: anywhere; }
+.ni-footnote { padding-top: 5px; border-top: 1px solid var(--line); }
+.ni-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ni-spin { flex: 0 0 auto; animation: ni-rotate 1s linear infinite; }
+.ni-submit { display: flex; justify-content: flex-end; padding-top: 3px; }
+.ni-submit button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.ni-done { display: grid; gap: 12px; padding: 10px 0 4px; min-width: 0; }
+.ni-success-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--good);
+  font-size: 22px;
+}
+.ni-done-path {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.ni-done-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.ni-root button:focus-visible, .ni-root input:focus-visible, .ni-more summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-theme="dark"] .ni-game,
+:root[data-theme="dark"] .ni-field input,
+:root[data-theme="dark"] .ni-more { background: var(--panel); }
+:root[data-theme="dark"] .ni-game--active { background: var(--accent-tint); }
+@keyframes ni-rotate { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ni-spin { animation: none; }
+}
+
+/* The way in from «Открыть другую сборку» and the first screen (lead). */
+.new-instance-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.new-instance-link .button { display: inline-flex; align-items: center; gap: 7px; }

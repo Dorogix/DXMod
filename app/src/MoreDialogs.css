@@ -1,0 +1,361 @@
+.pf-root,
+.ow-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.pf-toolbar,
+.pf-row-head,
+.pf-actions,
+.pf-dialog-actions,
+.ow-summary,
+.ow-list-head,
+.ow-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-list,
+.pf-row,
+.pf-form,
+.pf-options,
+.ow-folders,
+.ow-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pf-row,
+.pf-form,
+.ow-folder,
+.ow-create,
+.ow-confirm,
+.ow-skipped {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.pf-row-head {
+  align-items: flex-start;
+}
+
+.pf-row-head strong,
+.ow-folder strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pf-badge {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pf-badge-active {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.pf-meta,
+.pf-empty,
+.pf-hint,
+.ow-intro,
+.ow-muted,
+.ow-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pf-hint {
+  color: var(--danger);
+}
+
+.pf-error,
+.ow-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pf-actions {
+  justify-content: flex-start;
+}
+
+.pf-options {
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  gap: 9px;
+}
+
+.pf-option,
+.pf-check {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.pf-option input,
+.pf-check input,
+.ow-entry input {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.pf-option small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pf-form h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pf-form p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pf-field,
+.ow-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pf-field input,
+.pf-field select,
+.ow-field input,
+.ow-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+.pf-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.pf-dialog-actions {
+  justify-content: flex-start;
+}
+
+.pf-danger,
+.ow-danger {
+  border-color: var(--danger) !important;
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .pf-danger,
+:root[data-theme="dark"] .ow-danger {
+  color: #1b1520 !important;
+}
+
+.pf-wait,
+.ow-wait {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pf-spin,
+.ow-spin {
+  flex: 0 0 auto;
+  animation: pf-ow-spin 1s linear infinite;
+}
+
+.ow-summary strong {
+  font-size: 14px;
+}
+
+.ow-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+
+.ow-folder {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ow-folder span,
+.ow-folder small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ow-list-head {
+  justify-content: flex-start;
+}
+
+.ow-search {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.ow-entries {
+  max-height: 270px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.ow-entry {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.ow-entry:last-child {
+  border-bottom: 0;
+}
+
+.ow-entry-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ow-path {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.ow-entry-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ow-create {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ow-actions {
+  justify-content: flex-start;
+}
+
+.ow-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ow-confirm p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ow-skipped {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ow-skipped ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 7px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ow-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:root[data-theme="dark"] .pf-row,
+:root[data-theme="dark"] .pf-form,
+:root[data-theme="dark"] .ow-folder,
+:root[data-theme="dark"] .ow-create,
+:root[data-theme="dark"] .ow-confirm,
+:root[data-theme="dark"] .ow-skipped {
+  background: var(--panel);
+}
+
+@keyframes pf-ow-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-spin,
+  .ow-spin {
+    animation: none;
+  }
+}

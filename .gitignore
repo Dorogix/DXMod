@@ -1,0 +1,11 @@
+/target/
+/_refs/
+/app/node_modules/
+/app/dist/
+*.log
+/target-*/
+# Release folder of tools/package-release.sh
+/dist-release/
+
+# Owner-build evidence (private: save names, file listings) — kept locally, never published
+tools/*-live/snap-*.json

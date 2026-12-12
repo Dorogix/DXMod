@@ -1,0 +1,18 @@
+[package]
+name = "doryx-unrar"
+version.workspace = true
+edition.workspace = true
+# Not the workspace's GPL: this program links the UnRAR library, whose licence is not
+# GPL-compatible. DXMod.exe (GPL) only starts it as a separate process, like MO2 keeps its
+# archive library apart.
+license = "MIT"
+description = "DXMod's RAR helper: lists and extracts .rar archives through the UnRAR library, as a separate program"
+publish = false
+
+[[bin]]
+name = "doryx-unrar"
+path = "src/main.rs"
+
+[dependencies]
+# RAR 2.9-5.x: the official UnRAR C++ library (UnRAR licence), built with MSVC by `cc`.
+unrar = "0.5"

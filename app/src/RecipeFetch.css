@@ -1,0 +1,151 @@
+/* E3 «Скачивание» — RecipeFetchPanel (brief 62, ChatGPT). */
+.rfp-root {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  color: var(--text);
+}
+.rfp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.rfp-status {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.rfp-status--done { color: var(--good); }
+.rfp-status--failed { color: var(--danger); }
+.rfp-status--stopped { color: var(--muted); }
+.rfp-status--waiting-click {
+  background: color-mix(in srgb, var(--warn, #b7791f) 15%, var(--surface));
+  color: var(--warn, #b7791f);
+}
+.rfp-progress {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.rfp-progress-track {
+  position: relative;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--line);
+}
+.rfp-progress-fill {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.rfp-progress-fill--running::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%), transparent);
+  animation: rfp-shimmer 1.5s linear infinite;
+}
+.rfp-progress-text, .rfp-speed, .rfp-from-downloads,
+.rfp-archives, .rfp-rate, .rfp-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.rfp-speed { color: var(--text); }
+.rfp-from-downloads { color: var(--good); }
+.rfp-waiting {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-tint);
+}
+.rfp-waiting > strong {
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.rfp-waiting > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rfp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.rfp-actions button { max-width: 100%; white-space: normal; }
+.rfp-hint { color: var(--muted); }
+.rfp-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.rfp-failed, .rfp-skipped {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 12px;
+}
+.rfp-failed summary, .rfp-skipped summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.rfp-failed { border-color: color-mix(in srgb, var(--danger) 35%, var(--line)); }
+.rfp-failed summary { color: var(--danger); }
+.rfp-failed ul, .rfp-skipped ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding-left: 19px;
+  line-height: 1.45;
+}
+.rfp-failed li { color: var(--danger); overflow-wrap: anywhere; }
+.rfp-skipped li { color: var(--muted); overflow-wrap: anywhere; }
+.rfp-archives, .rfp-rate {
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.rfp-done {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: var(--accent-tint);
+  color: var(--good);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rfp-root button:focus-visible, .rfp-root summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-theme=dark] .rfp-failed,
+:root[data-theme=dark] .rfp-skipped { background: var(--panel); }
+@keyframes rfp-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rfp-progress-fill--running::after { animation: none; }
+}

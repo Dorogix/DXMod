@@ -1,0 +1,29 @@
+[package]
+name = "doryx-launch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tiny hooked helper that starts executables living inside the virtual Data folder"
+
+[[bin]]
+name = "doryx-launch"
+path = "src/main.rs"
+
+# Read-only VFS probe used by the end-to-end tests (and usable as a VFS self-test).
+[[bin]]
+name = "doryx-probe"
+path = "src/bin/doryx-probe.rs"
+
+[dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Environment",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+doryx-vfs = { path = "../doryx-vfs" }
+windows-sys = { version = "0.61", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }

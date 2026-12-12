@@ -1,0 +1,35 @@
+DXMod — арт и знаки DoryX / DoryX art and brand assets
+=======================================================
+
+Код DXMod распространяется под GNU General Public License версии 3 или любой более поздней (файл LICENSE).
+
+Арт и знаки DoryX — НЕ под GPL:
+  * персонаж, луна, ветка сакуры, фоны и иллюстрации (app/src/assets/brand, app/src/assets/scene);
+  * логотип и знак «DX», название и подпись DoryX (app/src/assets/logo, app/src-tauri/icons, иконки установщика);
+  * снимки и оформление страниц DXMod.
+
+© DoryX. Все права защищены. Эти файлы можно распространять только в составе неизменённого DXMod
+(установщик DXMod-Setup, архив исходников DXMod). Использовать их отдельно, изменять или включать
+в другие проекты без письменного разрешения автора нельзя.
+
+Если вы делаете свою версию DXMod на основе этого кода, замените арт и знаки DoryX своими.
+Шрифты в app/src/assets/fonts — сторонние, под своими лицензиями (см. THIRD-PARTY.txt).
+
+-------------------------------------------------------------------------------------------------
+
+The DXMod code is licensed under the GNU General Public License version 3 or (at your option) any
+later version (see LICENSE).
+
+The DoryX art and brand assets are NOT covered by the GPL: the character, moon, sakura branch,
+backgrounds and illustrations (app/src/assets/brand, app/src/assets/scene); the DoryX logo, the "DX"
+mark, the DoryX name and signature (app/src/assets/logo, app/src-tauri/icons, the installer icons);
+the screenshots and page design of DXMod.
+
+© DoryX. All rights reserved. These files may only be redistributed as part of an unmodified DXMod
+(the DXMod-Setup installer or the DXMod source archive). Using them separately, modifying them or
+including them in other projects requires the author's written permission.
+
+If you build your own version of DXMod from this code, replace the DoryX art and brand assets with
+your own. The fonts in app/src/assets/fonts are third-party, under their own licences (THIRD-PARTY.txt).
+
+Support the author / Поддержать автора: https://boosty.to/doryx

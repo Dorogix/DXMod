@@ -1,0 +1,89 @@
+[package]
+name = "doryx-app"
+version.workspace = true
+description = "DORYX Mod Manager"
+authors = ["DoryX"]
+edition.workspace = true
+license.workspace = true
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "doryx_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+# Native "open file" dialog for pickArchive (2.x: the 3.0 alphas need Tauri 3).
+tauri-plugin-dialog = "2"
+# One DXMod per user: a second start (e.g. an nxm:// link from the browser) is forwarded
+# to the running window (see `os_integration`).
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+png = "0.18"
+base64 = "0.23"
+doryx-core = { path = "../../crates/doryx-core" }
+doryx-vfs = { path = "../../crates/doryx-vfs" }
+doryx-sort = { path = "../../crates/doryx-sort" }
+doryx-install = { path = "../../crates/doryx-install" }
+doryx-insight = { path = "../../crates/doryx-insight" }
+doryx-nexus = { path = "../../crates/doryx-nexus" }
+# «Склад без дублей»: duplicate scan, hard links under a journal, split, link checks.
+doryx-dedup = { path = "../../crates/doryx-dedup" }
+# Built-in tools: GitHub releases and the .NET release metadata (same ureq as doryx-nexus), and
+# the SHA-512 check of the .NET SDK zips.
+ureq = "3"
+sha2 = "0.10"
+# «Машина времени»: compressed objects of the timeline store (already in the tree via zip).
+flate2 = "1"
+# «Виртуальный Data»: the archive-only file table (same versions as doryx-core).
+hashbrown = "0.17"
+rustc-hash = "2"
+# «Коллекции Nexus» E4 «как у автора»: a file list's xxh64 (the same crate doryx-dedup uses).
+twox-hash = { version = "2.1", default-features = false, features = ["xxhash64", "std"] }
+# «Рецепты»: the `.dxrecipe` file is a zip (the same zip as doryx-install; the tests' archives too).
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[features]
+# QA builds: honour the Nexus test overrides (`DXMOD_NEXUS_API_BASE`, loopback only, and
+# `DXMOD_NEXUS_KEY_TARGET`) in a release build too; debug builds always honour them. A release
+# build with it compiles only with DXMOD_ALLOW_QA_RELEASE=1 (guard in doryx-nexus): never shipped.
+qa = ["doryx-nexus/qa"]
+
+[dev-dependencies]
+# Loopback Nexus look-alike for the Nexus wiring tests.
+doryx-nexus = { path = "../../crates/doryx-nexus", features = ["mock"] }
+# Parallel tests must not see each other's fake MO2 (see the feature in doryx-core).
+doryx-core = { path = "../../crates/doryx-core", features = ["test-hooks"] }
+# The mock runtime: commands invoked through real IPC JSON in tests (`tauri::test`).
+tauri = { version = "2", features = ["test"] }
+# «Помощник установки»: plugins with records for the hint tests.
+doryx-insight = { path = "../../crates/doryx-insight", features = ["test-fixtures"] }
+# «Коллекции Nexus»: a real 7z collection archive (the same encoder as doryx-install's tests).
+sevenz-rust2 = { version = "0.25", default-features = false, features = ["compress", "util"] }
+# «Коллекции Nexus» E4: BSDIFF40 patches written from given control triples.
+doryx-install = { path = "../../crates/doryx-install", features = ["test-bsdiff"] }
+
+[target.'cfg(windows)'.dependencies]
+# nxm:// protocol handler in HKCU\Software\Classes (see `os_integration`).
+winreg = "0.56"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

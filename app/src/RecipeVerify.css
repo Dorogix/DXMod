@@ -1,0 +1,266 @@
+/* «Рецепты» D4 «Сверка с автором» (RecipeVerify.tsx): the look comes from RecipeExport.css (rex-). */
+
+.rvf-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.rvf-root * {
+  box-sizing: border-box;
+}
+
+.rvf-intro,
+.rvf-summary-card,
+.rvf-list-card,
+.rvf-generators {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.rvf-intro__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rvf-intro h3,
+.rvf-section-heading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rvf-intro p,
+.rvf-generator__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rvf-run {
+  align-self: flex-start;
+}
+
+.rvf-progress {
+  width: 100%;
+}
+
+.rvf-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rvf-summary-title {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.rvf-root .rvf-chip {
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.rvf-root .rvf-chip-active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.rvf-files {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rvf-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rvf-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.rvf-root .rvf-mod-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.rvf-root .rvf-mod-button:hover {
+  text-decoration: underline;
+}
+
+.rvf-mod-name {
+  overflow-wrap: anywhere;
+}
+
+.rvf-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rvf-state-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.rvf-state[data-state="same"] {
+  color: var(--good);
+}
+
+.rvf-state[data-state="differs"] {
+  color: color-mix(in srgb, #d69a32 72%, var(--text));
+}
+
+.rvf-state-dot[data-state="same"] {
+  background: var(--good);
+}
+
+.rvf-state-dot[data-state="differs"] {
+  background: #d69a32;
+}
+
+.rvf-folder {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rvf-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rvf-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rvf-examples code {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.rvf-fomod,
+.rvf-manual {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rvf-notes {
+  overflow-wrap: anywhere;
+}
+
+.rvf-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rvf-generator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rvf-generator {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+}
+
+.rvf-generator__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rvf-generator__head strong,
+.rvf-generator__mods span {
+  overflow-wrap: anywhere;
+}
+
+.rvf-generator__mods {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.rvf-generator__regen {
+  min-width: 0;
+}
+
+.rvf-activate-note {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rvf-root *,
+  .rvf-root *::before,
+  .rvf-root *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

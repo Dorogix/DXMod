@@ -1,0 +1,4848 @@
+{
+  "version": 1,
+  "game": "1.6.1170",
+  "keys": [
+    {
+      "section": "Display",
+      "key": "bFull Screen",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Полноэкранный режим",
+      "text": "1 — игра занимает весь экран в полноэкранном режиме, 0 — запускается в окне. Вид окна (с рамкой или без) задаёт bBorderless.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP: SkyrimSE Display Settings",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:Display_Settings"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bBorderless",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Окно без рамки",
+      "text": "Действует только в оконном режиме (bFull Screen=0): 1 — окно без рамки и заголовка, 0 — обычное окно с рамкой.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP: SkyrimSE Display Settings",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:Display_Settings"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iSize W",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "1920",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Ширина картинки",
+      "text": "Ширина разрешения игры в пикселях. Вместе с iSize H задаёт разрешение, например 1920 × 1080.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP: SkyrimSE Display Settings",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:Display_Settings"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iSize H",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "1080",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Высота картинки",
+      "text": "Высота разрешения игры в пикселях. Вместе с iSize W задаёт разрешение, например 1920 × 1080.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP: SkyrimSE Display Settings",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:Display_Settings"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iVSyncPresentInterval",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Вертикальная синхронизация",
+      "text": "1 — кадры выводятся в такт обновлению монитора, это убирает разрывы картинки; 0 — синхронизация выключена. STEP советует включать её только в одном месте: в игре, в SSE Display Tweaks, в ENB или в драйвере видеокарты.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP: SkyrimSE Display Settings",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:Display_Settings"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bFXAAEnabled",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Сглаживание FXAA",
+      "text": "Простое сглаживание «лесенок» по краям предметов. Побочный эффект — лёгкая размытость всей картинки. В пресетах лаунчера оно включено только на Low, на остальных вместо него работает TAA.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bUseTAA",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Сглаживание TAA",
+      "text": "Сглаживание «лесенок»: хорошо убирает зубцы по краям, но заметно смягчает картинку. 0 — выключить, например если вместо него используется FXAA.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bSAOEnable",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Затенение в углах (SSAO)",
+      "text": "Добавляет мягкую тень в углах, щелях и там, где предметы касаются друг друга. Эффект строится по картинке на экране. 1 — включено, 0 — выключено.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bSAO_CS_Enable",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Другой режим SSAO",
+      "text": "Альтернативный способ расчёта затенения в углах, действует только при bSAOEnable=1. STEP описывает его как работающий с ошибками и советует оставить 0.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bIndEnable",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Непрямое освещение",
+      "text": "Включает непрямое освещение — свет, отражённый от поверхностей. STEP описывает его как работающее с ошибками и советует оставить 0.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bScreenSpaceReflectionEnabled",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Отражения по экрану (SSR)",
+      "text": "Отражения на воде и металле, которые строятся по тому, что сейчас видно на экране, поэтому у краёв экрана они пропадают. STEP советует выключать (0) только если моды воды дают странные отражения.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iReflectionResolutionDivider",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Разрешение отражений SSR",
+      "text": "Во сколько раз отражения SSR рисуются грубее основной картинки: 1 — в полном разрешении игры, 2 и больше — с меньшим разрешением и хуже на вид. Значение должно быть не меньше 1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bVolumetricLightingEnable",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Лучи света",
+      "text": "Видимые лучи света — например, солнце сквозь листву или облака (god rays). 0 — выключить. В пресете Low они выключены.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iVolumetricLightingQuality",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Качество лучей света",
+      "text": "Качество лучей света при bVolumetricLightingEnable=1. Пресеты лаунчера: Low 0, Medium и High 1, Ultra 2.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bUse64bitsHDRRenderTarget",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Точный цвет (64-бит HDR)",
+      "text": "Более точный расчёт цвета при отрисовке: может убрать полосы в плавных переходах, но заметно меняет цвета картинки. В пресетах лаунчера включён только на Ultra.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bEnableImprovedSnow",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Улучшенный снег",
+      "text": "Новый шейдер снега из Special Edition. При 0 снег рисуется по-старому, и блёстки на снегу (bToggleSparkles) тоже не работают. STEP советует выключать (0).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bToggleSparkles",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Блёстки на снегу",
+      "text": "Искрящиеся блёстки на снегу. Работают только при bEnableImprovedSnow=1; в пресете Low выключены.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bEnableProjecteUVDiffuseNormals",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Проецируемые текстуры",
+      "text": "Включает проецируемые текстуры — слой, который игра накладывает поверх моделей. STEP советует держать 1: при 0 снег может выглядеть слишком белым.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bUsePrecipitationOcclusion",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дождь не идёт под крышей",
+      "text": "1 — осадки не появляются под крышами и навесами, 0 — дождь идёт и там. В пресете Low выключено.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bIBLFEnable",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Горизонтальные блики",
+      "text": "Вытянутые по горизонтали блики от ярких источников света, как у кинокамер с анаморфными объективами. STEP советует выключать (0).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bDrawLandShadows",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Тени от рельефа",
+      "text": "Разрешает рельефу — горам и скалам — отбрасывать тени. В файле игры выключено (0); STEP в разборе теней для SSE советует 1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bTreesReceiveShadows",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Тени на деревьях",
+      "text": "1 — деревья отбрасывают тени сами на себя, 0 — нет. STEP советует оставить 1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fShadowDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "8000.0000",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Дальность теней на улице",
+      "text": "На каком расстоянии от игрока видны тени под открытым небом. Чем больше дальность, тем менее чёткими получаются тени. Пресеты: Low и Medium 3000, High 8000, Ultra 10000.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fInteriorShadowDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "3000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность теней в помещениях",
+      "text": "На каком расстоянии от игрока видны тени внутри зданий и пещер. STEP советует не менять: в Skyrim 2011 года большее значение заметно чаще давало мигающий свет.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iShadowMapResolution",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "2048",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Разрешение теней",
+      "text": "Размер карты теней в пикселях: чем больше, тем чётче края теней. Пресеты: Low 1024, Medium и High 2048, Ultra 4096.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iNumSplits",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Число зон теней",
+      "text": "На сколько частей по расстоянию делятся тени (shadow splits). По наблюдениям STEP рабочие значения — 2 и 3, а 1 и 4 дают ошибки отображения; STEP советует оставить 2.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iShadowMaskQuarter",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "4",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Маска теней",
+      "text": "Настройка теней. В разборе теней для SSE STEP советует оставить 4: при других значениях тени отображаются с серьёзными ошибками.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fLightLODStartFade",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "3500.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность света от источников",
+      "text": "С какого расстояния начинает гаснуть свет факелов, ламп и других источников. Тот же параметр меняется ползунком угасания света в настройках изображения игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fMeshLODLevel1FadeDist",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "9999999.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность 1-го уровня LOD",
+      "text": "Расстояние для первого уровня упрощённых моделей (LOD — облегчённые копии, которые игра показывает вдали вместо полных). Пресеты: Low 4000, Medium 6000, High и Ultra 999999.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fMeshLODLevel2FadeDist",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "9999999.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность 2-го уровня LOD",
+      "text": "Расстояние для второго уровня упрощённых моделей (LOD). Пресеты: Low 1600, Medium 3000, High и Ultra 999999.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fMeshLODLevel1FadeTreeDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "2844.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность 1-го уровня LOD деревьев",
+      "text": "То же, что fMeshLODLevel1FadeDist, но для деревьев. Работает при bRenderSkinnedTrees=1 и включённых деревьях в Skyrim.ini (bEnableTrees, bEnableTreeAnimations).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fMeshLODLevel2FadeTreeDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "2048.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность 2-го уровня LOD деревьев",
+      "text": "То же, что fMeshLODLevel2FadeDist, но для деревьев. Работает при bRenderSkinnedTrees=1 и включённых деревьях в Skyrim.ini.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fMeshLODFadePercentDefault",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.2000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Подробность дальних моделей",
+      "text": "Общий множитель подробности моделей вдали: чем больше значение, тем подробнее дальние модели.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fMeshLODFadeBoundDefault",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "256.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Порог подробности мелких деталей",
+      "text": "Ещё одна настройка подробности моделей вдали: чем меньше значение, тем подробнее дальние модели. По описанию STEP она больше влияет на мелкие детали, чем на самые далёкие объекты.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fTreesMidLODSwitchDist",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "9999999.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность skinned-деревьев",
+      "text": "Дальность, на которой рисуются деревья вида skinned (отдельный тип моделей деревьев, его включает bRenderSkinnedTrees). Нужны также включённые деревья в Skyrim.ini.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iMaxDecalsPerFrame",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "100",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Следов за кадр",
+      "text": "Предел декалей — следов на поверхностях, например крови, — которые игра выводит за один кадр.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iMaxSkinDecalsPerFrame",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "25",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Следов на коже за кадр",
+      "text": "Предел следов на коже персонажей (прежде всего крови), которые выводятся за один кадр. Считается отдельно от iMaxDecalsPerFrame.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Decals",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Decals"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "iScreenShotIndex",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Номер следующего скриншота",
+      "text": "Номер, который получит следующий скриншот. Игра сама увеличивает его после каждого снимка.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fGamma",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Яркость (гамма)",
+      "text": "Яркость картинки — тот же параметр, что ползунок яркости в настройках игры. 1 — стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Imagespace",
+      "key": "bDoDepthOfField",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Глубина резкости",
+      "text": "Размывает то, что вне фокуса. Сильнее всего заметно под водой: без размытия там видно неестественно далеко. STEP советует оставить 1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Imagespace",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Imagespace"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Imagespace",
+      "key": "bLensFlare",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Блики объектива",
+      "text": "Блики от яркого света, как в объективе камеры. 0 — выключить; в пресете Low они выключены.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Imagespace",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Imagespace"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "uLargeRefLODGridSize",
+      "file": "SkyrimPrefs.ini",
+      "type": "uint",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Зона крупных объектов в полной детализации",
+      "text": "Размер области вокруг игрока в ячейках мира (ячейка — квадрат, на которые игра делит карту), где крупные объекты показываются полными моделями, а не упрощёнными. Работает только нечётное число больше uGridsToLoad; значение, равное uGridsToLoad, выключает эту зону. Пресеты: Low 5, Medium 7, High 9, Ultra 11.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / General",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "bCrosshairEnabled",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Прицел",
+      "text": "Показывать прицел в центре экрана. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "fHUDOpacity",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Непрозрачность интерфейса",
+      "text": "Насколько видим интерфейс поверх игры: 1 — полностью, меньшие значения — прозрачнее. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "bGamepadEnable",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Геймпад",
+      "text": "1 — игра принимает управление с геймпада, 0 — нет. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "bSaveOnPause",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": null,
+      "text": null,
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / SaveGame",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/SaveGame"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      },
+      "dropped": true
+    },
+    {
+      "section": "MAIN",
+      "key": "bSaveOnRest",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Автосохранение при сне",
+      "text": "1 — игра делает автосохранение, когда персонаж ложится спать. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "bSaveOnTravel",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Автосохранение при переходах",
+      "text": "1 — игра делает автосохранение при перемещении в другую локацию. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "bSaveOnWait",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Автосохранение при ожидании",
+      "text": "1 — игра делает автосохранение, когда вы ждёте (пропускаете время). Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MAIN",
+      "key": "fSkyCellRefFadeDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "150000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность «неисчезающих» объектов",
+      "text": "Дальность видимости объектов, которые в данных мира помечены как не исчезающие вдали (флаг neverfade). Её умножает fLODFadeOutMultSkyCell ([LOD]).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / LOD",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/LOD"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Interface",
+      "key": "bDialogueSubtitles",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Субтитры разговора",
+      "text": "Субтитры реплик в разговоре, в котором участвует ваш персонаж. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Interface",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Interface"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Interface",
+      "key": "bGeneralSubtitles",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Субтитры окружающих",
+      "text": "Субтитры реплик, которые персонажи говорят не вам, например разговоров прохожих. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Interface",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Interface"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Interface",
+      "key": "bShowCompass",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Компас",
+      "text": "Показывать компас на экране.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Interface",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Interface"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Interface",
+      "key": "fMouseCursorSpeed",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Скорость курсора",
+      "text": "Скорость движения курсора мыши. 1 — стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Interface",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Interface"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "GamePlay",
+      "key": "iDifficulty",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "2",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Сложность",
+      "text": "Уровень сложности: 0 — новичок, 1 — ученик, 2 — адепт, 3 — эксперт, 4 — мастер, 5 — легенда. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / GamePlay",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/GamePlay"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "GamePlay",
+      "key": "bShowFloatingQuestMarkers",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Маркеры заданий над целями",
+      "text": "Значки над людьми и предметами, связанными с активным заданием. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / GamePlay",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/GamePlay"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "GamePlay",
+      "key": "bShowQuestMarkers",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Маркеры заданий на карте и компасе",
+      "text": "Показывать отметки заданий на карте и компасе.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / GamePlay",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/GamePlay"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "fMouseHeadingSensitivity",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "0.0125",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Чувствительность мыши",
+      "text": "Скорость поворота камеры мышью — тот же ползунок чувствительности в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Controls",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Controls"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "fGamepadHeadingSensitivity",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "0.6667",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Чувствительность геймпада",
+      "text": "Скорость поворота камеры стиком геймпада.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Controls",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Controls"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "bInvertYValues",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Инверсия по вертикали",
+      "text": "1 — движение мыши вверх наклоняет камеру вниз и наоборот. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Controls",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Controls"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "bAlwaysRunByDefault",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Бег по умолчанию",
+      "text": "1 — персонаж по умолчанию бежит, 0 — идёт шагом (бежать при этом всё равно можно).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Controls",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Controls"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "bGamePadRumble",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Вибрация геймпада",
+      "text": "1 — геймпад вибрирует, 0 — без вибрации. Меняется и в настройках игры.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Controls",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Controls"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Particles",
+      "key": "iMaxDesired",
+      "file": "SkyrimPrefs.ini",
+      "type": "int",
+      "default": "750",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Число частиц",
+      "text": "Сколько частиц — дыма, искр, огоньков и подобных эффектов — игра старается выводить; это желаемое число, а не строгий предел. По наблюдениям STEP, при очень больших значениях некоторые ветреные метели становятся слишком сильными.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Particles",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Particles"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "SaveGame",
+      "key": "fAutosaveEveryXMins",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "15.0000",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Интервал автосохранения",
+      "text": "Через сколько минут делать автосохранение по таймеру. Работает только при bSaveOnPause=1 ([MAIN]).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / SaveGame",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/SaveGame"
+        },
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / MAIN",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/MAIN"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "AudioMenu",
+      "key": "fAudioMasterVolume",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.0000",
+      "range": null,
+      "tags": [
+        "audio"
+      ],
+      "title": "Общая громкость",
+      "text": "Общая громкость звука — тот же ползунок в настройках звука игры. 0 — без звука, 1 — стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / AudioMenu",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/AudioMenu"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Water",
+      "key": "bUseWaterDisplacements",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Рябь на воде",
+      "text": "Рябь и след на воде, например когда персонаж идёт по ней или плывёт. STEP советует оставить 1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Water",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Water"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "TerrainManager",
+      "key": "fBlockLevel0Distance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "35000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность подробного LOD (уровень 4)",
+      "text": "До какого расстояния показывается самый подробный уровень дальних упрощённых моделей (LOD4); дальше идут более грубые уровни. Пресеты: Low 15000, Medium 20000, High 35000, Ultra 60000.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / TerrainManager",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/TerrainManager"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "TerrainManager",
+      "key": "fBlockLevel1Distance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "70000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность LOD уровня 8",
+      "text": "До какого расстояния показывается следующий, более грубый уровень дальних моделей (LOD8). Пресеты: Low 25000, Medium 32000, High 70000, Ultra 90000.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / TerrainManager",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/TerrainManager"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "TerrainManager",
+      "key": "fBlockMaximumDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "250000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность LOD уровня 16",
+      "text": "Предельная дальность самого грубого уровня дальних моделей (LOD16). Пресеты: Low и Medium 100000, High и Ultra 250000.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / TerrainManager",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/TerrainManager"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "TerrainManager",
+      "key": "fSplitDistanceMult",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.5000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Множитель дальности рельефа",
+      "text": "Множитель расстояний, на которых сменяются уровни упрощения дальнего рельефа: больше значение — подробная земля видна дальше. Пресеты: Low 0.5, Medium 1.1, High и Ultra 1.5.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / TerrainManager",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/TerrainManager"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "TerrainManager",
+      "key": "fTreeLoadDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "75000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность дальних деревьев",
+      "text": "До какого расстояния видны упрощённые дальние деревья (LOD деревьев). Пресеты: Low 12500, Medium, High и Ultra 75000.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / TerrainManager",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/TerrainManager"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Trees",
+      "key": "bRenderSkinnedTrees",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Skinned-деревья",
+      "text": "Включает отрисовку деревьев вида skinned — отдельного типа моделей деревьев. От неё зависят fTreesMidLODSwitchDist и дальности LOD деревьев в [Display].",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Trees",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Trees"
+        },
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Display",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Display"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Trees",
+      "key": "uiMaxSkinnedTreesToRender",
+      "file": "SkyrimPrefs.ini",
+      "type": "uint",
+      "default": "40",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Предел skinned-деревьев",
+      "text": "Сколько деревьев вида skinned игра рисует одновременно.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Trees",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Trees"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "fGrassStartFadeDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "7000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность травы",
+      "text": "С какого расстояния трава начинает исчезать — тот же параметр, что ползунок дальности травы в настройках игры. Пределы ползунка задают fGrassMinStartFadeDistance и fGrassMaxStartFadeDistance. Пресеты: Low 1000, Medium 2300, High и Ultra 7000.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Grass",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Grass"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "fGrassMaxStartFadeDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "7000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Максимум ползунка травы",
+      "text": "Верхний предел ползунка дальности травы в настройках игры (fGrassStartFadeDistance).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Grass",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Grass"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "fGrassMinStartFadeDistance",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "0.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Минимум ползунка травы",
+      "text": "Нижний предел ползунка дальности травы в настройках игры (fGrassStartFadeDistance).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Grass",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Grass"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Decals",
+      "key": "bDecals",
+      "file": "SkyrimPrefs.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Следы на поверхностях",
+      "text": "Включает декали — следы и отметины на поверхностях. 0 — декалей нет; в пресете Low они выключены.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Decals",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Decals"
+        },
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Decals",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Decals"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Decals",
+      "key": "uMaxSkinDecals",
+      "file": "SkyrimPrefs.ini",
+      "type": "uint",
+      "default": "100",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Следов на коже",
+      "text": "Сколько декалей на коже персонажей может быть одновременно; это отдельный предел, не общий с остальными декалями. Пресеты: Low 0, Medium 35, High и Ultra 100.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Decals",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Decals"
+        },
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / Decals",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/Decals"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "LOD",
+      "key": "fLODFadeOutMultActors",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность прорисовки персонажей",
+      "text": "Множитель дальности, на которой персонажи и существа исчезают вдали; тот же параметр, что ползунок в настройках игры. Пресеты: Low 5, Medium 7, High 9, Ultra 15.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / LOD",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/LOD"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "LOD",
+      "key": "fLODFadeOutMultItems",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность прорисовки предметов",
+      "text": "Множитель дальности, на которой мелкие предметы исчезают вдали; тот же параметр, что ползунок в настройках игры. Пресеты: Low 1.5, Medium 3, High 6, Ultra 10.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / LOD",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/LOD"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "LOD",
+      "key": "fLODFadeOutMultObjects",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Дальность прорисовки объектов",
+      "text": "Множитель дальности, на которой объекты исчезают вдали; тот же параметр, что ползунок в настройках игры. Пресеты: Low 5, Medium 7, High 9, Ultra 30.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / LOD",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/LOD"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        },
+        {
+          "title": "Пресеты лаунчера игры (Low.ini, Medium.ini, High.ini, Ultra.ini)",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "LOD",
+      "key": "fLODFadeOutMultSkyCell",
+      "file": "SkyrimPrefs.ini",
+      "type": "float",
+      "default": "1.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Множитель «неисчезающих» объектов",
+      "text": "Множитель к fSkyCellRefFadeDistance ([MAIN]) — дальности объектов, помеченных как не исчезающие вдали.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE SkyrimPrefs INI / LOD",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SkyrimPrefs_INI/LOD"
+        },
+        {
+          "title": "Skyrim\\SkyrimPrefs.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "uGridsToLoad",
+      "file": "Skyrim.ini",
+      "type": "uint",
+      "default": "5",
+      "range": null,
+      "tags": [
+        "graphics",
+        "stability"
+      ],
+      "title": "Зона полной загрузки мира",
+      "text": "Сколько ячеек мира вокруг игрока загружается полностью; ячейка — квадрат, на которые игра делит карту. По проверке STEP в Skyrim 2011 года значение меньше 5 игра поднимала до 5, а чётное — до следующего нечётного; для Special Edition STEP это не обновлял. STEP советует оставить стандартное значение (5).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "uExterior Cell Buffer",
+      "file": "Skyrim.ini",
+      "type": "uint",
+      "default": "36",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Запас ячеек на улице",
+      "text": "Сколько ячеек мира игра держит в памяти под открытым небом. По совету STEP значение должно быть не меньше (uGridsToLoad + 1)², чтобы следующая ячейка уже была загружена: для 5 это 36. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "uInterior Cell Buffer",
+      "file": "Skyrim.ini",
+      "type": "uint",
+      "default": "3",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Запас ячеек в помещениях",
+      "text": "Сколько ячеек-помещений (дома, пещеры) игра держит в памяти. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "bAlwaysActive",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Не ставить на паузу вне фокуса",
+      "text": "1 — игра продолжает работать, когда вы переключаетесь в другое окно (удобно в оконном режиме); 0 — игра встаёт на паузу. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "sLanguage",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "ENGLISH",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Язык субтитров",
+      "text": "Какие языковые файлы субтитров загружает игра (в файле игры — ENGLISH). Язык озвучки этим ключом не меняется: он зависит от того, на каком языке установлена игра. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "sLocalSavePath",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "Saves\\",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Папка сохранений",
+      "text": "Подпапка для сохранений внутри папки игры в «Документы\\My Games». Полный путь сюда записать нельзя. Mod Organizer подставляет своё значение, если у профиля свои сохранения. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "sIntroSequence",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "BGS_Logo.bik",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Заставка при запуске",
+      "text": "Ролик, который играет при запуске игры (логотип Bethesda). Пустое значение — заставка пропускается; несколько роликов перечисляются через запятую, файлы лежат в Data\\Video. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "sTestFile1",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "Dawnguard.esm",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Принудительный плагин 1",
+      "text": "Ключи sTestFile1–sTestFile10 подгружают плагины в обход обычного списка загрузки; в файле игры здесь записаны DLC. По данным STEP для Skyrim 2011 года, архивы BSA таких плагинов сами не подключаются.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "sTestFile2",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "HearthFires.esm",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Принудительный плагин 2",
+      "text": "Ключи sTestFile1–sTestFile10 подгружают плагины в обход обычного списка загрузки; в файле игры здесь записаны DLC. По данным STEP для Skyrim 2011 года, архивы BSA таких плагинов сами не подключаются.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "sTestFile3",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "Dragonborn.esm",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Принудительный плагин 3",
+      "text": "Ключи sTestFile1–sTestFile10 подгружают плагины в обход обычного списка загрузки; в файле игры здесь записаны DLC. По данным STEP для Skyrim 2011 года, архивы BSA таких плагинов сами не подключаются.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "bBorderRegionsEnabled",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Границы мира",
+      "text": "1 — на краях карты действуют невидимые границы, за них не пройти; 0 — границы снимаются. STEP советует оставить 1. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "bDisableAllGore",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Без крови",
+      "text": "1 — игра не показывает кровь: ни пятен, ни эффектов; 0 — кровь показывается. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "fEncumberedReminderTimer",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "30.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Напоминание о перегрузе",
+      "text": "Раз в сколько секунд игра повторяет сообщение о перегрузе, пока вы несёте слишком много. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "General",
+      "key": "bBackgroundLoadVMData",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Фоновая загрузка данных скриптов",
+      "text": "По предположению STEP (со знаком вопроса), разрешает загружать данные скриптов Papyrus в фоне. Подтверждённого описания нет, в том числе для Special Edition. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / General",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/General"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Archive",
+      "key": "sResourceArchiveList",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "Skyrim - Misc.bsa, Skyrim - Shaders.bsa, Skyrim - Interface.bsa, Skyrim - Animations.bsa, Skyrim - Meshes0.bsa, Skyrim - Meshes1.bsa, Skyrim - Sounds.bsa",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Архивы игры (список 1)",
+      "text": "Архивы BSA, которые игра загружает сама, без плагина: в файле игры здесь модели, звуки, интерфейс и прочие файлы самой игры. Продолжение списка — sResourceArchiveList2. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Archive",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Archive"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Archive",
+      "key": "sResourceArchiveList2",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "Skyrim - Voices_en0.bsa, Skyrim - Textures0.bsa, Skyrim - Textures1.bsa, Skyrim - Textures2.bsa, Skyrim - Textures3.bsa, Skyrim - Textures4.bsa, Skyrim - Textures5.bsa, Skyrim - Textures6.bsa, Skyrim - Textures7.bsa, Skyrim - Textures8.bsa, Skyrim - Patch.bsa",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Архивы игры (список 2)",
+      "text": "Продолжение sResourceArchiveList: в файле игры здесь архив озвучки (в английской версии — Skyrim - Voices_en0.bsa), текстуры и патч. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Archive",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Archive"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Papyrus",
+      "key": "bEnableLogging",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Журнал скриптов Papyrus",
+      "text": "Papyrus — язык скриптов игры и модов. 1 — игра пишет журнал скриптов на диск, он нужен для поиска ошибок модов; 0 — журнал не пишется совсем, даже при bEnableTrace=1. STEP советует держать 0, если журнал не нужен.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "Creation Kit wiki: INI Settings (Papyrus)",
+          "url": "https://ck.uesp.net/wiki/INI_Settings_(Papyrus)"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Papyrus",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Papyrus"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Papyrus",
+      "key": "bEnableTrace",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Отладочные сообщения скриптов",
+      "text": "1 — в журнал Papyrus попадают сообщения, которые скрипты выводят командами трассировки (Trace). Работает только при bEnableLogging=1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "Creation Kit wiki: INI Settings (Papyrus)",
+          "url": "https://ck.uesp.net/wiki/INI_Settings_(Papyrus)"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Papyrus",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Papyrus"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Papyrus",
+      "key": "bLoadDebugInformation",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Номера строк в ошибках скриптов",
+      "text": "1 — в сообщениях об ошибках скриптов появляются номера строк, ценой дополнительной памяти. Полезно авторам модов при отладке.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "Creation Kit wiki: INI Settings (Papyrus)",
+          "url": "https://ck.uesp.net/wiki/INI_Settings_(Papyrus)"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Papyrus",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Papyrus"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Papyrus",
+      "key": "bEnableProfiling",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "stability",
+        "performance"
+      ],
+      "title": "Профилировщик скриптов",
+      "text": "1 — включает профилировщик скриптов: замеры для авторов модов, сколько времени занимают скрипты. Скрипты при этом работают немного медленнее.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "Creation Kit wiki: INI Settings (Papyrus)",
+          "url": "https://ck.uesp.net/wiki/INI_Settings_(Papyrus)"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Papyrus",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Papyrus"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Papyrus",
+      "key": "fPostLoadUpdateTimeMS",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "500.0",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": null,
+      "text": null,
+      "caution": null,
+      "sources": [
+        {
+          "title": "Creation Kit wiki: INI Settings (Papyrus)",
+          "url": "https://ck.uesp.net/wiki/INI_Settings_(Papyrus)"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Papyrus",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Papyrus"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      },
+      "dropped": true
+    },
+    {
+      "section": "Papyrus",
+      "key": "iMaxAllocatedMemoryBytes",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": null,
+      "range": null,
+      "tags": [
+        "stability",
+        "performance"
+      ],
+      "title": "Память под стеки скриптов",
+      "text": "Предел памяти в байтах, которую движок скриптов Papyrus отводит под стеки выполняемых функций. Когда предел достигнут, новые вызовы ждут, пока память освободится.",
+      "caution": "Огромные значения ставить незачем: по вики Creation Kit (написана для Skyrim 2011) и отчётам игроков на форуме STEP, они приводили к подтормаживаниям и вылетам.",
+      "sources": [
+        {
+          "title": "Creation Kit wiki: INI Settings (Papyrus)",
+          "url": "https://ck.uesp.net/wiki/INI_Settings_(Papyrus)"
+        },
+        {
+          "title": "STEP forum: CTD and Papyrus tweaks",
+          "url": "https://stepmodifications.org/forum/topic/297-ctd-and-papyrus-tweaks/"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Papyrus",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Papyrus"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fDefaultWorldFOV",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": null,
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Угол обзора",
+      "text": "Угол обзора мира в градусах — сколько видно на экране от первого и от третьего лица. Больше значение — шире обзор. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fDefaultFOV",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": null,
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Угол обзора в меню",
+      "text": "Угол обзора в меню — например, при взломе замков и в инвентаре. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bLockFrameRate",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": null,
+      "range": null,
+      "tags": [
+        "performance",
+        "graphics"
+      ],
+      "title": "Ограничение 60 кадров/с",
+      "text": "1 — игра не выводит больше 60 кадров в секунду; 0 — снимает это ограничение. STEP советует снимать его вместе с модом SSE Display Tweaks, который берёт ограничение кадров на себя.",
+      "caution": "Физика игры рассчитана на 60 кадров/с: при большей частоте без исправления (например, из SSE Display Tweaks) персонажи могут дёргаться, а предметы — разлетаться.",
+      "sources": [
+        {
+          "title": "STEP: SkyrimSE Display Settings",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:Display_Settings"
+        },
+        {
+          "title": "STEP: SkyrimSE SSE Display Tweaks",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SSE_Display_Tweaks"
+        },
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / HAVOK",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/HAVOK"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fLightLODRange",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "500.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Длина угасания света",
+      "text": "На каком отрезке за дальностью fLightLODStartFade (SkyrimPrefs.ini) свет от источников постепенно гаснет. Больше значение — свет гаснет на большем расстоянии. Описание взято с вики STEP для Skyrim 2011; для SE подтверждены только сам ключ и стандартное значение 500.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "sScreenShotBaseName",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "ScreenShot",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Имя и папка скриншотов",
+      "text": "Начало имени файлов скриншотов, можно вместе с путём к папке. По умолчанию «ScreenShot» — снимки сохраняются в папку игры. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bAllowScreenshot",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Скриншоты по Print Screen",
+      "text": "1 — клавиша Print Screen сохраняет скриншот игры в файл, 0 — нет. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bShowMarkers",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Служебные маркеры",
+      "text": "1 — показывает в игре служебные маркеры объектов и их границы, как в редакторе Creation Kit. Для обычной игры — 0. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fDecalLifetime",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "30.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Время жизни следов",
+      "text": "Сколько секунд держатся некоторые следы на поверхностях. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fShadowLODMaxStartFade",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "1000.0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": null,
+      "text": null,
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      },
+      "dropped": true
+    },
+    {
+      "section": "Display",
+      "key": "fSpecularLODMaxStartFade",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "2000.0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": null,
+      "text": null,
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      },
+      "dropped": true
+    },
+    {
+      "section": "Display",
+      "key": "fLightLODMaxStartFade",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "3500.0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": null,
+      "text": null,
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      },
+      "dropped": true
+    },
+    {
+      "section": "Display",
+      "key": "iShadowMapResolutionPrimary",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "2048",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": null,
+      "text": null,
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Display",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Display"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      },
+      "dropped": true
+    },
+    {
+      "section": "Display",
+      "key": "fShadowDirectionalBiasScale",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Смещение теней от солнца",
+      "text": "Меньше значение — тени реже «отрываются» от предметов, но на поверхностях чаще появляются полосы из теней; больше — наоборот.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "bDisableShadowJumps",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Плавное движение теней",
+      "text": "1 — тени постоянно двигаются вслед за солнцем (так в Special Edition по умолчанию); 0 — старый способ: тени сдвигаются время от времени, частоту и скорость сдвига задают fSunUpdateThreshold и fSunShadowUpdateTime. По наблюдениям STEP, оба режима в отдельных местах могут давать мерцание теней.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Display",
+      "key": "fFirstSliceDistance",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "2000.0000",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Радиус чётких теней",
+      "text": "Расстояние вокруг игрока, где тени рисуются в полном разрешении; дальше, до fShadowDistance (SkyrimPrefs.ini), они грубее. Иногда видна граница между этими зонами.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP forum: Shadow Optimization for SSE",
+          "url": "https://stepmodifications.org/forum/topic/15233-shadow-optimization-for-sse"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "bAllowCreateGrass",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Создавать траву на ходу",
+      "text": "1 — игра создаёт траву при загрузке местности. Другой способ — готовый кэш травы (bAllowLoadGrass); руководство STEP для Skyrim 2011 года советует создание на ходу.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "bAllowLoadGrass",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Трава из кэша",
+      "text": "1 — игра берёт траву из готового кэша (файлы .gid) вместо того, чтобы создавать её на ходу. Обычно выключено: по данным STEP для Skyrim 2011 года, кэш из оригинальной игры не подходит к её обновлённой версии.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "bDrawShaderGrass",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Трава",
+      "text": "Включает отрисовку травы: при 0 травы нет совсем. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "fGrassFadeRange",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "1000.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Плавность исчезания травы",
+      "text": "Длина отрезка, на котором трава плавно исчезает после дальности fGrassStartFadeDistance (SkyrimPrefs.ini). Больше значение — граница травы мягче и меньше бросается в глаза. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "fGrassWindMagnitudeMax",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "125.0000",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Ветер в траве (максимум)",
+      "text": "Насколько сильно ветер может колыхать траву. Если и это значение, и fGrassWindMagnitudeMin равны 0, трава не шевелится. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "fGrassWindMagnitudeMin",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "5.0000",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Ветер в траве (минимум)",
+      "text": "Наименьшая сила, с которой ветер колышет траву. Если и это значение, и fGrassWindMagnitudeMax равны 0, трава не шевелится. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "iGrassCellRadius",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "2",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Радиус травы в ячейках",
+      "text": "В скольких ячейках вокруг игрока рисуется трава. STEP советует (uGridsToLoad − 1) / 2, то есть 2 при uGridsToLoad=5; по наблюдениям STEP в Skyrim 2011 года при большем значении трава вскоре пропадала, при меньшем — резко появлялась.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "iMaxGrassTypesPerTexure",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "2",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Видов травы на тип земли",
+      "text": "Сколько разных видов травы может расти на одном типе земли. Моды травы часто просят поднять это число. Ключ пишется с опечаткой (Texure) — именно так его читает игра. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Grass",
+      "key": "iMinGrassSize",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "20",
+      "range": null,
+      "tags": [
+        "graphics",
+        "performance"
+      ],
+      "title": "Густота травы",
+      "text": "Чем меньше число, тем гуще трава; 0 убирает траву совсем. Моды травы обычно указывают своё значение. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Grass",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Grass"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Camera",
+      "key": "fMouseWheelZoomSpeed",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "0.8000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Скорость приближения камеры",
+      "text": "Скорость приближения и отдаления камеры колёсиком мыши от третьего лица. От неё же зависит, как быстро камера переходит от первого лица к третьему. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Camera",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Camera"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "fDialogueHardStopAngle1P",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "45.0000",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Поворот камеры в разговоре (1-е лицо)",
+      "text": "На сколько градусов можно повернуть камеру во время разговора от первого лица; 180 — без ограничения. Учтите: от первого лица персонаж поворачивается вместе с камерой. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Controls",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Controls"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "fDialogueHardStopAngle3P",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "55.0000",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Поворот камеры в разговоре (3-е лицо)",
+      "text": "На сколько градусов от направления, куда повёрнут персонаж, можно повернуть камеру во время разговора от третьего лица; 180 — без ограничения. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Controls",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Controls"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "fDialogueSoftStopAngle1P",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "20.0000",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Сопротивление камеры в разговоре (1-е лицо)",
+      "text": "С какого угла камера в разговоре от первого лица начинает «сопротивляться» повороту мышью. Если значение не меньше fDialogueHardStopAngle1P, сопротивления нет. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Controls",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Controls"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Controls",
+      "key": "fDialogueSoftStopAngle3P",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "25.0000",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Сопротивление камеры в разговоре (3-е лицо)",
+      "text": "С какого угла камера в разговоре от третьего лица начинает «сопротивляться» повороту мышью. Если значение не меньше fDialogueHardStopAngle3P, сопротивления нет. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Controls",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Controls"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Interface",
+      "key": "bShowTutorials",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Обучающие подсказки",
+      "text": "1 — показывать всплывающие обучающие подсказки, 0 — не показывать. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Interface",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Interface"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "SaveGame",
+      "key": "iAutoSaveCount",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "3",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Число автосохранений",
+      "text": "Сколько автосохранений хранит игра; когда их больше, самое старое удаляется. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / SaveGame",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/SaveGame"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "SaveGame",
+      "key": "bDisableAutoSave",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Отключить автосохранения",
+      "text": "1 — отключает все автосохранения, даже если они включены в других настройках. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / SaveGame",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/SaveGame"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "SaveGame",
+      "key": "bAllowScriptedAutosave",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Автосохранения от скриптов",
+      "text": "Разрешает автосохранения, которые запускают скрипты. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / SaveGame",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/SaveGame"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "SaveGame",
+      "key": "bAllowScriptedForceSave",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Принудительные сохранения от скриптов",
+      "text": "Разрешает принудительные сохранения, которые запускают скрипты. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / SaveGame",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/SaveGame"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "SaveGame",
+      "key": "bDisplayMissingContentDialogue",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Предупреждение о пропавших плагинах",
+      "text": "1 — при загрузке сохранения, в котором были плагины, удалённые с тех пор из списка, игра показывает предупреждение. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / SaveGame",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/SaveGame"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "HAVOK",
+      "key": "fMaxTime",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "0.0166666675",
+      "range": null,
+      "tags": [
+        "stability"
+      ],
+      "title": "Шаг физики",
+      "text": "Шаг расчёта физики в секундах. Физика привязана к частоте кадров, поэтому STEP советует ставить 1 / предел кадров: для 60 кадров/с это примерно 0.0167. SSE Display Tweaks умеет подстраивать его сам, но, по STEP, не всегда, поэтому значение лучше выставить и здесь.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / HAVOK",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/HAVOK"
+        },
+        {
+          "title": "STEP: SkyrimSE SSE Display Tweaks",
+          "url": "https://stepmodifications.org/wiki/SkyrimSE:SSE_Display_Tweaks"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Trees",
+      "key": "bEnableTreeAnimations",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Анимация деревьев",
+      "text": "1 — деревья рисуются «живыми», анимированными; 0 — все деревья неподвижны. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Trees",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Trees"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Trees",
+      "key": "bEnableTrees",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Подвижные деревья",
+      "text": "По наблюдениям STEP действует так же, как bEnableTreeAnimations: при 0 все деревья неподвижны. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Trees",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Trees"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Trees",
+      "key": "fUpdateBudget",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "1.5000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Бюджет анимации деревьев",
+      "text": "По наблюдениям STEP, задаёт, сколько ресурсов отводится на анимацию деревьев; 0 фактически останавливает их движение. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Trees",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Trees"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Water",
+      "key": "bReflectLODLand",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "1",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Отражение дальнего рельефа",
+      "text": "Отражение дальних гор и холмов в воде. Для Skyrim 2011 STEP советовал оставлять 1.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Water",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Water"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Water",
+      "key": "bReflectLODObjects",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Отражение дальних объектов",
+      "text": "Отражение дальних упрощённых объектов (LOD) в воде. Для Skyrim 2011 STEP советовал включать (1).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Water",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Water"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Water",
+      "key": "bReflectLODTrees",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Отражение дальних деревьев",
+      "text": "Отражение дальних деревьев в воде. Для Skyrim 2011 STEP советовал включать (1).",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Water",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Water"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Water",
+      "key": "bReflectSky",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": null,
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Отражение неба",
+      "text": "Отражение неба в воде. По наблюдениям STEP в Skyrim 2011 года, при движении камеры оно иногда выглядело с ошибками.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Water",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Water"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Weather",
+      "key": "fSunBaseSize",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "425.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Размер солнца",
+      "text": "Размер солнечного диска на небе. При 0 солнца не видно, но день остаётся светлым. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Weather",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Weather"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Weather",
+      "key": "fSunGlareSize",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "600.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Блик вокруг солнца",
+      "text": "Размер ореола вокруг солнца. Даже 0 не убирает его полностью, а очень большие значения дают полосу на экране. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Weather",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Weather"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "fMapWorldMaxPitch",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "75.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Наклон карты: верхний предел",
+      "text": "Насколько можно наклонить камеру карты мира (её поворачивают с зажатой правой кнопкой мыши). STEP советует 90 — тогда камеру можно поставить перпендикулярно карте. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "fMapWorldMinPitch",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "15.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Наклон карты: нижний предел",
+      "text": "Нижний предел наклона камеры карты мира; 0 позволяет смотреть на карту строго сверху вниз. STEP советует 0. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "fMapWorldYawRange",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "80.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Поворот карты",
+      "text": "На сколько можно поворачивать камеру карты мира вокруг; по данным STEP значение 400 даёт полный оборот. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "bWorldMapNoSkyDepthBlur",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Размытие неба на карте",
+      "text": "1 — убирает лёгкое размытие неба на карте мира. Разница почти незаметна. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "fWorldMapDepthBlurScale",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "0.3000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Размытие карты",
+      "text": "Сила размытия по глубине на карте мира. STEP советует 0. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "fWorldMapMaximumDepthBlur",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "0.4500",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Наибольшее размытие карты",
+      "text": "Предел размытия по глубине на карте мира. STEP советует 0. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "MapMenu",
+      "key": "fWorldMapNearDepthBlurScale",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "4.0000",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Размытие карты на высоте",
+      "text": "Размытие по глубине на карте мира «на больших высотах» — так его описывает STEP, подробнее не уточняя. STEP советует 0. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / MapMenu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/MapMenu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Menu",
+      "key": "iConsoleSizeScreenPercent",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "40",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Высота консоли",
+      "text": "Высота консоли в процентах от высоты экрана: 40 — консоль занимает нижние 40 %. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Menu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Menu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Menu",
+      "key": "iConsoleTextSize",
+      "file": "Skyrim.ini",
+      "type": "int",
+      "default": "20",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Шрифт консоли",
+      "text": "Размер шрифта в консоли. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Menu",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Menu"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "VATS",
+      "key": "bVATSDisable",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Без кинокамеры при убийстве издалека",
+      "text": "1 — отключает показ крупным планом цели, убитой издалека; добивания в ближнем бою этим не отключаются. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / VATS",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/VATS"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Fonts",
+      "key": "sFontConfigFile",
+      "file": "Skyrim.ini",
+      "type": "string",
+      "default": "Interface\\FontConfig.txt",
+      "range": null,
+      "tags": [
+        "interface"
+      ],
+      "title": "Файл шрифтов",
+      "text": "Путь к файлу, где перечислены шрифты интерфейса. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Fonts",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Fonts"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "LOD",
+      "key": "fDistanceMultiplier",
+      "file": "Skyrim.ini",
+      "type": "float",
+      "default": "1.0000",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Общий множитель дальности LOD",
+      "text": "По наблюдениям STEP — общий множитель для многих дальностей упрощённых моделей (LOD). Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / LOD",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/LOD"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Animation",
+      "key": "bEnableHavokHit",
+      "file": "Skyrim.ini",
+      "type": "bool",
+      "default": "0",
+      "range": null,
+      "tags": [
+        "gameplay"
+      ],
+      "title": "Отклик на удар",
+      "text": "1 — персонажи, по которым вы бьёте, слегка пошатываются от ударов. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Animation",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Animation"
+        },
+        {
+          "title": "STEP forum: Skyrim Special Edition Default Values for All Valid INI Settings",
+          "url": "https://stepmodifications.org/forum/topic/11523-skyrim-special-edition-default-values-for-all-valid-ini-settings"
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    },
+    {
+      "section": "Decals",
+      "key": "uMaxSkinDecalPerActor",
+      "file": "Skyrim.ini",
+      "type": "uint",
+      "default": "60",
+      "range": null,
+      "tags": [
+        "graphics"
+      ],
+      "title": "Следов на одном персонаже",
+      "text": "Сколько следов на коже может быть на одном персонаже. Описание STEP — для Skyrim 2011; для SE подтверждены ключ и стандартное значение.",
+      "caution": null,
+      "sources": [
+        {
+          "title": "STEP: Skyrim INI (Skyrim LE) / Decals",
+          "url": "https://stepmodifications.org/wiki/Guide:Skyrim_INI/Decals"
+        },
+        {
+          "title": "Skyrim_Default.ini игры",
+          "url": ""
+        }
+      ],
+      "checked": {
+        "by": "independent-accuracy",
+        "on": "2026-11-18"
+      }
+    }
+  ],
+  "factCheck": {
+    "round1": "2026-11-18",
+    "note": "independent-accuracy x3: defaults vs game files; SkyrimPrefs vs STEP SE; Skyrim.ini vs STEP LE/SE + CK wiki (search excerpts)",
+    "round2": "2026-11-18",
+    "caveat": "descriptions backed only by STEP's Skyrim 2011 pages carry an explicit note"
+  }
+}

@@ -1,0 +1,415 @@
+/* app/src/PairPatches.css */
+/* DXMod — «Умные патчи», этап B: патчи для пары на Nexus (инспектор мода и окно установки). */
+
+.ppn-root,
+.ppn-root * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ppn-root {
+  width: 100%;
+  max-width: 100%;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.ppn-root h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.ppn-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ppn-description {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ppn-root .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ppn-results > .button {
+  align-self: flex-start;
+}
+
+.ppn-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.ppn-spin {
+  flex: 0 0 auto;
+  animation: ppn-rotate 1s linear infinite;
+}
+
+@keyframes ppn-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ppn-results {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.ppn-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ppn-summary__main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--good);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.ppn-summary__main--none {
+  color: var(--text);
+}
+
+.ppn-subtle {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ppn-note {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ppn-error-block {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--panel));
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ppn-error-block > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.ppn-error-block > span {
+  flex: 1 1 180px;
+}
+
+.ppn-error-block > button {
+  margin-left: auto;
+}
+
+.ppn-error {
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ppn-empty {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ppn-no-obvious {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 3px 0;
+}
+
+.ppn-candidate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.ppn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+}
+
+.ppn-card__heading {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ppn-card__title {
+  flex: 1 1 180px;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ppn-adult {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line));
+  border-radius: 5px;
+  color: var(--danger);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ppn-preferred {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ppn-meta {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ppn-partners {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ppn-break {
+  overflow-wrap: anywhere;
+}
+
+.ppn-disabled {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ppn-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--danger) 7%, var(--panel));
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ppn-warning svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.ppn-why,
+.ppn-other {
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ppn-why summary,
+.ppn-other summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  color: var(--muted);
+  line-height: 1.45;
+  list-style: none;
+}
+
+.ppn-why summary::-webkit-details-marker,
+.ppn-other summary::-webkit-details-marker {
+  display: none;
+}
+
+.ppn-why summary svg,
+.ppn-other summary svg {
+  flex: 0 0 auto;
+  transition: transform 150ms ease;
+}
+
+.ppn-why[open] > summary svg,
+.ppn-other[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.ppn-why ul {
+  margin: 7px 0 0;
+  padding-left: 19px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.ppn-why li + li {
+  margin-top: 3px;
+}
+
+.ppn-other {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.ppn-other[open] > .ppn-candidate-list {
+  margin-top: 9px;
+}
+
+.ppn-installed {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ppn-installed__label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ppn-inline-button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ppn-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+.ppn-root .button:focus-visible,
+.ppn-inline-button:focus-visible,
+.ppn-why summary:focus-visible,
+.ppn-other summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ppn-root button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ppn-root--compact .ppn-card {
+  gap: 6px;
+  padding: 9px 10px;
+}
+
+.ppn-root--compact .ppn-candidate-list {
+  gap: 6px;
+}
+
+.ppn-root--compact .ppn-card__title {
+  font-size: 13px;
+}
+
+.ppn-root--compact .ppn-partners {
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .ppn-card {
+    padding: 9px;
+  }
+
+  .ppn-card__actions {
+    align-items: stretch;
+  }
+
+  .ppn-card__actions .button {
+    width: 100%;
+  }
+
+  .ppn-error-block > button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppn-spin {
+    animation: none;
+  }
+
+  .ppn-why summary svg,
+  .ppn-other summary svg {
+    transition: none;
+  }
+}
+
+/* The live region holds only the «Ищу на Nexus…» line. */
+.ppn-live:empty {
+  min-height: 0;
+}
+
+/* The installer's success screen is centred: the finder reads left to right like the mod card. */
+.install-success .ppn-root {
+  margin-top: 16px;
+  text-align: left;
+}

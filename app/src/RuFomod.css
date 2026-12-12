@@ -1,0 +1,291 @@
+/* DXMod — выбор FOMOD при установке перевода. */
+
+.rr-tf-root {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rr-tf-root * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.rr-tf-root :is(button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.rr-tf-root button:disabled {
+  cursor: not-allowed;
+}
+
+.rr-tf-header {
+  display: grid;
+  gap: 5px;
+}
+
+.rr-tf-eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rr-tf-header h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-header h3 {
+  margin: 9px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-module-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-groups {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rr-tf-group {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.rr-tf-group legend {
+  max-width: 100%;
+  padding: 0 6px;
+  font-weight: 750;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-group-hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rr-tf-options {
+  display: grid;
+  gap: 7px;
+}
+
+.rr-tf-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  cursor: pointer;
+  transition:
+    border-color 170ms ease,
+    background 170ms ease;
+}
+
+.rr-tf-option:hover:not(.rr-tf-option--disabled) {
+  border-color: var(--accent);
+}
+
+.rr-tf-option--selected {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.rr-tf-option--disabled {
+  cursor: default;
+}
+
+.rr-tf-option--disabled:not(.rr-tf-option--selected) {
+  opacity: 0.65;
+}
+
+.rr-tf-option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.rr-tf-option input:disabled {
+  cursor: not-allowed;
+}
+
+.rr-tf-option-content {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rr-tf-option-head {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-width: 0;
+}
+
+.rr-tf-option-head strong {
+  flex: 1 1 160px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-description {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-badge--required {
+  color: var(--muted);
+}
+
+.rr-tf-badge--recommended {
+  color: var(--good);
+}
+
+.rr-tf-badge--couldBeUsable {
+  color: var(--rr-warning);
+}
+
+.rr-tf-badge--notUsable {
+  color: var(--danger);
+}
+
+.rr-tf-image {
+  flex: 0 1 130px;
+  display: block;
+  width: auto;
+  max-width: 130px;
+  max-height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.rr-tf-validation {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 0 0;
+  color: var(--rr-warning);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-validation svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.rr-tf-error {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rr-tf-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.rr-tf-actions-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rr-tf-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.rr-tf-next svg {
+  flex: none;
+}
+
+.rr-tf-busy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .rr-tf-group {
+    padding: 10px;
+  }
+
+  .rr-tf-option {
+    flex-wrap: wrap;
+  }
+
+  .rr-tf-image {
+    max-width: min(100%, 160px);
+    max-height: 140px;
+    margin-left: 26px;
+  }
+
+  .rr-tf-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-tf-root *,
+  .rr-tf-root *::before,
+  .rr-tf-root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

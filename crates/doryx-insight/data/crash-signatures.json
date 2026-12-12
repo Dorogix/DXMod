@@ -1,0 +1,1401 @@
+{
+  "version": 1,
+  "about": "«База известных вылетов» DXMod (design note docs\\notes\\crash-explain-design.md §2). Тексты свои; у каждой записи публичные источники. checked: null — запись ждёт проверки фактов и игнорируется приложением.",
+  "entries": [
+    {
+      "id": "skse-cosave-papyrus-overload",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$skse"
+          },
+          {
+            "objectAny": [
+              "SaveStorageWrapper",
+              "BGSSaveLoadManager",
+              "SKSEPersistentObjectStorage",
+              "SaveFileHandleReaderWriter"
+            ]
+          },
+          {
+            "papyrus": {
+              "overstressed": true
+            }
+          }
+        ]
+      },
+      "title": "Перегрузка скриптов при сохранении или загрузке",
+      "text": "Игра упала при сохранении или загрузке сейва: SKSE работал с данными скриптов в ко-сейве (файл .skse рядом с сейвом), а скриптовый движок Papyrus был перегружен. Работающих скриптов в журнале: {stacks}. Сам SKSE здесь скорее пострадавший: перегрузку создают скрипты модов, которые работали в эту секунду. Сначала проверьте сейв и нагрузку скриптов, а уже потом ищите мод.",
+      "actions": [
+        {
+          "do": "pulse",
+          "label": "Посмотреть нагрузку в «Пульсе Papyrus»"
+        },
+        {
+          "do": "save-doctor",
+          "label": "Проверить сейв в «Докторе сейвов»"
+        },
+        {
+          "do": "hunt",
+          "label": "Искать мод «Охотником» (сначала сделайте копию сейва)"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "skse-save-write",
+        "skse-runtime-other",
+        "papyrus-overload"
+      ],
+      "sources": [
+        {
+          "title": "SKSE64 (официальная страница)",
+          "url": "https://skse.silverlock.org/"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "skse-save-write",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.7,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$skse"
+          },
+          {
+            "objectAny": [
+              "SaveStorageWrapper",
+              "BGSSaveLoadManager",
+              "SKSEPersistentObjectStorage",
+              "SaveFileHandleReaderWriter"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет SKSE при сохранении или загрузке",
+      "text": "Игра упала внутри SKSE при сохранении или загрузке сейва: он работал с данными модов в ко-сейве (файл .skse). Возможно, дело не в самом SKSE, а в слишком больших или испорченных данных скриптов какого-то мода. Проверьте сейв в «Докторе сейвов».",
+      "actions": [
+        {
+          "do": "save-doctor",
+          "label": "Проверить сейв в «Докторе сейвов»"
+        },
+        {
+          "do": "pulse",
+          "label": "Посмотреть нагрузку в «Пульсе Papyrus»"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "skse-runtime-other"
+      ],
+      "sources": [
+        {
+          "title": "SKSE64 (официальная страница)",
+          "url": "https://skse.silverlock.org/"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "actor-background-load-null",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.75,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "objectAny": [
+              "QueuedCharacter",
+              "QueuedActor"
+            ]
+          },
+          {
+            "baseRegister": {
+              "below": 4096
+            }
+          }
+        ]
+      },
+      "title": "Вылет при фоновой подгрузке существа или NPC",
+      "text": "Похоже, игра упала, когда в фоне подгружала существо или NPC (в журнале есть задача фоновой загрузки): у него не нашлось нужной части данных (пустой указатель). В журнале это «{actor}». Запись этого существа меняют плагины: {modified_by}. Возможно, виноваты модель, скелет или анимации такого существа из какого-то мода. Проверьте эти моды «Охотником»; если недавно меняли анимации — пересоберите Pandora.",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        },
+        {
+          "do": "rebuild-pandora",
+          "label": "Пересобрать Pandora (если меняли анимации)"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "CommonLibSSE-NG: классы QueuedActor / QueuedCharacter (список RTTI)",
+          "url": "https://github.com/alandtse/CommonLibVR/blob/ng/include/RE/Offsets_RTTI.h"
+        },
+        {
+          "title": "Pandora Behaviour Engine+ (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133232"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "mesh-skin-partition",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "NiSkinPartition",
+              "BSDismemberSkinInstance",
+              "NiSkinInstance"
+            ]
+          },
+          {
+            "fileAny": [
+              ".nif"
+            ]
+          }
+        ]
+      },
+      "title": "Повреждённый или несовместимый меш",
+      "text": "Игра не смогла загрузить меш (3D-модель). Похоже, файл повреждён или сделан не для этой версии игры. В журнале назван файл {mesh}. Его даёт мод «{mod}». Проверьте, что скачана версия мода для SE/AE, а не для старого Skyrim LE, и переустановите его или для проверки выключите.",
+      "actions": [
+        {
+          "do": "vdata",
+          "label": "Какой мод даёт этот меш («Конфликты наглядно»)",
+          "target": "{mesh_path}"
+        },
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "mesh-load-generic"
+      ],
+      "sources": [
+        {
+          "title": "SSE NIF Optimizer (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/4089"
+        },
+        {
+          "title": "Cathedral Assets Optimizer (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/23316"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "mesh-load-generic",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "NiSkinPartition",
+              "BSTriShape",
+              "BSGeometry",
+              "BSDismemberSkinInstance",
+              "NiSkinInstance",
+              "BSSubIndexTriShape",
+              "NiStream"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет при загрузке меша",
+      "text": "Игра упала, когда загружала или рисовала меш (3D-модель), но какой именно файл, журнал не говорит. Возможно, это повреждённый или не переделанный для SE/AE меш из какого-то мода. Найдите мод «Охотником».",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "SSE NIF Optimizer (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/4089"
+        },
+        {
+          "title": "Cathedral Assets Optimizer (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/23316"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "havok-behavior",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "hkb",
+              "BShkbAnimationGraph"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет в движке анимаций",
+      "text": "Игра упала в движке анимаций Havok Behavior — там, где решается, какую анимацию играть персонажу. Так бывает, когда после установки или удаления анимаций не пересобрали поведение (Pandora или Nemesis) или когда анимационные моды не подходят друг к другу. Пересоберите Pandora; если не помогло — найдите мод «Охотником».",
+      "actions": [
+        {
+          "do": "rebuild-pandora",
+          "label": "Пересобрать Pandora"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "Pandora Behaviour Engine+ (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133232"
+        },
+        {
+          "title": "Open Animation Replacer (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92109"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "havok-physics",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "bhk",
+              "hkp"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет в физике Havok",
+      "text": "Игра упала в физике Havok: столкновения, падающие предметы, тела персонажей. Возможно, виноват мод с новыми объектами или существами, у которых сломана коллизия, или скелет. Найдите мод «Охотником».",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "keyboard-input",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "BSWin32KeyboardDevice",
+              "BSInputDeviceManager"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет при обработке клавиатуры",
+      "text": "Игра упала, когда обрабатывала нажатие клавиши. Возможно, виноват мод, который перехватывает клавиатуру: горячие клавиши, меню, оверлеи. Посмотрите на «Карте клавиш», какие моды слушают клавиатуру, и проверьте их «Охотником».",
+      "actions": [
+        {
+          "do": "keymap",
+          "label": "Открыть «Карту клавиш»"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "AddressLibraryDatabase: имена функций по ID (GitHub)",
+          "url": "https://github.com/meh321/AddressLibraryDatabase"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "ui-scaleform",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "GFx",
+              "Scaleform"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет в интерфейсе (меню, HUD)",
+      "text": "Игра упала в интерфейсе — движке Scaleform, который рисует меню и HUD. Возможно, виноват мод, который меняет меню или HUD, или файл интерфейса (.swf) от другой версии мода. Проверьте в «Конфликтах наглядно», кто заменяет файлы папки interface, и переустановите SkyUI, если он у вас стоит.",
+      "actions": [
+        {
+          "do": "vdata",
+          "label": "Открыть «Конфликты наглядно» (папка interface)"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "SkyUI (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12604"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "papyrus-vm-area",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "symbolAny": [
+              "BSScript"
+            ]
+          }
+        ]
+      },
+      "title": "Вылет в скриптовом движке Papyrus",
+      "text": "Игра упала внутри скриптового движка Papyrus. Медленные скрипты сами по себе игру обычно не роняют; виновником может быть мод со скриптами, плагин SKSE или испорченное сохранение. Посмотрите «Пульс Papyrus» и найдите виновника «Охотником».",
+      "actions": [
+        {
+          "do": "pulse",
+          "label": "Посмотреть нагрузку в «Пульсе Papyrus»"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "Creation Kit Wiki: Papyrus",
+          "url": "https://ck.uesp.net/wiki/Category:Papyrus"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "Nexus: о перегрузке Papyrus и дампах стека (статья 4625)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/articles/4625"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "quickloot-stack",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.7,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "frame": {
+              "module": "quickloot*.dll",
+              "top": 4
+            }
+          }
+        ]
+      },
+      "title": "Вылет при работе QuickLoot",
+      "text": "Игра упала в своём коде, но вызвал его QuickLoot (окно быстрого лута): в стеке вызовов он почти на самом верху. Возможно, сбой случился, когда QuickLoot работал с предметами контейнера. Его даёт мод «{mod}». Проверьте, что версия QuickLoot подходит к вашей игре, и проверьте игру без него.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "mod-dll-near-top"
+      ],
+      "sources": [
+        {
+          "title": "QuickLoot IE (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/120075"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "mod-dll-near-top",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.55,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$game"
+          },
+          {
+            "frame": {
+              "module": "$mod",
+              "top": 4
+            }
+          }
+        ]
+      },
+      "title": "Плагин SKSE рядом с местом вылета",
+      "text": "Игра упала в своём коде, но совсем рядом в стеке вызовов — плагин SKSE {dll}. Его даёт мод «{mod}». Возможно, он передал игре неверные данные. Это зацепка, а не приговор: проверьте игру без этого мода или найдите виновника «Охотником».",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "plugin-dll-crash",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.7,
+      "when": {
+        "crashModule": "$mod"
+      },
+      "title": "Вылет внутри плагина SKSE",
+      "text": "Игра упала внутри плагина SKSE {dll}. Его даёт мод «{mod}». Возможные причины: ошибка самого плагина, версия не для вашей игры или плохие данные от другого мода. Обновите мод (возьмите файл для вашей версии игры) или проверьте игру без него.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "SKSE64 (официальная страница)",
+          "url": "https://skse.silverlock.org/"
+        },
+        {
+          "title": "Address Library for SKSE Plugins (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32444"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "ostim-dll",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "ostim.dll"
+      },
+      "title": "Вылет внутри OStim",
+      "text": "Игра упала внутри OStim (OStim.dll) — фреймворка анимированных сцен. Возможно, это ошибка во время сцены: мебель, анимация или дополнение OStim не подошли друг к другу. Обновите OStim и его дополнения до версий для вашей игры; если вылет повторяется в одной и той же сцене, проверьте игру без дополнения этой сцены.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "OStim Standalone (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/98163"
+        },
+        {
+          "title": "Nexus: руководство по неполадкам OStim (статья 5656)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/articles/5656"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "hdt-smp-dll",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "hdtsmp64.dll"
+      },
+      "title": "Вылет внутри HDT-SMP (физика волос и одежды)",
+      "text": "Игра упала внутри HDT-SMP (hdtSMP64.dll) — физики волос, одежды и тел. Возможные причины — настройки физики конкретной брони или причёски либо версия SMP не для вашей игры. Проверьте, что hdtSMP64.dll взят из актуальной сборки SMP (FSMP) для вашей версии игры, и найдите броню или причёску с физикой «Охотником».",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "Faster HDT-SMP (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/57339"
+        },
+        {
+          "title": "GitHub: hdtSMP64 (FSMP — поддерживаемое продолжение HDT-SMP)",
+          "url": "https://github.com/DaymareOn/hdtSMP64"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "skee-racemenu",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "skee64.dll"
+      },
+      "title": "Вылет внутри RaceMenu",
+      "text": "Игра упала внутри RaceMenu (skee64.dll): он отвечает за внешность персонажей, оверлеи и морфы тел. Возможные причины — пресеты, оверлеи или морфы от других модов либо версия RaceMenu не для вашей игры. Проверьте версию RaceMenu и найдите мод «Охотником».",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "RaceMenu (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19080"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "jcontainers-dll",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "jcontainers64.dll"
+      },
+      "title": "Вылет внутри JContainers",
+      "text": "Игра упала внутри JContainers (JContainers64.dll) — хранилища данных для скриптов других модов. Возможные причины — версия не для вашей игры или испорченные данные, которые записал какой-то мод. Обновите JContainers до версии для вашей игры.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "JContainers SE (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16495"
+        },
+        {
+          "title": "JContainers: исходный код (GitHub)",
+          "url": "https://github.com/ryobg/JContainers"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "community-shaders-dll",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "communityshaders.dll"
+      },
+      "title": "Вылет внутри Community Shaders",
+      "text": "Игра упала внутри Community Shaders — замены графических шейдеров игры. Возможно, дело в версии Community Shaders или его дополнений, в установленном вместе с ним ENB (не поддерживается) или в ReShade не той сборки (нужна версия с поддержкой дополнений) либо в драйвере видеокарты. Обновите Community Shaders вместе с дополнениями и обновите драйвер видеокарты.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "Community Shaders (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/86492"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "skyrim-upscaler-dll",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "skyrimupscaler.dll"
+      },
+      "title": "Вылет внутри Skyrim Upscaler",
+      "text": "Игра упала внутри Skyrim Upscaler (DLSS, FSR, XeSS). Возможно, дело в версии апскейлера, его настройках или драйвере видеокарты. Проверьте, что ваша версия апскейлера поддерживает вашу версию игры, обновите драйвер видеокарты или проверьте игру без апскейлера.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "Skyrim Upscaler (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/80343"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "jcontainers-filesystem",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.7,
+      "when": {
+        "cppException": {
+          "type": "filesystem_error",
+          "thrower": "jcontainers64.dll"
+        }
+      },
+      "title": "JContainers: ошибка работы с файлами",
+      "text": "JContainers не смог прочитать папку или файл (ошибка файловой системы) и остановил игру. Какой именно путь, журнал не говорит. Причину по журналу точно не видно (например, права доступа или антивирус). Переустановите JContainers и проверьте папки сборки.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "folders",
+          "label": "Открыть папку сборки",
+          "target": "instance"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "cpp-exception-mod"
+      ],
+      "sources": [
+        {
+          "title": "JContainers: исходный код (GitHub)",
+          "url": "https://github.com/ryobg/JContainers"
+        },
+        {
+          "title": "Boost.Filesystem: filesystem_error",
+          "url": "https://www.boost.org/doc/libs/release/libs/filesystem/doc/reference.html"
+        }
+      ],
+      "checked": null
+    },
+    {
+      "id": "streamline-dlss",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.7,
+      "when": {
+        "all": [
+          {
+            "exception": [
+              "C++ Exception"
+            ]
+          },
+          {
+            "frame": {
+              "module": "sl.*.dll",
+              "top": 8,
+              "notBackground": false
+            }
+          }
+        ]
+      },
+      "title": "Ошибка в NVIDIA Streamline (DLSS)",
+      "text": "Игра упала с ошибкой C++ внутри NVIDIA Streamline ({dll}) — библиотеки, через которую моды подключают DLSS и генерацию кадров. Возможная причина — смешаны файлы Streamline (sl.*.dll, nvngx_*.dll) разных версий от разных модов или старый драйвер. Обновите драйвер видеокарты и мод, который включает DLSS (например, Community Shaders или апскейлер), или для проверки выключите в нём DLSS и генерацию кадров.",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "cpp-exception-mod"
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Streamline (GitHub)",
+          "url": "https://github.com/NVIDIAGameWorks/Streamline"
+        },
+        {
+          "title": "Community Shaders (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/86492"
+        }
+      ],
+      "checked": null
+    },
+    {
+      "id": "cpp-exception-mod",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.6,
+      "when": {
+        "cppException": {
+          "thrower": "$mod"
+        }
+      },
+      "title": "Необработанная ошибка C++ в библиотеке мода",
+      "text": "Библиотека {dll} выбросила ошибку C++, которую никто не перехватил, и игра закрылась. Её даёт мод «{mod}». Обновите этот мод до версии для вашей игры или проверьте игру без него.",
+      "actions": [
+        {
+          "do": "show-mod",
+          "label": "Показать мод «{mod}»",
+          "target": "{mod}"
+        },
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "Microsoft Learn: исключения C++",
+          "url": "https://learn.microsoft.com/en-us/cpp/cpp/errors-and-exception-handling-modern-cpp"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "Microsoft (The Old New Thing): код исключения C++ 0xE06D7363",
+          "url": "https://devblogs.microsoft.com/oldnewthing/20100730-00/?p=13273"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "gpu-driver",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.7,
+      "when": {
+        "crashModule": "$driver"
+      },
+      "title": "Вылет в драйвере видеокарты",
+      "text": "Игра упала внутри драйвера видеокарты ({module}). Возможные причины — сам драйвер, перегрев или разгон видеокарты либо графические моды (ENB, Community Shaders, ReShade). Обновите драйвер (лучше чистой установкой) и для проверки выключите ENB или Community Shaders.",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "Microsoft Learn: драйверы дисплея пользовательского режима",
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/user-mode-display-drivers"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "usvfs",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "crashModule": "usvfs_x64.dll"
+      },
+      "title": "Вылет в виртуальной файловой системе",
+      "text": "Игра упала внутри виртуальной файловой системы (usvfs_x64.dll), через которую DXMod показывает игре моды. Одна из возможных причин — антивирус или другая программа, которая вмешивается в работу игры. Добавьте папку сборки в исключения антивируса; если вылет повторится, сообщите о нём разработчику DXMod.",
+      "actions": [
+        {
+          "do": "folders",
+          "label": "Открыть папку сборки",
+          "target": "instance"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "usvfs: виртуальная файловая система MO2 (GitHub)",
+          "url": "https://github.com/ModOrganizer2/usvfs"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "allocator-damaged-memory",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.35,
+      "when": {
+        "symbolAny": [
+          "tbbmalloc",
+          "scalable_"
+        ]
+      },
+      "title": "Повреждение памяти (распределитель Engine Fixes)",
+      "text": "Упал распределитель памяти (tbbmalloc из Engine Fixes). Возможно, виноват не он сам: память могла быть испорчена раньше, и по этому журналу виновника не видно. Подозреваемые — только слабые зацепки. Если вылет повторяется, ищите мод «Охотником».",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "supersedes": [
+        "plugin-dll-crash"
+      ],
+      "sources": [
+        {
+          "title": "Engine Fixes (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17230"
+        },
+        {
+          "title": "oneTBB: распределитель памяти tbbmalloc (GitHub)",
+          "url": "https://github.com/uxlfoundation/oneTBB"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "skse-runtime-other",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.35,
+      "when": {
+        "all": [
+          {
+            "crashModule": "$skse"
+          },
+          {
+            "not": {
+              "objectAny": [
+                "SaveStorageWrapper",
+                "BGSSaveLoadManager",
+                "SKSEPersistentObjectStorage",
+                "SaveFileHandleReaderWriter"
+              ]
+            }
+          }
+        ]
+      },
+      "title": "Вылет внутри SKSE",
+      "text": "Игра упала внутри SKSE ({module}). SKSE выполняет работу многих других модов, поэтому виноватым может быть плагин SKSE рядом в стеке вызовов. Найдите его «Охотником».",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "SKSE64 (официальная страница)",
+          "url": "https://skse.silverlock.org/"
+        },
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "outside-modules",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.35,
+      "when": {
+        "crashModule": "$none"
+      },
+      "title": "Вылет вне игры и модов",
+      "text": "Игра попыталась выполнить код по адресу вне игры и всех модов. Это либо испорченный указатель, либо код-переходник, созданный модом в памяти; по журналу виновника не видно. Подозреваемые — только слабые зацепки. Найдите мод «Охотником».",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "stack-overflow",
+      "tier": "class",
+      "kind": "primary",
+      "specificity": 0.5,
+      "when": {
+        "exception": [
+          "EXCEPTION_STACK_OVERFLOW"
+        ]
+      },
+      "title": "Переполнение стека",
+      "text": "Переполнение стека: какая-то функция бесконечно вызывала сама себя или ушла в слишком глубокую цепочку вызовов. Виновником может быть плагин SKSE или ошибка в данных мода. Найдите мод «Охотником».",
+      "actions": [
+        {
+          "do": "hunt",
+          "label": "Найти виновника «Охотником»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "Microsoft Learn: EXCEPTION_RECORD (коды исключений)",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "strings-file",
+      "tier": "known",
+      "kind": "primary",
+      "specificity": 0.85,
+      "when": {
+        "textAny": [
+          ".strings",
+          ".dlstrings",
+          ".ilstrings"
+        ]
+      },
+      "title": "Сбой при чтении файлов строк (язык игры)",
+      "text": "В журнале встречается «.STRINGS»: игра в этот момент читала файлы строк (названия и описания). Возможные причины: лишний или необычный символ в строке sLanguage в Skyrim.ini или у мода нет файлов строк для выбранного языка (например, есть только _english). Проверьте sLanguage на вкладке INI и файлы мода в «Конфликтах наглядно».",
+      "actions": [
+        {
+          "do": "ini",
+          "label": "Проверить sLanguage на вкладке INI",
+          "target": "General|sLanguage"
+        },
+        {
+          "do": "vdata",
+          "label": "Открыть «Конфликты наглядно» (папка strings)"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "UESP: формат файлов строк (.STRINGS)",
+          "url": "https://en.uesp.net/wiki/Skyrim_Mod:String_Table_File_Format"
+        },
+        {
+          "title": "Nolvus: разбор журналов вылетов (.STRINGS и sLanguage)",
+          "url": "https://www.nolvus.net/catalog/crashlog"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "plugin-header-171-old-runtime",
+      "tier": "known",
+      "kind": "primary",
+      "specificity": 0.9,
+      "when": {
+        "all": [
+          {
+            "buildFact": "plugin-header-171"
+          },
+          {
+            "gameVersion": {
+              "below": "1.6.1130"
+            }
+          }
+        ]
+      },
+      "title": "Плагины с заголовком 1.71 на старой версии игры",
+      "text": "В сборке включены плагины с заголовком версии 1.71, а игра старше 1.6.1130: такие плагины эта версия игры читает неправильно, и это может вызывать вылеты. Обновите игру до 1.6.1130 или новее либо (на версиях 1.5.97–1.6.659) поставьте Backported Extended ESL Support. Подробности — в «Предполётной проверке».",
+      "actions": [
+        {
+          "do": "preflight",
+          "label": "Открыть «Предполётную проверку»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "Backported Extended ESL Support (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106441"
+        },
+        {
+          "title": "GitHub: Backported Extended ESL Support (README)",
+          "url": "https://github.com/Nukem9/skyrimse-backported-esl-support"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "papyrus-overload",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.8,
+      "when": {
+        "papyrus": {
+          "overstressed": true,
+          "frozen": true
+        }
+      },
+      "title": "Скрипты были перегружены",
+      "text": "В момент вылета скриптовый движок Papyrus был перегружен и заморожен. Работающих скриптов в журнале: {stacks}. Сама перегрузка может и не быть причиной, но значит, что какие-то скрипты работают слишком много.",
+      "actions": [
+        {
+          "do": "pulse",
+          "label": "Посмотреть нагрузку в «Пульсе Papyrus»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "Creation Kit Wiki: Papyrus",
+          "url": "https://ck.uesp.net/wiki/Category:Papyrus"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "memory-pressure",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.6,
+      "when": {
+        "memory": {
+          "ramAtLeast": 0.88,
+          "vramAtLeast": 0.88
+        }
+      },
+      "title": "Памяти почти не оставалось",
+      "text": "Оперативной памяти или видеопамяти почти не оставалось. Это не обязательно причина вылета, но нехватка памяти может приводить к вылетам. Помогает проверить, что в Windows включён файл подкачки, закрыть другие программы и заменить самые тяжёлые текстуры более лёгкими (например, 4K на 2K).",
+      "actions": [],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        },
+        {
+          "title": "Nolvus: разбор журналов вылетов (нехватка RAM / VRAM)",
+          "url": "https://www.nolvus.net/catalog/crashlog"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "plugin-slots-near-limit",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.9,
+      "when": {
+        "pluginSlots": {
+          "regularAtLeast": 250
+        }
+      },
+      "title": "Обычных плагинов почти предел",
+      "text": "Обычных (не лёгких) плагинов {regular} — почти предел игры (254). Каждый новый обычный плагин может сделать сборку незапускаемой. Посмотрите в «Предполётной проверке», какие плагины можно безопасно пометить как лёгкие (ESL).",
+      "actions": [
+        {
+          "do": "preflight",
+          "label": "Открыть «Предполётную проверку»"
+        }
+      ],
+      "fixedBy": [],
+      "perBuild": true,
+      "sources": [
+        {
+          "title": "UESP: формат файлов плагинов",
+          "url": "https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "pointer-is-text",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.6,
+      "when": {
+        "baseRegister": {
+          "ascii": true
+        }
+      },
+      "title": "Похоже на текст вместо адреса",
+      "text": "Там, где игра ждала адрес в памяти, оказалось значение, похожее на кусок текста. Возможно, данные в памяти были испорчены; виновника по журналу не видно.",
+      "actions": [],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "save-load-in-progress",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.6,
+      "when": {
+        "objectAny": [
+          "LoadRequest",
+          "BGSLoadFormBuffer"
+        ]
+      },
+      "title": "Вылет во время загрузки сохранения",
+      "text": "Похоже, вылет случился во время загрузки сохранения. Если игра падает при загрузке одного и того же сейва, проверьте этот сейв в «Докторе сейвов» и попробуйте загрузить более ранний.",
+      "actions": [
+        {
+          "do": "save-doctor",
+          "label": "Проверить сейв в «Докторе сейвов»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "CrashLoggerSSE: исходный код и формат журнала (GitHub)",
+          "url": "https://github.com/alandtse/CrashLoggerSSE"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "skse-refused-plugin",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.8,
+      "when": {
+        "buildFact": "skse-refused-plugin"
+      },
+      "title": "SKSE отказался загружать плагины",
+      "text": "SKSE при последнем запуске отказался загружать некоторые плагины (например, они сделаны для другой версии игры). Такие моды не работают, а моды, которые на них опираются, могут вести себя странно. Обновите их до версий для вашей игры.",
+      "actions": [
+        {
+          "do": "preflight",
+          "label": "Открыть «Предполётную проверку»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "SKSE64 (официальная страница)",
+          "url": "https://skse.silverlock.org/"
+        },
+        {
+          "title": "Address Library for SKSE Plugins (Nexus Mods)",
+          "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32444"
+        }
+      ],
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "missing-master",
+      "tier": "class",
+      "kind": "secondary",
+      "specificity": 0.8,
+      "when": {
+        "buildFact": "missing-master"
+      },
+      "title": "Не хватает мастер-файлов",
+      "text": "У включённых плагинов не хватает мастер-файлов — плагинов, без которых они не работают. С отсутствующим мастером игра может упасть при запуске или загрузке. Подробности и исправление — в «Предполётной проверке».",
+      "actions": [
+        {
+          "do": "preflight",
+          "label": "Открыть «Предполётную проверку»"
+        }
+      ],
+      "fixedBy": [],
+      "sources": [
+        {
+          "title": "UESP: заголовок плагина TES4 (мастер-файлы)",
+          "url": "https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format/TES4"
+        }
+      ],
+      "checked": "2026-11-20"
+    }
+  ]
+}

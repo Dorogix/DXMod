@@ -1,0 +1,214 @@
+/* app/src/AfterUpdate.css */
+/* DXMod — «Безопасное обновление», part 2 «После обновления»: the installer success screen's checks (ChatGPT, brief 56; fixes by the lead). */
+
+.au-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+  color: var(--text);
+  text-align: left;
+}
+
+.au-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.au-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.au-section h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.au-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.au-section p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.au-muted {
+  color: var(--muted);
+  font-size: 12px !important;
+}
+
+.au-mid {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] .au-mid {
+  background: color-mix(in srgb, var(--danger) 13%, var(--panel));
+}
+
+.au-mid svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.au-good {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--good);
+}
+
+.au-good svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.au-error {
+  color: var(--danger);
+}
+
+.au-warning {
+  color: #b07c1c;
+}
+
+:root[data-theme="dark"] .au-warning {
+  color: #e0b25a;
+}
+
+.au-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.au-summary {
+  font-weight: 600;
+}
+
+.au-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.au-issue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--line);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.au-issue strong {
+  overflow-wrap: anywhere;
+}
+
+.au-issue--error {
+  border-color: var(--danger);
+}
+
+.au-issue--warning {
+  border-color: #d6a13e;
+}
+
+.au-tag {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.au-spin {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -2px;
+  animation: au-rotate 1.2s linear infinite;
+}
+
+@keyframes au-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-spin {
+    animation: none;
+  }
+}
+
+.au-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface));
+}
+
+.au-confirm ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.au-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.au-danger {
+  border-color: var(--danger) !important;
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .au-danger {
+  color: #1b1520 !important;
+}
+
+.au-batch-button {
+  align-self: flex-start;
+}

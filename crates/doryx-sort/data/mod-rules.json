@@ -1,0 +1,137 @@
+{
+  "comment": "Data of the DXMod mod list sort (crates/doryx-sort/src/mods). Name patterns are word globs over the lower-cased words of a mod folder name (punctuation splits words, apostrophes are dropped): '*' = any number of words, 'word*' = any word starting with 'word'. File signatures are paths relative to Data.",
+
+  "generators": [
+    { "id": "pandora",     "title": "Pandora",
+      "names": ["* pandora output *", "* pandora * output *"],
+      "files": ["Pandora_Engine\\ActiveMods.json", "Pandora_Engine\\PreviousOutput.txt"] },
+    { "id": "nemesis",     "title": "Nemesis",
+      "names": ["* nemesis output *", "* nemesis * output *"], "files": [] },
+    { "id": "fnis",        "title": "FNIS",
+      "names": ["* fnis output *", "* fnis * output *", "* generatefnis output *"], "files": [] },
+    { "id": "bodyslide",   "title": "BodySlide",
+      "names": ["* bodyslide output *", "* bodyslide * output *", "* bs output *", "* outfit studio output *"], "files": [] },
+    { "id": "dyndolod",    "title": "DynDOLOD",
+      "names": ["* dyndolod output *", "* dyndolod * output *"], "files": ["DynDOLOD.esp"],
+      "allowAfter": ["* lod *", "* lods *", "* map *", "* maps *", "* terrain *", "* карта *", "* карты *"] },
+    { "id": "occlusion",   "title": "Occlusion",
+      "names": ["* occlusion output *"], "files": ["Occlusion.esp"],
+      "allowAfter": ["* lod *", "* lods *", "* map *", "* maps *", "* terrain *", "* карта *", "* карты *"] },
+    { "id": "texgen",      "title": "TexGen",
+      "names": ["* texgen output *", "* texgen * output *"], "files": [],
+      "allowAfter": ["* lod *", "* lods *", "* map *", "* maps *", "* terrain *", "* карта *", "* карты *"] },
+    { "id": "xlodgen",     "title": "xLODGen",
+      "names": ["* xlodgen *", "* lodgen", "* lodgen output *", "* sse lodgen *", "* terrain lod output *"], "files": [],
+      "allowAfter": ["* lod *", "* lods *", "* map *", "* maps *", "* terrain *", "* карта *", "* карты *"] },
+    { "id": "lodgen",      "title": "LODGen",
+      "names": ["* lodgen * output *"], "files": [],
+      "allowAfter": ["* lod *", "* lods *", "* map *", "* maps *", "* terrain *", "* карта *", "* карты *"] },
+    { "id": "synthesis",   "title": "Synthesis",
+      "names": ["* synthesis output *", "* synthesis * output *"], "files": ["Synthesis.esp"] },
+    { "id": "parallaxgen", "title": "ParallaxGen",
+      "names": ["* parallaxgen output *", "* pgpatcher output *", "* pg patcher output *", "* parallaxgen * output *"],
+      "files": ["ParallaxGen.esp", "PGPatcher.esp", "ParallaxGen_Diff.json"] },
+    { "id": "bashed",      "title": "Wrye Bash",
+      "names": ["* bashed patch *"], "files": ["Bashed Patch, 0.esp"] },
+    { "id": "smashed",     "title": "Mator Smash",
+      "names": ["* smashed patch *"], "files": ["Smashed Patch.esp"] },
+    { "id": "grass",       "title": "NGIO",
+      "names": ["* grass cache", "* grass cache output *", "* ngio output *"], "files": [],
+      "allowAfter": ["* lod *", "* lods *", "* map *", "* maps *", "* terrain *", "* карта *", "* карты *"] },
+    { "id": "eslifier",    "title": "ESLifier",
+      "names": ["* eslifier output *"], "files": [] },
+    { "id": "collision",   "title": "Collision Constable",
+      "names": ["* collision constable output *"], "files": ["CollisionConstable.esp"] },
+    { "id": "xedit",       "title": "xEdit",
+      "names": ["* xedit patcher *"], "files": [] },
+    { "id": "output",      "title": "",
+      "names": ["* output *", "* outputs *", "* аутпут *", "* аутпуты *"], "files": [] }
+  ],
+
+  "notOutputs": [],
+
+  "outputOverrides": ["* fix *", "* fixes *", "* patch *", "* patches *", "* фикс *", "* фиксы *", "* патч *", "* патчи *"],
+
+  "patchWords": ["patch", "patches", "патч", "патчи", "патчей", "compat", "compatibility", "совместимость", "совместимости", "fix", "fixes", "фикс", "фиксы"],
+
+  "connectorWords": ["for", "and", "x", "vs", "with", "to", "of", "the", "a", "an", "in", "on", "или", "и", "для", "к"],
+
+  "authorWords": ["by", "от"],
+
+  "notPatches": [
+    "unofficial * patch *",
+    "* engine fixes *",
+    "* bug fixes *",
+    "* bug fixes",
+    "* scrambled bugs *",
+    "* display tweaks *",
+    "* papyrus tweaks *",
+    "* animation queue fix *",
+    "* crash fixes *",
+    "* skypatcher",
+    "* auto patch *",
+    "* automated patches *",
+    "* patch collection",
+    "* patches collection",
+    "* keyword patch collection *"
+  ],
+
+  "noiseWords": [
+    "se", "sse", "ae", "le", "ng", "vr", "ru", "rus", "russian", "eng", "en", "english",
+    "main", "file", "files", "version", "ver", "edition", "local", "esl", "esp", "esm", "flagged",
+    "русская", "русский", "версия", "перевод", "русификация", "русификатор", "rus", "update", "updated", "hotfix"
+  ],
+
+  "stopTargets": [
+    "skyrim", "special", "anniversary", "armor", "armors", "armour", "armours", "weapon", "weapons", "clothing", "clothes",
+    "texture", "textures", "mesh", "meshes", "parallax", "patch", "patches", "fix", "fixes", "mod", "mods",
+    "lod", "lods", "smp", "hdt", "cbp", "physics", "body", "bodies", "retexture", "retextures", "replacer",
+    "addon", "addons", "add", "on", "collection", "hub", "integration", "plugin", "plugins", "sound", "sounds",
+    "music", "voice", "voices", "animation", "animations", "anim", "anims", "overhaul", "expansion", "extended",
+    "framework", "settings", "loader", "preset", "presets", "config", "ini", "scripts", "script", "base", "core",
+    "standalone", "lite", "light", "lights", "lighting", "enb", "reshade", "4k", "2k", "1k", "8k", "hd", "uhd", "sd",
+    "3ba", "cbbe", "himbo", "uunp", "bhunp", "sos", "tng", "female", "male", "males", "females", "npc", "npcs",
+    "follower", "followers", "player", "home", "homes", "house", "city", "cities", "town", "towns", "village", "villages",
+    "dungeon", "dungeons", "quest", "quests", "spell", "spells", "magic", "perk", "perks", "ui", "hud", "icons", "map", "maps",
+    "water", "trees", "tree", "grass", "rocks", "mountains", "landscape", "terrain", "snow", "ice", "sky", "weather", "weathers",
+    "dawnguard", "dragonborn", "hearthfire", "hearthfires", "dlc", "cc", "creation", "club", "vanilla", "complete", "aio",
+    "all", "in", "one", "full", "simple", "better", "improved", "enhanced", "immersive", "realistic", "new", "more", "less",
+    "no", "not", "off", "remove", "removed", "tweaks", "tweak", "options", "option", "optional", "variant", "variants",
+    "the", "of", "and", "for", "a", "an", "x", "vs", "with", "by", "to", "from", "or",
+    "патч", "патчи", "фикс", "мод", "моды", "броня", "оружие", "текстуры", "звуки", "анимации", "интерфейс"
+  ],
+
+  "aliases": {
+    "ussep": "unofficial skyrim special edition patch",
+    "usssep": "unofficial skyrim special edition patch",
+    "uscccp": "unofficial skyrim creation club content patch",
+    "waccf": "weapons armor clothing and clutter fixes",
+    "ccor": "complete crafting overhaul remastered",
+    "owl": "open world loot",
+    "rdo": "relationship dialogue overhaul",
+    "fde": "follower dialogue expansion",
+    "jk": "jks skyrim",
+    "jks": "jks skyrim",
+    "smim": "static mesh improvement mod",
+    "erm": "enhanced rocks and mountains",
+    "isc": "immersive sounds compendium",
+    "nff": "nethers follower framework",
+    "ocf": "object categorization framework",
+    "afff": "armor filter framework",
+    "aff": "armor filter framework",
+    "bos": "base object swapper",
+    "spid": "spell perk item distributor",
+    "kid": "keyword item distributor",
+    "3dnpc": "interesting npcs",
+    "lotd": "legacy of the dragonborn"
+  },
+
+  "builtinRules": [
+    { "id": "builtin:cbbe-3ba", "subject": "CBBE 3BA (3BBB)", "relation": "below",
+      "target": "Caliente's Beautiful Bodies Enhancer -CBBE-",
+      "note": "3BA устанавливается поверх CBBE и заменяет его файлы тела" },
+    { "id": "builtin:uscccp-ussep", "subject": "Unofficial Skyrim Creation Club Content Patch", "relation": "below",
+      "target": "Unofficial Skyrim Special Edition Patch",
+      "note": "Неофициальный патч контента Creation Club требует USSEP и должен его перекрывать" }
+  ]
+}

@@ -1,0 +1,35 @@
+[package]
+name = "doryx-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core of DORYX Mod Manager: MO2 instances, mods, plugins, conflicts, VFS launch"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+rayon = "1"
+esplugin = "6"
+hashbrown = "0.17"
+rustc-hash = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+] }
+
+[features]
+# Tests of other crates: an MO2 process whose image path cannot be read does not count as
+# "running for this instance" (normally it does, to stay on the safe side). Parallel tests start
+# fake `ModOrganizer.exe` probes; one that is just starting or exiting has no readable path and
+# would make every other test's instance look busy.
+test-hooks = []
+
+[dev-dependencies]
+serde_json = "1"

@@ -1,0 +1,110 @@
+.workshop-screen{padding-right:5px;scrollbar-gutter:stable;container-type:inline-size}
+.workshop-screen .screen-heading{gap:16px;align-items:center;margin-bottom:22px}
+.workshop-screen .screen-heading>div:first-child{display:none}
+.workshop-lead{font-size:17px;font-weight:700;line-height:1.4;flex:1}
+.workshop-lead>span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.workshop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.workshop-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative;box-shadow:0 3px 12px #211e3510;transition:border-color .2s,box-shadow .2s}
+.workshop-card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.workshop-card-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.workshop-symbol{width:43px;height:43px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));border-radius:11px;flex:none}
+.workshop-card-heading>div{flex:1;min-width:80px}
+.workshop-card h3{font-size:20px;font-weight:750;letter-spacing:-.5px}
+.workshop-version{display:inline-flex;font-size:12px;color:var(--muted);line-height:1.4;margin-top:5px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;background:var(--bg)}
+.workshop-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;font-weight:600;color:var(--muted);padding:5px 8px;background:var(--panel);border-radius:6px;max-width:100%;flex-wrap:wrap}
+.workshop-badge i{height:5px;width:5px;border-radius:50%;background:currentColor;flex:none}
+.workshop-badge.state-ready{color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--surface))}
+.workshop-badge.state-update,.workshop-badge.state-running{color:var(--accent);background:var(--accent-tint)}
+.workshop-badge time{font-variant-numeric:tabular-nums;margin-left:3px;font-weight:750}
+.workshop-purpose{font-size:14px;line-height:1.5;color:var(--muted);margin-top:14px;min-height:42px}
+.workshop-location{margin-top:15px;display:grid;gap:5px;font-size:12px;line-height:1.5}
+.workshop-location>span{font-weight:600;color:var(--muted)}
+.workshop-location code{font-size:12px;overflow-wrap:anywhere;color:var(--text);line-height:1.5}
+.workshop-requires{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--good);margin-top:12px}
+.workshop-problems{font-size:12px;line-height:1.5;border-left:2px solid var(--line);padding-left:10px;margin-top:12px;color:var(--muted);overflow-wrap:anywhere}
+.workshop-problems p+p{margin-top:5px}
+.workshop-problems .workshop-text-button{margin-top:7px;text-align:left;white-space:normal;line-height:1.5}
+.workshop-output{margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.workshop-output-label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-bottom:7px}
+.workshop-output-picker .dropdown-trigger{width:100%;font-size:13px;background:var(--bg);padding:8px 10px;height:35px;text-align:left}
+.workshop-output-picker .dropdown-trigger>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.dropdown-search{position:sticky;top:-5px;z-index:1;background:var(--surface);padding:8px 6px 10px;border-bottom:1px solid var(--line)}
+.dropdown-search input,.workshop-path-form input{display:block;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;width:100%;font-size:13px;min-width:0}
+.workshop-path-form input{margin-top:8px}
+.dropdown-search small{display:block;font-size:12px;line-height:1.5;margin-top:6px;color:var(--muted)}
+.workshop-config{font-size:12px;margin-top:12px;color:var(--muted)}
+.workshop-config summary{display:flex;align-items:center;gap:4px;cursor:pointer;width:fit-content;list-style:none}
+.workshop-config[open] summary svg{transform:rotate(90deg)}
+.workshop-config dl{margin:9px 0 0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.workshop-config dt{font-size:12px;font-weight:600;margin-bottom:4px}
+.workshop-config dd{margin:0;overflow-wrap:anywhere;color:var(--text);line-height:1.5}
+.workshop-config dd+dt{margin-top:9px}
+.workshop-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:17px}
+.workshop-actions .button{font-size:13px;padding:8px 12px;min-height:35px}
+.workshop-text-button{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--accent);padding:3px 0;line-height:1.4}
+.workshop-text-button:hover{text-decoration:underline;text-underline-offset:3px}
+.workshop-path-action{margin-left:auto}
+.workshop-secondary{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:12px;color:var(--muted)}
+.workshop-secondary>span{margin-left:auto}
+.workshop-path-form{margin-top:12px;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.workshop-path-form label{font-size:12px;color:var(--muted)}
+.workshop-path-form>div{display:flex;gap:12px;margin-top:10px}
+.workshop-running{margin-top:14px;padding:11px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--accent-tint);border-radius:6px;color:var(--accent);display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5}
+.workshop-running svg{flex:none;margin-top:1px}
+.workshop-card.is-running{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-tint)}
+.workshop-result{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:flex-start;gap:8px;color:var(--good);font-size:12px;line-height:1.5}
+.workshop-result>svg{flex:none;margin-top:2px}
+.workshop-result p{color:var(--text);overflow-wrap:anywhere}
+.workshop-result span{display:block;color:var(--muted);margin-top:5px}
+.workshop-result .workshop-text-button{margin-top:5px}
+.workshop-error{color:var(--danger);margin-top:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.workshop-note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
+.workshop-steps{padding-left:20px}
+.workshop-steps li+li{margin-top:5px}
+.workshop-download-progress{margin-top:14px;font-size:12px;color:var(--accent);line-height:1.5}
+.workshop-download-progress progress{display:block;width:100%;height:4px;accent-color:var(--accent);margin-top:6px}
+.workshop-flow{display:flex;align-items:center;gap:8px;margin-top:12px}
+.workshop-flow>div{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.workshop-flow button{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;font-size:12px;background:var(--bg)}
+.workshop-flow button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--accent-tint)}
+.workshop-flow button>span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:12px;background:var(--surface);font-weight:750}
+.workshop-other{margin-top:30px}
+.workshop-section-heading{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:var(--muted)}
+.workshop-section-heading h3{font-size:18px;color:var(--text);letter-spacing:-.3px}
+.workshop-section-heading>span{font-size:12px;border:1px solid var(--line);padding:1px 6px;border-radius:5px;margin-left:3px}
+.workshop-programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.workshop-program{display:flex;align-items:center;gap:10px;padding:12px 14px;min-width:0;border-bottom:1px solid var(--line)}
+.workshop-program:nth-child(odd){border-right:1px solid var(--line)}
+.workshop-program>div{flex:1;min-width:0}
+.workshop-program b{display:block;font-size:13px;font-weight:650}
+.workshop-program code{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.workshop-program .exe-icon{flex:none}
+.workshop-compat{display:flex;align-items:flex-start;gap:10px;padding:15px;background:var(--accent-tint);border:1px solid var(--line);border-radius:9px;font-size:13px;line-height:1.5}
+.workshop-compat svg{flex:none;margin-top:2px;color:var(--accent)}
+.workshop-confirm{max-width:570px;font-size:14px}
+.workshop-confirm>p{font-size:17px;font-weight:650;line-height:1.4;margin:15px 0}
+.workshop-confirm-symbol{display:grid;place-items:center;width:54px;height:54px;border-radius:13px;background:var(--accent-tint);color:var(--accent);margin-top:22px}
+.workshop-confirm dl{display:grid;grid-template-columns:85px minmax(0,1fr);gap:13px 14px;margin:22px 0;font-size:13px;line-height:1.5}
+.workshop-confirm dt{color:var(--muted)}
+.workshop-confirm dd{margin:0;overflow-wrap:anywhere}
+.workshop-confirm dd code{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.workshop-confirm .workshop-text-button{font-size:13px}
+.workshop-site-url{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.workshop-free{padding:16px;border:1px solid var(--line);background:var(--accent-tint);border-radius:8px;font-size:13px;line-height:1.6}
+.workshop-free b{font-size:14px;color:var(--accent)}
+.workshop-free p{margin-top:7px}
+.workshop-confirm-actions{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:19px;margin-top:22px;flex-wrap:wrap}
+.workshop-sdk-copy{font-size:14px;line-height:1.6;margin-top:20px}
+.workshop-sdk-copy li{overflow-wrap:anywhere}
+.workshop-sdk-copy code{display:block;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere;margin:15px 0;font-size:12px}
+body[data-motion=active] .workshop-card{animation:workshop-enter .3s ease both}
+body[data-motion=active] .workshop-card:nth-child(2n){animation-delay:.04s}
+body[data-motion=active] .workshop-card.is-running .workshop-badge i{animation:workshop-pulse 2s ease-in-out infinite}
+body[data-motion=active] .workshop-result{animation:workshop-enter .25s ease both}
+@keyframes workshop-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes workshop-pulse{50%{opacity:.3}}
+body[data-motion=static] .workshop-card,body[data-motion=paused] .workshop-card{animation:none;transition:none}
+@media(prefers-reduced-motion:reduce){.workshop-card,.workshop-result,.workshop-badge i{animation:none!important;transition:none!important}}
+@container(max-width:720px){.workshop-grid{grid-template-columns:1fr}.workshop-programs{grid-template-columns:1fr}.workshop-program:nth-child(odd){border-right:0}.workshop-screen .screen-heading{align-items:flex-start}.workshop-lead{font-size:15px}}
+@container(max-width:900px){.workshop-card{padding:16px}.workshop-card-heading{gap:9px}.workshop-badge{margin-left:auto}.workshop-card h3{font-size:18px}}
+.workshop-programs-edit{margin-left:auto}

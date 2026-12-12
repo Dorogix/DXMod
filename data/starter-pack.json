@@ -1,0 +1,1603 @@
+{
+  "schema": 2,
+  "generated": "2026-11-14",
+  "game": "skyrimse",
+  "nexusGameId": 1704,
+  "runtimes": [
+    "1.7.104",
+    "1.6.1170",
+    "1.5.97",
+    "gog-1.6.1179"
+  ],
+  "currentSteamRuntime": "1.7.104",
+  "fieldNotes": {
+    "pickFile": "строка-подсказка (имя и версия файла на Nexus) или null, если файла под runtime нет или подходящий файл не найден (тогда availability = unavailable / not-needed / unverified)",
+    "fileIds": "Nexus file_id (число), массив file_id, если нужно несколько архивов, или null",
+    "appliesTo": "runtime, на которых мод ставится; на остальных пропускается",
+    "verified": "true: ID, название, файлы и требования прочитаны на Nexus 2026-11-14; false: страницу прочитать не удалось (см. notes). Поддержку конкретного runtime смотреть в availability, а не в verified.",
+    "extraFields": "nexusGameId, runtimeNotes, runtimeDetection, prerequisites, fieldNotes, installOrder, loot, excluded, а в модах appliesTo, fileIds, rootFiles, dataFiles, plugins, condition, kind, toolSetup, softRequires, optionalFiles, alternativeFiles, requiresDlc, lastUpdated, availability, fallbackFileIds добавлены сверх схемы v1; schema=2 означает наличие availability",
+    "availability": "статус по каждому runtime: available = файл опубликован и автор прямо называет этот runtime (или мод не зависит от runtime: инструмент); archived = совместимый файл есть только в архиве файлов Nexus (?tab=files&category=archived); unverified = файл есть, но автор этот runtime прямо не называет или страницу прочитать не удалось; unavailable = совместимого файла нет; not-needed = на этом runtime мод не нужен. Мод с tier=required и статусом unavailable/archived — не ошибка манифеста: менеджер должен показать предупреждение.",
+    "fallbackFileIds": "запасной file_id, если основной не подошёл (например, архивный файл Address Library для 1.5.x)",
+    "priorityWording": "в installOrder и notes 'выше приоритет' = ставится позже и перезаписывает файлы = ниже в списке модов MO2"
+  },
+  "runtimeNotes": {
+    "1.7.104": "Текущая версия Steam с 2026-08-27 (1.7.99 вышла 2026-08-20). SKSE 2.3.1, Address Library v13. На 14.11.2026 для неё нет RaceMenu (только бета на Patreon), SSE Engine Fixes (есть только бета 7.0.21 для 1.7.99) и Scrambled Bugs.",
+    "1.6.1170": "Прошлая версия Steam (январь 2024). Полный набор DLL есть. Актуальный USSEP 4.3.9c требует 1.7.99+; USSEP 4.3.8a (последний для 1.6.1130+) лежит в архиве файлов Nexus (file_id 733846).",
+    "1.5.97": "Старая SE. Нужен BEES, чтобы грузить плагины с заголовком 1.71. Многие моды держат отдельные файлы под 1.5.97.",
+    "gog-1.6.1179": "GOG-сборка. SKSE GOG 2.2.6. У части модов есть отдельные GOG-файлы, у части GOG поддерживается тем же файлом."
+  },
+  "runtimeDetection": {
+    "versionSource": "SkyrimSE.exe: строка StringFileInfo\\040904B0\\ProductVersion вида a.b.c.d (так делает загрузчик SKSE, IdentifyEXE.cpp)",
+    "storeDetection": [
+      {
+        "check": "PE-секция .bind",
+        "store": "steam"
+      },
+      {
+        "check": "импорт Galaxy64.dll",
+        "store": "gog"
+      },
+      {
+        "check": "импорт eossdk-win64-shipping.dll",
+        "store": "epic",
+        "supported": false
+      },
+      {
+        "check": "PE-секция .xbld",
+        "store": "msstore",
+        "supported": false
+      },
+      {
+        "check": "PE-секция UPX0",
+        "store": "packed",
+        "supported": false
+      }
+    ],
+    "runtimeKey": "steam + 1.7.104.0 -> 1.7.104; steam + 1.6.1170.0 -> 1.6.1170; steam + 1.5.97.0 -> 1.5.97; gog + 1.6.1179.0 -> gog-1.6.1179; иное -> unsupported (показать предупреждение, не ставить DLL)",
+    "skseDllName": "skse64_<major>_<minor>_<build>.dll в корне игры, например skse64_1_6_1170.dll; по ней же проверять, что SKSE подходит к exe",
+    "addressLibraryFiles": "Data/SKSE/Plugins/version-1-5-97-0.bin (SE, формат v1) или versionlib-<a>-<b>-<c>-<d>.bin (AE и GOG, например versionlib-1-6-1170-0.bin, versionlib-1-6-1179-0.bin)",
+    "onExeChange": "Если версия exe изменилась после установки набора: блокировать запуск через SKSE, показать какие DLL не имеют файла под новый runtime, предложить вернуть версию или дождаться обновлений. Совет SKSE: при вылете на старте после патча убрать файлы из Data/SKSE/Plugins.",
+    "freezeUpdates": "Steam: appmanifest_489830.acf только для чтения (по WCCFtech); GOG Galaxy: снять автообновление или использовать офлайн-установщик. Делать только по явному согласию пользователя.",
+    "bobwDowngrade": "Даунгрейд 'Best of Both Worlds' (Nexus 169962) меняет только exe/DLL и нужные файлы на 1.6.1170 или 1.5.97, а данные игры и официальный контент остаются от 1.7.104. Автор патчера: 'Use 1.5.97 / 1.6.1170 versions of DLL mods. Use 1.7.104 versions of non-DLL mods'. По одной версии exe такой режим не отличить от чистой 1.6.1170; способ определения (например, по хэшу Update.esm) не проверен. Подходит ли USSEP 4.3.9c к такой установке — не проверено."
+  },
+  "prerequisites": [
+    {
+      "id": "vcredist-x64",
+      "name": "Microsoft Visual C++ Redistributable 2015-2022 x64",
+      "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "neededBy": [
+        "engine-fixes",
+        "crash-logger",
+        "po3-tweaks",
+        "po3-papyrus-extender",
+        "papyrus-tweaks-ng",
+        "oar",
+        "display-tweaks",
+        "bug-fixes-sse",
+        "scrambled-bugs"
+      ],
+      "notes": "Системный компонент, не мод. Менеджер должен проверить наличие, а не ставить молча. Список neededBy — только моды, у которых требование VC++ прочитано на Nexus."
+    }
+  ],
+  "mods": [
+    {
+      "id": "skse64",
+      "name": "Skyrim Script Extender (SKSE64)",
+      "tier": "required",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 30379,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30379",
+        "alt": "https://skse.silverlock.org/"
+      },
+      "pickFile": {
+        "1.7.104": "Skyrim Script Extender (SKSE64) Steam 2.3.1",
+        "1.6.1170": "Skyrim Script Extender (SKSE64) Steam 2.2.8 (раздел Old files, 'Compatible with 1.6.1170 from Steam')",
+        "1.5.97": "Skyrim Script Extender (SKSE64) 2.0.20 (Old files) или 7z 2.0.20 с skse.silverlock.org",
+        "gog-1.6.1179": "Skyrim Script Extender (SKSE64) GOG 2.2.6"
+      },
+      "fileIds": {
+        "1.7.104": 795992,
+        "1.6.1170": 792256,
+        "1.5.97": 233411,
+        "gog-1.6.1179": 470991
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [],
+      "conflicts": [],
+      "installTo": "mixed",
+      "rootFiles": [
+        "skse64_loader.exe",
+        "skse64_<runtime>.dll (например skse64_1_6_1170.dll)"
+      ],
+      "notes": "Всё из верхней папки архива распаковать в папку игры (рядом с SkyrimSE.exe); Data/Scripts уходит в Data. Запуск только через skse64_loader.exe. Проверка: консоль, команда getskseversion. Логи: Documents\\My Games\\Skyrim Special Edition\\SKSE. Epic и MS Store/Game Pass не поддерживаются. Changelog на Nexus: 2.2.8 — 'fix regression in old commonlib'; 2.2.7 (тот же день, 20.08.2026) — исправления OnCrosshairRefChange, AddExtraData, хэшей ID для light-плагинов, bookType, поддержка предзагрузки плагинов, подписанные DLL. Патчер даунгрейда 169962 тоже напоминает ставить SKSE 2.2.8 для 1.6.1170.",
+      "lastUpdated": "2026-08-27",
+      "verified": true
+    },
+    {
+      "id": "address-library",
+      "name": "Address Library for SKSE Plugins",
+      "tier": "required",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 32444,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32444"
+      },
+      "pickFile": {
+        "1.7.104": "Address Library All in One (1.7.104.0) v13",
+        "1.6.1170": "Address Library All in One (1.7.104.0) v13 (автор: для всех версий до 1.7.104.0)",
+        "1.5.97": "Address Library All in One (1.7.104.0) v13 (автор: 'for ALL game versions'; содержимое архива не проверено). Запасной вариант: архивный 'All in one (1.5.X) v2' (file_id 125647)",
+        "gog-1.6.1179": "Address Library All in One (1.7.104.0) v13"
+      },
+      "fileIds": {
+        "1.7.104": 795954,
+        "1.6.1170": 795954,
+        "1.5.97": 795954,
+        "gog-1.6.1179": 795954
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "available"
+      },
+      "fallbackFileIds": {
+        "1.5.97": 125647
+      },
+      "requires": [
+        "skse64"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": ".bin файлы в Data/SKSE/Plugins. Файлы 'Offsets ...' только для авторов модов, не ставить. Ошибка 'Unsupported address library format: 5' значит, что DLL из заголовка ошибки устарела и её надо обновить (по автору); на 1.7.x так ломаются старые плагины. Ошибка 'Failed to locate an appropriate address library' значит, что библиотека не установлена или не включена. В архиве файлов есть 'Address Library - All in one (all game versions)' v11 от 2026-02-12 с описанием 'Contains address library files for every game version' и старые 'All in one (1.5.X) v2' (125647) и 'All in one (1.6.X) v11' (470707).",
+      "lastUpdated": "2026-08-27",
+      "verified": true
+    },
+    {
+      "id": "bees",
+      "name": "Backported Extended ESL Support (BEES)",
+      "tier": "required",
+      "appliesTo": [
+        "1.5.97"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 106441,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106441"
+      },
+      "pickFile": {
+        "1.7.104": null,
+        "1.6.1170": null,
+        "1.5.97": "BEES-1_4 + BEES Papyrus Scripts-1_4",
+        "gog-1.6.1179": null
+      },
+      "fileIds": {
+        "1.7.104": null,
+        "1.6.1170": null,
+        "1.5.97": [
+          795184,
+          795185
+        ],
+        "gog-1.6.1179": null
+      },
+      "availability": {
+        "1.7.104": "not-needed",
+        "1.6.1170": "not-needed",
+        "1.5.97": "available",
+        "gog-1.6.1179": "not-needed"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Только для runtime старше 1.6.1130. Автор: 'Do not install this mod if you're using game version 1.6.1130 or later'. Позволяет старой игре грузить плагины с заголовком 1.71. Файл со скриптами Papyrus ставится отдельным архивом. Лог: Documents\\My Games\\Skyrim Special Edition\\SKSE\\BackportedESLSupport.log.",
+      "lastUpdated": "2026-08-26",
+      "verified": true
+    },
+    {
+      "id": "engine-fixes",
+      "name": "SSE Engine Fixes (skse64 plugin)",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 17230,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17230"
+      },
+      "pickFile": {
+        "1.7.104": null,
+        "1.6.1170": "Engine Fixes - Main File 7.0.20 (Data) + Engine Fixes - SKSE64 Preloader v7 (корень игры)",
+        "1.5.97": "Engine Fixes - Main File 7.0.20 (Data) + Engine Fixes - SKSE64 Preloader v7 (корень игры)",
+        "gog-1.6.1179": "Engine Fixes - Main File 7.0.20 + SKSE64 Preloader v7 (GOG явно не указан, в описании 'AE 1.6.1170+')"
+      },
+      "fileIds": {
+        "1.7.104": null,
+        "1.6.1170": [
+          725753,
+          725261
+        ],
+        "1.5.97": [
+          725753,
+          725261
+        ],
+        "gog-1.6.1179": [
+          725753,
+          725261
+        ]
+      },
+      "availability": {
+        "1.7.104": "unavailable",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "mixed",
+      "rootFiles": [
+        "d3dx9_42.dll (загрузчик Preloader v7; у старого Part 2 v2020.3 ещё tbb.dll и tbbmalloc.dll)"
+      ],
+      "dataFiles": [
+        "SKSE/Plugins/EngineFixes.dll",
+        "SKSE/Plugins/EngineFixes.toml",
+        "SKSE/Plugins/EngineFixes_preload.txt",
+        "SKSE/Plugins/EngineFixes_SNCT.ini"
+      ],
+      "notes": "Для 1.7.104 файла нет. Есть только серия беты 7.0.21 для 1.7.99: на GitHub beta2 (21.08), beta4 (22.08), beta5 (23.08, последняя), на Nexus файл 'Engine Fixes 7.0.21 beta for Skyrim AE 1.7.99' от 2026-08-24 ('This beta is for 1.7.99 only'; preloader для 1.7.99 не нужен). Все беты вышли до 1.7.104 (27.08). Есть варианты All-In-One 7.0.19-AIO для 1.6.1170+ (669326) и для 1.5.97 (669325): они целиком идут в корень. EngineFixes_preload.txt обязателен для патча памяти. С SSE Fixes совместим: Engine Fixes сам отключает свои дублирующие патчи. С Animation Limit Crash Fix отключить AnimationLoadSignedCrash. С Community Shaders старше 1.4.0 отключить bOverrideRenderPassCache в toml, иначе вылет. Проверка работы: d3dx9_42.log в папке игры.",
+      "lastUpdated": "2026-08-24",
+      "verified": true
+    },
+    {
+      "id": "crash-logger",
+      "name": "Crash Logger SSE AE VR - PDB support",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 59818,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/59818"
+      },
+      "pickFile": {
+        "1.7.104": "CrashLogger 1.27.0 (поддержка 1.7.99 с 1.25.0; changelog PDB 2026.10.24: 'latest build of each supported minor: ... AE 1.6.1170 and AE 1.7.104')",
+        "1.6.1170": "CrashLogger 1.27.0",
+        "1.5.97": "CrashLogger 1.27.0",
+        "gog-1.6.1179": "CrashLogger 1.27.0 (GOG явно не указан)"
+      },
+      "fileIds": {
+        "1.7.104": 825684,
+        "1.6.1170": 825684,
+        "1.5.97": 825684,
+        "gog-1.6.1179": 825684
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "optionalFiles": [
+        {
+          "name": "Skyrim PDBs 2026.10.24 (FOMOD, PDB игры для расшифровки адресов)",
+          "fileId": 825215
+        }
+      ],
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [
+        "trainwreck",
+        "net-script-framework"
+      ],
+      "installTo": "data",
+      "dataFiles": [
+        "SKSE/Plugins/CrashLogger.dll",
+        "SKSE/Plugins/CrashLogger.ini",
+        "SKSE/Plugins/CrashLogger.pdb",
+        "SKSE/Plugins/msdia140.dll"
+      ],
+      "notes": "Автор: одновременно может работать только один crash logger, включая NetScriptFramework. Логи: Documents\\My Games\\Skyrim Special Edition\\SKSE.",
+      "lastUpdated": "2026-10-25",
+      "verified": true
+    },
+    {
+      "id": "papyrus-tweaks-ng",
+      "name": "Papyrus Tweaks NG",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 77779,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/77779"
+      },
+      "pickFile": {
+        "1.7.104": "Papyrus Tweaks 4.2.1 (автор помечает как experimental, нужен только для AE 1.7)",
+        "1.6.1170": "Papyrus Tweaks 4.1.1",
+        "1.5.97": "Papyrus Tweaks 4.1.1",
+        "gog-1.6.1179": "Papyrus Tweaks 4.1.1 (GOG явно не указан)"
+      },
+      "fileIds": {
+        "1.7.104": 810308,
+        "1.6.1170": 678973,
+        "1.5.97": 678973,
+        "gog-1.6.1179": 678973
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Исправления и настройки движка скриптов Papyrus, PapyrusTweaks.ini в Data/SKSE/Plugins. Не обязателен для работы сборки.",
+      "lastUpdated": "2026-09-25",
+      "verified": true
+    },
+    {
+      "id": "bug-fixes-sse",
+      "name": "Bug Fixes SSE",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 33261,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/33261"
+      },
+      "pickFile": {
+        "1.7.104": "Bug Fixes SSE Anniversary (1.7.99.0 And Later) v10",
+        "1.6.1170": "Bug Fixes SSE - Anniversary Edition (1.6.629.0 and later) v10",
+        "1.5.97": "Bug Fixes SSE - Special Edition (1.5.97.0 and earlier) v6",
+        "gog-1.6.1179": "Bug Fixes SSE - Anniversary Edition (1.6.629.0 and later) v10 ('1.6.659.0 and later on GOG')"
+      },
+      "fileIds": {
+        "1.7.104": 795428,
+        "1.6.1170": 368384,
+        "1.5.97": 269168,
+        "gog-1.6.1179": 368384
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "4 исправления (условия магических эффектов, скорость движения, опыт красноречия). Настройки: Data/SKSE/Plugins/BugFixesSSE.json.",
+      "lastUpdated": "2026-08-26",
+      "verified": true
+    },
+    {
+      "id": "scrambled-bugs",
+      "name": "Scrambled Bugs",
+      "tier": "optional",
+      "appliesTo": [
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 43532,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/43532"
+      },
+      "pickFile": {
+        "1.7.104": null,
+        "1.6.1170": "Scrambled Bugs - Anniversary Edition (1.6.629.0 and later) v21",
+        "1.5.97": "Scrambled Bugs - Special Edition (1.5.97.0 and earlier) v17",
+        "gog-1.6.1179": "Scrambled Bugs - Anniversary Edition (1.6.629.0 and later) v21 ('1.6.659.0 and later on GOG')"
+      },
+      "fileIds": {
+        "1.7.104": null,
+        "1.6.1170": 368378,
+        "1.5.97": 269169,
+        "gog-1.6.1179": 368378
+      },
+      "availability": {
+        "1.7.104": "unavailable",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Последнее обновление 2023-03-14, файла под 1.7.x нет. Настройки: Data/SKSE/Plugins/ScrambledBugs.json.",
+      "lastUpdated": "2023-03-14",
+      "verified": true
+    },
+    {
+      "id": "display-tweaks",
+      "name": "SSE Display Tweaks",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 34705,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/34705"
+      },
+      "pickFile": {
+        "1.7.104": "SSE Display Tweaks 0.5.25 ('SE 1.5.23 - 1.5.97, AE 1.6.xxx, 1.7.xx')",
+        "1.6.1170": "SSE Display Tweaks 0.5.25",
+        "1.5.97": "SSE Display Tweaks 0.5.25",
+        "gog-1.6.1179": "SSE Display Tweaks 0.5.25 (GOG поддерживается с 0.5.12, версия 1.6.1179 явно не названа)"
+      },
+      "fileIds": {
+        "1.7.104": 797175,
+        "1.6.1170": 797175,
+        "1.5.97": 797175,
+        "gog-1.6.1179": 797175
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Отключает встроенный ограничитель FPS игры и ставит свой (FramerateLimit в SSEDisplayTweaks.ini, по умолчанию 240). Настройки полноэкранного режима берутся из SSEDisplayTweaks.ini, если там не закомментированы. Есть дополнительный файл 'High performance configuration' только для мощных ПК.",
+      "lastUpdated": "2026-08-29",
+      "verified": true
+    },
+    {
+      "id": "po3-tweaks",
+      "name": "powerofthree's Tweaks",
+      "tier": "required",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 51073,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/51073"
+      },
+      "pickFile": {
+        "1.7.104": "powerofthree's Tweaks 1.17.1 (FOMOD: SE 1.5.97 / SE-AE 1.6.1170 / GOG 1.6.1179 / SE-AE 1.7.99+)",
+        "1.6.1170": "powerofthree's Tweaks 1.17.1 (FOMOD, вариант 1.6.1170)",
+        "1.5.97": "powerofthree's Tweaks 1.17.1 (FOMOD, вариант SE 1.5.97)",
+        "gog-1.6.1179": "powerofthree's Tweaks 1.17.1 (FOMOD, вариант GOG 1.6.1179)"
+      },
+      "fileIds": {
+        "1.7.104": 794717,
+        "1.6.1170": 794717,
+        "1.5.97": 794717,
+        "gog-1.6.1179": 794717
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Уровень 'required': указан в Requirements на Nexus у SPID (с пометкой 'Hard requirement'), KID, Base Object Swapper и Papyrus Extender (у BOS и PE ещё и в тексте описания; у KID только в таблице Nexus). Ревьюер сообщил, что README на GitHub называют только Address Library: README я не читал, требования взяты с Nexus. Настройки: Data/SKSE/Plugins/po3_Tweaks.ini; в 1.17.0 ключи переименованы и переносятся автоматически. Поддержка 1.6.640 убрана.",
+      "lastUpdated": "2026-08-25",
+      "verified": true
+    },
+    {
+      "id": "po3-papyrus-extender",
+      "name": "powerofthree's Papyrus Extender",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 22854,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/22854"
+      },
+      "pickFile": {
+        "1.7.104": "Papyrus Extender 6.5.2 (FOMOD; 6.5.2 исправляет вылет PlayDebugShader на 1.7.104)",
+        "1.6.1170": "Papyrus Extender 6.5.2 (FOMOD, вариант 1.6.1170)",
+        "1.5.97": "Papyrus Extender 6.5.2 (FOMOD, вариант SE 1.5.97)",
+        "gog-1.6.1179": "Papyrus Extender 6.5.2 (FOMOD, вариант GOG 1.6.1179)"
+      },
+      "fileIds": {
+        "1.7.104": 800720,
+        "1.6.1170": 800720,
+        "1.5.97": 800720,
+        "gog-1.6.1179": 800720
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "po3-tweaks"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Более 370 новых функций Papyrus и 37 событий. Поддержка 1.6.640 убрана в 6.5.0.",
+      "lastUpdated": "2026-09-05",
+      "verified": true
+    },
+    {
+      "id": "papyrusutil",
+      "name": "PapyrusUtil SE - Modders Scripting Utility Functions",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 13048,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/13048"
+      },
+      "pickFile": {
+        "1.7.104": "PapyrusUtil AE SE - Scripting Utility Functions 4.8 (SKSE 2.3.1, 1.7.104)",
+        "1.6.1170": "PapyrusUtil AE SE - Scripting Utility Functions 4.6 (автор подписал 'for SKSE 2.2.6, Skyrim 1.6.1170'; набор ставит SKSE 2.2.8 для того же runtime, по changelog 2.2.8 только исправляет регрессию в старом CommonLib; автор PapyrusUtil эту пару прямо не подтверждал)",
+        "1.5.97": "PapyrusUtil SE - Scripting Utility Functions 3.9 (SKSE64 2.0.20, 1.5.97)",
+        "gog-1.6.1179": "PapyrusUtil GOG - Scripting Utility Functions 4.6 (SKSE 2.2.6, 1.6.1179 GOG)"
+      },
+      "fileIds": {
+        "1.7.104": 797330,
+        "1.6.1170": 462773,
+        "1.5.97": 122686,
+        "gog-1.6.1179": 474875
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Сборка под конкретный runtime. Автор: следить, чтобы другие моды не перезаписывали PapyrusUtil старой версией (пример автора: Simply Knock, Campfire, Wearable Lanterns). Менеджер должен предупреждать о таком конфликте файлов.",
+      "lastUpdated": "2026-08-30",
+      "verified": true
+    },
+    {
+      "id": "jcontainers",
+      "name": "JContainers SE",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 16495,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16495"
+      },
+      "pickFile": {
+        "1.7.104": "JContainers SE 4.3.2 (SKSE 2.3.1 / 1.7.104)",
+        "1.6.1170": "JContainers SE 4.3.3 (SKSE 2.2.8 / 1.6.1170)",
+        "1.5.97": "JContainers SE 4.3.4 (SKSE 2.0.19 или 2.0.20 / 1.5.97)",
+        "gog-1.6.1179": "JContainers GOG 4.3.2 (SKSE GOG 2.2.6 / 1.6.1179)"
+      },
+      "fileIds": {
+        "1.7.104": 800245,
+        "1.6.1170": 813180,
+        "1.5.97": 818785,
+        "gog-1.6.1179": 800244
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Сборка под конкретный runtime. 4.3.3 для 1.6.1170 подписан под SKSE 2.2.8, поэтому на 1.6.1170 ставить SKSE 2.2.8. Автор советует при ручной установке распаковывать архив в корень игры, значит внутри, вероятно, папка Data/: менеджер должен снять этот префикс (не проверено).",
+      "lastUpdated": "2026-10-12",
+      "verified": true
+    },
+    {
+      "id": "consoleutil-ng",
+      "name": "ConsoleUtilSSE NG",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 76649,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/76649"
+      },
+      "pickFile": {
+        "1.7.104": "ConsoleUtilSSE NG 1.6.1 (автор: 'Confirmed working on 1.7.99')",
+        "1.6.1170": "ConsoleUtilSSE NG 1.5.1 (обновлён под 1.6.1130; 1.6.1 на 1.6.1170 не проверен)",
+        "1.5.97": "ConsoleUtilSSE NG 1.5.1 (сборка CommonLib-NG; поддержка 1.5.97 явно не указана)",
+        "gog-1.6.1179": "ConsoleUtilSSE NG 1.5.1 (GOG явно не указан)"
+      },
+      "fileIds": {
+        "1.7.104": 793316,
+        "1.6.1170": 456904,
+        "1.5.97": 456904,
+        "gog-1.6.1179": 456904
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "unverified",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Позволяет скриптам выполнять консольные команды. Нужен отдельным модам, не базе.",
+      "lastUpdated": "2026-08-22",
+      "verified": true
+    },
+    {
+      "id": "spid",
+      "name": "Spell Perk Item Distributor (SPID)",
+      "tier": "required",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 36869,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/36869"
+      },
+      "pickFile": {
+        "1.7.104": "Spell Perk Item Distributor 7.3.3 (одна сборка CommonLib-NG)",
+        "1.6.1170": "Spell Perk Item Distributor 7.3.3",
+        "1.5.97": "Spell Perk Item Distributor 7.3.3",
+        "gog-1.6.1179": "Spell Perk Item Distributor 7.3.3 (GOG явно не указан)"
+      },
+      "fileIds": {
+        "1.7.104": 795621,
+        "1.6.1170": 795621,
+        "1.5.97": 795621,
+        "gog-1.6.1179": 795621
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "po3-tweaks"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Раздаёт NPC заклинания, перки, предметы, пакеты, комплекты одежды по файлам *_DISTR.ini в Data. Самый массовый фреймворк по счётчику Nexus (2294 мода). Описание файла: 'Supports Skyrim SE 1.5.97, Supports Skyrim AE 1.6.640 and higher'; в changelog 7.3.3 написано 'Updated for 1.7.79' (вероятно, опечатка вместо 1.7.99). В таблице Requirements у Address Library примечание автора: 'For Skyrim Special Edition users. Not required for VR and Anniversary Edition'. В наборе AL всё равно ставится всем.",
+      "lastUpdated": "2026-08-27",
+      "verified": true
+    },
+    {
+      "id": "kid",
+      "name": "Keyword Item Distributor (KID)",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 55728,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/55728"
+      },
+      "pickFile": {
+        "1.7.104": "Keyword Item Distributor (SE AE) 4.1.0 (FOMOD: SE 1.5.97 / 1.6.1170 / GOG 1.6.1179 / 1.7.99+)",
+        "1.6.1170": "Keyword Item Distributor (SE AE) 4.1.0",
+        "1.5.97": "Keyword Item Distributor (SE AE) 4.1.0",
+        "gog-1.6.1179": "Keyword Item Distributor (SE AE) 4.1.0"
+      },
+      "fileIds": {
+        "1.7.104": 794743,
+        "1.6.1170": 794743,
+        "1.5.97": 794743,
+        "gog-1.6.1179": 794743
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "po3-tweaks"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Добавляет ключевые слова предметам по файлам *_KID.ini в Data.",
+      "lastUpdated": "2026-08-25",
+      "verified": true
+    },
+    {
+      "id": "bos",
+      "name": "Base Object Swapper",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 60805,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/60805"
+      },
+      "pickFile": {
+        "1.7.104": "Base Object Swapper 3.5.0 (FOMOD: SE 1.5.97 / 1.6.1170 / GOG 1.6.1179 / 1.7.99+)",
+        "1.6.1170": "Base Object Swapper 3.5.0",
+        "1.5.97": "Base Object Swapper 3.5.0",
+        "gog-1.6.1179": "Base Object Swapper 3.5.0"
+      },
+      "fileIds": {
+        "1.7.104": 794962,
+        "1.6.1170": 794962,
+        "1.5.97": 794962,
+        "gog-1.6.1179": 794962
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "po3-tweaks"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Подменяет базовые объекты по файлам *_SWAP.ini в Data.",
+      "lastUpdated": "2026-08-25",
+      "verified": true
+    },
+    {
+      "id": "ussep",
+      "name": "Unofficial Skyrim Special Edition Patch - USSEP",
+      "tier": "required",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 266,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/266"
+      },
+      "pickFile": {
+        "1.7.104": "Unofficial Skyrim Special Edition Patch 4.3.9c (требует 1.7.99+)",
+        "1.6.1170": "Unofficial Skyrim Special Edition Patch 4.3.8a (архив файлов Nexus, последняя с пометкой [SSE 1.6.1130+])",
+        "1.5.97": "Unofficial Skyrim Special Edition Patch 4.2.5b (архив файлов Nexus, последняя с пометкой [SSE 1.5.97])",
+        "gog-1.6.1179": "Unofficial Skyrim Special Edition Patch 4.3.8a (архив файлов Nexus, [SSE 1.6.1130+])"
+      },
+      "fileIds": {
+        "1.7.104": 800977,
+        "1.6.1170": 733846,
+        "1.5.97": 209150,
+        "gog-1.6.1179": 733846
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "archived",
+        "1.5.97": "archived",
+        "gog-1.6.1179": "archived"
+      },
+      "requires": [],
+      "requiresDlc": [
+        "Fishing",
+        "Rare Curios",
+        "Saints & Seducers",
+        "Survival Mode"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "Unofficial Skyrim Special Edition Patch.esp"
+      ],
+      "notes": "Автор: 'Requires Skyrim Special Edition 1.7.99 or greater. NOT SUPPORTED ON OLDER VERSIONS'. BSA не распаковывать в loose-файлы. Порядок: официальные мастера, ccBGSSSE001-Fish.esm, ccQDRSSE001-SurvivalMode.esl, ccBGSSSE037-Curios.esl, ccBGSSSE025-AdvDSGS.esm, _ResourcePack.esl, другие мастера Creation Club, затем USSEP, затем остальные моды. При контенте Anniversary Edition автор советует ставить Unofficial Skyrim Creation Club Content Patch. Уровень 'required', потому что сотни модов держат USSEP мастером (счётчик Nexus: 1841). Старые версии есть в архиве файлов Nexus (?tab=files&category=archived): 4.3.8a = 733846 (2026-03-21), 4.2.5b = 209150 (2021-06-15); скачиваются ли архивные файлы без входа — не проверено. Другие зеркала: ModDB (есть страница 4.3.1, требует 1.6.1130+); по данным UESP из поиска — AFK Mods, Steam Workshop, TES Alliance (страницы не открывал). На даунгрейде Best of Both Worlds см. runtimeDetection.bobwDowngrade.",
+      "lastUpdated": "2026-09-06",
+      "verified": true
+    },
+    {
+      "id": "usccc-patch",
+      "name": "Unofficial Skyrim Creation Club Content Patches",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "gog-1.6.1179"
+      ],
+      "condition": "только если установлен контент Creation Club / Anniversary Edition",
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 18975,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/18975"
+      },
+      "pickFile": {
+        "1.7.104": "Unofficial Creation Club Content Patch 8.5 (FOMOD; совместимость с 1.7.99+ не проверена)",
+        "1.6.1170": "Unofficial Creation Club Content Patch 8.5 (FOMOD)",
+        "1.5.97": null,
+        "gog-1.6.1179": "Unofficial Creation Club Content Patch 8.5 (FOMOD)"
+      },
+      "fileIds": {
+        "1.7.104": 784827,
+        "1.6.1170": 784827,
+        "1.5.97": null,
+        "gog-1.6.1179": 784827
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "unverified",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "ussep"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Переносит исправления USSEP на контент Creation Club. Установщик сам предлагает патчи под имеющийся CC-контент. Версия 8.5 вышла 2026-08-03, до обновления 1.7.99.",
+      "lastUpdated": "2026-08-03",
+      "verified": true
+    },
+    {
+      "id": "skyui",
+      "name": "SkyUI",
+      "tier": "required",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 12604,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12604"
+      },
+      "pickFile": {
+        "1.7.104": "SkyUI 6.11 (в описании файла только 1.5.97, 1.6.1170, 1.6.1179 GOG; DLL нет, ESP+BSA)",
+        "1.6.1170": "SkyUI 6.11",
+        "1.5.97": "SkyUI 6.11 (если нужен MCM Helper 1.4.0 backport: проверить вместе или взять SkyUI_5_2_SE)",
+        "gog-1.6.1179": "SkyUI 6.11"
+      },
+      "fileIds": {
+        "1.7.104": 749043,
+        "1.6.1170": 749043,
+        "1.5.97": 749043,
+        "gog-1.6.1179": 749043
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "alternativeFiles": [
+        {
+          "name": "SkyUI_5_2_SE (2017)",
+          "fileId": 35407
+        }
+      ],
+      "requires": [
+        "skse64"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "SkyUI_SE.esp"
+      ],
+      "notes": "Интерфейс и Mod Configuration Menu (MCM), которым пользуются сотни модов (счётчик Nexus: 1967). SkyUI 6 ставится поверх старой версии без новой игры. Плагин SkyUI_SE.esp должен быть включён.",
+      "lastUpdated": "2026-05-06",
+      "verified": true
+    },
+    {
+      "id": "mcm-helper",
+      "name": "MCM Helper",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 53000,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/53000"
+      },
+      "pickFile": {
+        "1.7.104": "MCM Helper 1.6.3 (FOMOD; 1.7.99+ Steam; требует SkyUI 6+)",
+        "1.6.1170": "MCM Helper 1.6.2 (FOMOD; 1.6.1130+ Steam; требует SkyUI 6+)",
+        "1.5.97": "MCM Helper SE (1.5.97 BACKPORT) 1.4.0",
+        "gog-1.6.1179": "MCM Helper 1.6.2 (GOG в описании файла не указан; на странице SKSE GOG указан допустимой зависимостью)"
+      },
+      "fileIds": {
+        "1.7.104": 795510,
+        "1.6.1170": 746161,
+        "1.5.97": 322447,
+        "gog-1.6.1179": 746161
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "skyui"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "MCMHelper.esp"
+      ],
+      "notes": "Фреймворк MCM с настройками в INI (Data\\MCM\\Settings), нужен многим современным модам (счётчик Nexus: 761). Приоритет выше, чем у SkyUI (ниже в списке модов MO2), и плагин грузится после SkyUI_SE.esp: его BSA заменяет SKI_ConfigMenu. Если BSA SkyUI распакован, надо убрать SKI_ConfigMenu из SkyUI или распаковать и MCMHelper.",
+      "lastUpdated": "2026-08-26",
+      "verified": true
+    },
+    {
+      "id": "uiextensions",
+      "name": "UIExtensions",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 17561,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17561"
+      },
+      "pickFile": {
+        "1.7.104": "UIExtensions v1-2-0 (нет DLL, от runtime не зависит)",
+        "1.6.1170": "UIExtensions v1-2-0",
+        "1.5.97": "UIExtensions v1-2-0",
+        "gog-1.6.1179": "UIExtensions v1-2-0"
+      },
+      "fileIds": {
+        "1.7.104": 55628,
+        "1.6.1170": 55628,
+        "1.5.97": 55628,
+        "gog-1.6.1179": 55628
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "unverified",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "UIExtensions.esp"
+      ],
+      "notes": "Набор меню (список, колесо, ввод текста и др.) для других модов. Не обновлялся с 2018-05-26. Ставить автоматически, когда этого требует другой мод (счётчик Nexus: 215).",
+      "lastUpdated": "2018-05-26",
+      "verified": true
+    },
+    {
+      "id": "i4",
+      "name": "Inventory Interface Information Injector (I4)",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 85702,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/85702"
+      },
+      "pickFile": {
+        "1.7.104": "Inventory Interface Information Injector (SE) 1.1.1 ('1.6.318-1.7.104 Steam, 1.6.659-1.6.1179 GOG')",
+        "1.6.1170": "Inventory Interface Information Injector (SE) 1.1.1",
+        "1.5.97": null,
+        "gog-1.6.1179": "Inventory Interface Information Injector (SE) 1.1.1"
+      },
+      "fileIds": {
+        "1.7.104": 796498,
+        "1.6.1170": 796498,
+        "1.5.97": null,
+        "gog-1.6.1179": 796498
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "skyui"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "I4IconAddon.esp"
+      ],
+      "notes": "Фреймворк значков и данных для меню SkyUI. Не базовый: нужен модам значков. Для 1.5.97 в описании файла 1.1.1 поддержки нет.",
+      "lastUpdated": "2026-08-28",
+      "verified": true
+    },
+    {
+      "id": "racemenu",
+      "name": "RaceMenu",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 19080,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19080"
+      },
+      "pickFile": {
+        "1.7.104": null,
+        "1.6.1170": "RaceMenu Anniversary Edition v0-4-20-0 (SKSE 2.2.6+, 1.6.1170)",
+        "1.5.97": "RaceMenu Special Edition v0-4-16 (SKSE64 2.0.17+)",
+        "gog-1.6.1179": "RaceMenu Anniversary Edition v0-4-20-0 GOG от 2026-04-20 (SKSE GOG 2.2.6, 1.6.1179)"
+      },
+      "fileIds": {
+        "1.7.104": null,
+        "1.6.1170": 743640,
+        "1.5.97": 163861,
+        "gog-1.6.1179": 743988
+      },
+      "availability": {
+        "1.7.104": "unavailable",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [
+        "skse64"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "RaceMenu.esp",
+        "RaceMenuPlugin.esp"
+      ],
+      "dataFiles": [
+        "RaceMenu.bsa",
+        "SKSE/Plugins/skee64.dll",
+        "SKSE/Plugins/skee64.ini"
+      ],
+      "notes": "Для 1.7.104 файла нет. Закреп автора от 2026-08-23: версия для 1.7.99 готова, но ждёт исправления функций SKSE; 1.7.104 не сделана; автор переводит RaceMenu на CommonLibSSE-NG. Бета есть только на Patreon. В changelog 0.4.20.0 GOG-версия помечена как непроверенная. Есть второй GOG-файл от 2026-04-19 с текстом про 1.6.1170: брать файл от 2026-04-20. При предупреждении о несовпадении версий удалить loose-файлы CharGen.pex, NiOverride.pex, RaceMenu.pex, RaceMenuBase.pex, RaceMenuLoad.pex, RaceMenuPlugin.pex.",
+      "lastUpdated": "2026-04-20",
+      "verified": true
+    },
+    {
+      "id": "xpmsse",
+      "name": "XP32 Maximum Skeleton Special Extended - XPMSSE",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "condition": "для сборок с анимациями, телами и оружием на поясе",
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 1988,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/1988"
+      },
+      "pickFile": {
+        "1.7.104": "основной файл XPMSSE (последняя версия; локально видна 5.06, архив 2024-02-11; страница не прочитана)",
+        "1.6.1170": "основной файл XPMSSE",
+        "1.5.97": "основной файл XPMSSE",
+        "gog-1.6.1179": "основной файл XPMSSE"
+      },
+      "fileIds": {
+        "1.7.104": null,
+        "1.6.1170": null,
+        "1.5.97": null,
+        "gog-1.6.1179": null
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "unverified",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [],
+      "softRequires": [
+        "pandora",
+        "dyn-fnis-aa",
+        "oar"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "plugins": [
+        "XPMSE.esp"
+      ],
+      "notes": "Страница на Nexus скрыта фильтром взрослого контента для гостя, поэтому версия и список требований не проверены. ID 1988 подтверждён ссылкой со страницы Nexus 60363. DLL нет, от runtime не зависит. С Pandora для FNIS-AA функций нужны Dyn FNIS AA functions и OAR (зависимости файла Pandora). У Pandora есть дополнительный файл 'Pandora XPMSE Behavior Patch' (788867): нужен, только если не сработал Auto Skeleton Patch.",
+      "lastUpdated": null,
+      "verified": false
+    },
+    {
+      "id": "animation-queue-fix",
+      "name": "Animation Queue Fix",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 82395,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/82395"
+      },
+      "pickFile": {
+        "1.7.104": "Animation Queue Fix 1.0.2 (поддерживаемые runtime в описании файла не указаны)",
+        "1.6.1170": "Animation Queue Fix 1.0.2",
+        "1.5.97": "Animation Queue Fix 1.0.2",
+        "gog-1.6.1179": "Animation Queue Fix 1.0.2"
+      },
+      "fileIds": {
+        "1.7.104": 798212,
+        "1.6.1170": 798212,
+        "1.5.97": 798212,
+        "gog-1.6.1179": 798212
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "unverified",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Требование OAR (если не включена экспериментальная настройка OAR, отключающая предзагрузку анимаций). Обновлён 2026-08-31 вместе с OAR 3.2.1.",
+      "lastUpdated": "2026-08-31",
+      "verified": true
+    },
+    {
+      "id": "paired-animation-improvements",
+      "name": "Paired Animation Improvements",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 99621,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/99621"
+      },
+      "pickFile": {
+        "1.7.104": "Paired Animation Improvements 1.0.3 (поддерживаемые runtime в описании файла не указаны)",
+        "1.6.1170": "Paired Animation Improvements 1.0.3",
+        "1.5.97": "Paired Animation Improvements 1.0.3",
+        "gog-1.6.1179": "Paired Animation Improvements 1.0.3"
+      },
+      "fileIds": {
+        "1.7.104": 798216,
+        "1.6.1170": 798216,
+        "1.5.97": 798216,
+        "gog-1.6.1179": 798216
+      },
+      "availability": {
+        "1.7.104": "unverified",
+        "1.6.1170": "unverified",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Требование OAR, чтобы работали аннотации в парных анимациях. Обновлён 2026-08-31.",
+      "lastUpdated": "2026-08-31",
+      "verified": true
+    },
+    {
+      "id": "oar",
+      "name": "Open Animation Replacer",
+      "tier": "recommended",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 92109,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92109"
+      },
+      "pickFile": {
+        "1.7.104": "Open Animation Replacer 3.2.1 ('Updated to support runtime 1.7.99+')",
+        "1.6.1170": "Open Animation Replacer 3.2.1 (поддержка 1.6.1170 после обновления явно не указана)",
+        "1.5.97": "Open Animation Replacer 3.2.1 (поддержка 1.5.97 явно не указана)",
+        "gog-1.6.1179": "Open Animation Replacer 3.2.1 (GOG явно не указан)"
+      },
+      "fileIds": {
+        "1.7.104": 798222,
+        "1.6.1170": 798222,
+        "1.5.97": 798222,
+        "gog-1.6.1179": 798222
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "unverified",
+        "1.5.97": "unverified",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "address-library",
+        "animation-queue-fix",
+        "paired-animation-improvements"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "Замена закрытому Dynamic Animation Replacer (DAR), по описанию автора. Нужен сотням анимационных модов (счётчик Nexus: 1022). Нужен Visual C++ Redistributable.",
+      "lastUpdated": "2026-08-31",
+      "verified": true
+    },
+    {
+      "id": "dyn-fnis-aa",
+      "name": "Dyn FNIS AA functions",
+      "tier": "optional",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "condition": "обязателен, если стоят Pandora и FNIS-AA моды (XPMSSE, FNIS Sexy Move SE и т.п.)",
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 175362,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/175362"
+      },
+      "pickFile": {
+        "1.7.104": "Dyn FNIS AA functions 3.1.1 ('For SE, AE, VR'; 1.7.104 поддерживается с 3.0.2)",
+        "1.6.1170": "Dyn FNIS AA functions 3.1.1",
+        "1.5.97": "Dyn FNIS AA functions 3.1.1",
+        "gog-1.6.1179": "Dyn FNIS AA functions 3.1.1 (GOG явно не указан)"
+      },
+      "fileIds": {
+        "1.7.104": 811875,
+        "1.6.1170": 811875,
+        "1.5.97": 811875,
+        "gog-1.6.1179": 811875
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "unverified"
+      },
+      "requires": [
+        "skse64",
+        "pandora",
+        "oar"
+      ],
+      "conflicts": [],
+      "installTo": "data",
+      "notes": "SKSE-плагин заменяет скрипты FNIS AA на C++ и читает SKSE/Plugins/fnis_aa/config.json, который генерирует Pandora. Указан зависимостью основного файла Pandora 5.0.0-beta.",
+      "lastUpdated": "2026-09-28",
+      "verified": true
+    },
+    {
+      "id": "pandora",
+      "name": "Pandora Behaviour Engine Plus",
+      "tier": "recommended",
+      "kind": "tool",
+      "appliesTo": [
+        "1.7.104",
+        "1.6.1170",
+        "1.5.97",
+        "gog-1.6.1179"
+      ],
+      "source": {
+        "site": "nexus",
+        "game": "skyrimspecialedition",
+        "modId": 133232,
+        "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133232"
+      },
+      "pickFile": {
+        "1.7.104": "Pandora Behaviour Engine v5.0.0-beta (основной файл; Preview-сборки не брать)",
+        "1.6.1170": "Pandora Behaviour Engine v5.0.0-beta",
+        "1.5.97": "Pandora Behaviour Engine v5.0.0-beta",
+        "gog-1.6.1179": "Pandora Behaviour Engine v5.0.0-beta"
+      },
+      "fileIds": {
+        "1.7.104": 813165,
+        "1.6.1170": 813165,
+        "1.5.97": 813165,
+        "gog-1.6.1179": 813165
+      },
+      "availability": {
+        "1.7.104": "available",
+        "1.6.1170": "available",
+        "1.5.97": "available",
+        "gog-1.6.1179": "available"
+      },
+      "requires": [],
+      "conflicts": [
+        "nemesis"
+      ],
+      "installTo": "data",
+      "toolSetup": {
+        "executable": "Pandora Behaviour Engine+.exe",
+        "outputMod": "Pandora Output",
+        "arguments": "-o \"<абсолютный путь к моду Pandora Output>\"",
+        "runThroughVfs": true
+      },
+      "notes": "Генератор поведения (behavior), не DLL. Читает форматы Nemesis и FNIS. По README: ставить как мод или вне папки модов, но не в реальную папку Data; запускать из менеджера; вывод через -o в отдельный пустой мод 'Pandora Output', у которого наивысший приоритет (последний в списке модов MO2). Перезапускать после любой установки или удаления анимационных модов. Nemesis не обновлялся с 2021-12-13 (0.84-beta), поэтому Pandora выбран текущим движком.",
+      "lastUpdated": "2026-10-26",
+      "verified": true
+    }
+  ],
+  "installOrder": [
+    "skse64",
+    "address-library",
+    "bees",
+    "engine-fixes",
+    "crash-logger",
+    "papyrus-tweaks-ng",
+    "bug-fixes-sse",
+    "scrambled-bugs",
+    "display-tweaks",
+    "po3-tweaks",
+    "po3-papyrus-extender",
+    "papyrusutil",
+    "jcontainers",
+    "consoleutil-ng",
+    "spid",
+    "kid",
+    "bos",
+    "ussep",
+    "usccc-patch",
+    "skyui",
+    "mcm-helper",
+    "uiextensions",
+    "i4",
+    "racemenu",
+    "xpmsse",
+    "animation-queue-fix",
+    "paired-animation-improvements",
+    "oar",
+    "dyn-fnis-aa",
+    "pandora",
+    "@generated:Pandora Output"
+  ],
+  "installOrderNotes": "Порядок от низкого приоритета к высокому. Файлы в корень игры (SKSE, Preloader Engine Fixes) разворачиваются физически, а не через VFS. Моды из appliesTo, не подходящие к runtime, пропускаются. Pandora Output генерируется после установки и всегда стоит последним.",
+  "loot": [
+    "Плагины набора: Unofficial Skyrim Special Edition Patch.esp, SkyUI_SE.esp, MCMHelper.esp, UIExtensions.esp, RaceMenu.esp, RaceMenuPlugin.esp, XPMSE.esp, I4IconAddon.esp и плагины USCCCP по выбору в установщике. Остальные моды набора добавляют только DLL, скрипты и INI.",
+    "Порядок USSEP по автору: официальные мастера, CC-мастера (Fish, SurvivalMode, Curios, AdvDSGS), _ResourcePack.esl, другие CC, затем USSEP, затем всё остальное. LOOT это знает; после установки набора запустить сортировку LOOT.",
+    "MCMHelper.esp должен грузиться после SkyUI_SE.esp: его BSA перекрывает SKI_ConfigMenu.",
+    "BSA USSEP, SkyUI, MCM Helper, RaceMenu не распаковывать в loose-файлы."
+  ],
+  "excluded": [
+    {
+      "id": "net-script-framework",
+      "name": ".NET Script Framework",
+      "modId": 21294,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/21294",
+      "reason": "Автор: 'Not compatible with Anniversary Edition (patch 1.6.x or later)'. Последнее обновление 2021-10-29. На 1.5.97 мешает Crash Logger: работать может только один crash logger.",
+      "verified": true
+    },
+    {
+      "id": "trainwreck",
+      "name": "Trainwreck - A Crash Logger",
+      "modId": 106440,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106440",
+      "reason": "Альтернатива Crash Logger (обновлялся последний раз 2024-01-08, версия 1.4.0). Вдвоём с Crash Logger ставить нельзя. Можно предложить вместо Crash Logger.",
+      "verified": true
+    },
+    {
+      "id": "nemesis",
+      "name": "Project New Reign - Nemesis Unlimited Behavior Engine",
+      "modId": 60033,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/60033",
+      "reason": "Последнее обновление 2021-12-13 (0.84-beta). Pandora читает формат Nemesis и обновляется. Два движка поведения одновременно не использовать.",
+      "verified": true
+    },
+    {
+      "id": "skyrim-priority",
+      "name": "Skyrim Priority SE AE - CPU Performance FPS Optimizer",
+      "modId": 50129,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/50129",
+      "reason": "Только повышает приоритет процесса игры, не фреймворк и не зависимость. Автор: проверен на 1.6.1170 и на 1.7.99 (запись от 2026-08-19).",
+      "verified": true
+    },
+    {
+      "id": "bees-on-ae",
+      "name": "Backported Extended ESL Support на 1.6.1130+",
+      "modId": 106441,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106441",
+      "reason": "На 1.6.1130 и новее избыточен (слова автора). Оставлен в наборе только для 1.5.97.",
+      "verified": true
+    },
+    {
+      "id": "compasse",
+      "name": "CompaSSE - 'must be recompiled for new address library' BEGONE",
+      "modId": 190307,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/190307",
+      "reason": "Инструмент, который правит старые DLL под 1.7.x. Автор: на свой риск, не все DLL можно спасти. Не для автоматического набора.",
+      "verified": true
+    },
+    {
+      "id": "downgrade-patcher",
+      "name": "Steam 1.7.104 - 1.6.1170 - 1.5.97 Best of Both Worlds Downgrade Patcher",
+      "modId": 169962,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/169962",
+      "reason": "Не мод, а инструмент, меняющий exe и DLL игры; запускать только по решению пользователя. Автор wankingSkeever (загрузил wSkeever), версия 1.7.104.4, обновлён 2026-10-16, создан 2026-01-17. Понижает только Steam 1.7.104 до 1.6.1170 (file_id 820845) или 1.5.97 (795993) через BSDiff4, делает резервные копии, оставляет контент 1.7.104 и Anniversary Edition, удаляет ContentCatalog.txt, возвращает Skyrim - Shaders.bsa от 1.6.1170, по желанию ставит SKSE 1.5.97 и ControlMap.txt, напоминает поставить SKSE 2.0.20/2.2.8, BEES и Address Library. GOG, Epic и Game Pass не поддерживает. В Off-site requirements странно указано 'Skyrim Steam Edition version 1.6.1170'.",
+      "verified": true
+    },
+    {
+      "id": "downgrade-patcher-legacy",
+      "name": "Unofficial Skyrim Special Edition Downgrade Patcher",
+      "modId": 57618,
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/57618",
+      "reason": "Устарел: последние патчеры от 2023-12-05 (1.6.1130 -> 1.6.640), 1.7.x не покрывает.",
+      "verified": true
+    },
+    {
+      "id": "reliquary",
+      "name": "Reliquary",
+      "site": "nexus",
+      "game": "site",
+      "modId": 2188,
+      "url": "https://www.nexusmods.com/site/mods/2188",
+      "reason": "Инструмент halgari (1.0.1, 2026-09-01): скачивает выбранную сборку игры с серверов Steam под аккаунтом пользователя и умеет переводить установку на другую сборку. Требует входа в Steam самим пользователем; в автоматический набор не входит.",
+      "verified": true
+    }
+  ]
+}

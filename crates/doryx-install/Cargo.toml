@@ -1,0 +1,40 @@
+[package]
+name = "doryx-install"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DXMod mod installer: 7z/zip/rar archives, layout detection, Root files, FOMOD"
+
+# Developed in parallel: build and test each part alone with
+# `--no-default-features --features archive` / `--features fomod`.
+[features]
+default = ["archive", "fomod", "bspatch"]
+archive = ["dep:zip", "dep:sevenz-rust2", "dep:encoding_rs", "dep:windows-sys"]
+fomod = ["dep:quick-xml", "dep:encoding_rs", "dep:image"]
+# BSDIFF40 binary patches of Nexus collections (src/bspatch.rs).
+bspatch = ["dep:bzip2", "dep:crc32fast"]
+# Tests of other crates: `bspatch::encode`, a BSDIFF40 writer from given control triples.
+test-bsdiff = ["bspatch"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# --- archive/install part (src/archive/) adds its deps below (optional, listed in feature "archive") ---
+# (encoding_rs is shared with the fomod part: declared there, enabled by both features)
+# zip: pure Rust codecs only (no C zstd); names decoded by us (CP866/CP1251/CP437 without the UTF-8 flag).
+zip = { version = "9", optional = true, default-features = false, features = ["deflate", "deflate64", "bzip2", "lzma", "xz", "ppmd"] }
+# 7z: pure Rust LZMA/LZMA2/BCJ/BCJ2/PPMd/Deflate/BZip2, solid blocks; no AES (encrypted -> clear error).
+sevenz-rust2 = { version = "0.25", optional = true, default-features = false, features = ["bzip2", "ppmd", "deflate"] }
+# RAR 2.9-5.x: not linked here, the UnRAR licence is not GPL-compatible. `doryx-unrar.exe`
+# (crates/doryx-unrar) runs as a separate process; build.rs builds it for dev runs and tests.
+windows-sys = { version = "0.61", optional = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+# --- fomod part (src/fomod/) adds its deps below (optional, listed in feature "fomod") ---
+quick-xml = { version = "0.42", optional = true }
+encoding_rs = { version = "0.8", optional = true }
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
+# --- bspatch part: the same bzip2 (pure Rust libbz2-rs-sys) and crc32fast the archive readers already pull in ---
+bzip2 = { version = "0.6", optional = true }
+crc32fast = { version = "1.5", optional = true }
+
+[dev-dependencies]
+# archive part: the 7z encoder builds test archives (the main dependency only decodes).
+sevenz-rust2 = { version = "0.25", default-features = false, features = ["compress", "util"] }

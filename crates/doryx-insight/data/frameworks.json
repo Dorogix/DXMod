@@ -1,0 +1,221 @@
+{
+  "comment": [
+    "Frameworks DXMod recognises when it lists what a mod needs (crates/doryx-insight).",
+    "providedBy: how the build provides it: 'data' = Data-relative files (any one is enough), 'root' = files next to SkyrimSE.exe (game folder or a mod's Root folder), 'exe' = text in the file name of a configured MO2 executable (tools that live outside Data). A mod that itself contains one of these files IS the framework and does not need it.",
+    "scripts: Papyrus script types (case-insensitive, 'Prefix*' = any type starting with Prefix) referenced from the mod's .pex files.",
+    "content: path globs over the mod's own files ('*' inside one folder level, '**' any number of levels).",
+    "smpXml: an .xml under meshes/ with one of these markers is an SMP physics config.",
+    "anyOf: satisfied by any of the listed frameworks (their providedBy).",
+    "url: official page; every Nexus id was checked against the Nexus API (game 1704) on 2026-11-14. SexLab is not on Nexus (LoversLab), so its url is null.",
+    "shims (in providedBy): Data files another mod may ship to answer the framework's script API; when only a shim is present the framework counts as provided through it.",
+    "aliases: other names a README may use (matching aid of «Помощник установки»).",
+    "checked: entries added for «Помощник установки» on 2026-11-19 carry 'sources' and \"checked\": null until the lead's fact check; DXMod ignores them until then. File names come from the owner's build (read-only listing of the installed mods), page links from the owner's meta.ini (modid) or public pages."
+  ],
+
+  "frameworks": [
+    { "id": "skse", "name": "SKSE64", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/30379",
+      "providedBy": { "root": ["skse64_loader.exe"] },
+      "scripts": ["SKSE", "StringUtil", "UI", "UICallback", "Input", "ModEvent", "NetImmerse", "ActorValueInfo",
+                  "ArmorAddon", "Art", "ColorComponent", "ColorForm", "CombatStyle", "DefaultObjectManager",
+                  "FormType", "GameData", "HeadPart", "SoundDescriptor", "SpawnerTask", "TreeObject", "WornObject"] },
+
+    { "id": "address-library", "name": "Address Library for SKSE Plugins",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/32444",
+      "providedBy": { "special": "address-library" } },
+
+    { "id": "papyrusutil", "name": "PapyrusUtil SE", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/13048",
+      "providedBy": { "data": ["SKSE/Plugins/PapyrusUtil.dll"] },
+      "scripts": ["PapyrusUtil", "StorageUtil", "JsonUtil", "MiscUtil", "ActorUtil", "ObjectUtil"] },
+
+    { "id": "jcontainers", "name": "JContainers SE", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/16495",
+      "providedBy": { "data": ["SKSE/Plugins/JContainers64.dll", "SKSE/Plugins/JContainersVR.dll", "SKSE/Plugins/JContainersGOG.dll"] },
+      "scripts": ["JContainers", "JValue", "JMap", "JArray", "JFormMap", "JIntMap", "JFormDB", "JDB", "JString", "JLua", "JAtomic"] },
+
+    { "id": "papyrus-extender", "name": "powerofthree's Papyrus Extender",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/22854",
+      "providedBy": { "data": ["SKSE/Plugins/po3_PapyrusExtender.dll"] },
+      "scripts": ["PO3_SKSEFunctions", "PO3_Events_*"] },
+
+    { "id": "skyui", "name": "SkyUI", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/12604",
+      "providedBy": { "data": ["SkyUI_SE.esp", "SkyUI.esp"] },
+      "scripts": ["SKI_*"] },
+
+    { "id": "mcm-helper", "name": "MCM Helper", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/53000",
+      "providedBy": { "data": ["SKSE/Plugins/MCMHelper.dll"] },
+      "scripts": ["MCM_ConfigBase", "MCM"],
+      "content": ["mcm/config/**"] },
+
+    { "id": "uiextensions", "name": "UIExtensions", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/17561",
+      "providedBy": { "data": ["UIExtensions.esp"] },
+      "scripts": ["UIExtensions", "UIMenuBase", "UIListMenu", "UIWheelMenu", "UISelectionMenu", "UIStatsMenu",
+                  "UITextEntryMenu", "UIMagicMenu", "UICosmeticMenu"] },
+
+    { "id": "racemenu", "name": "RaceMenu", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/19080",
+      "providedBy": { "data": ["SKSE/Plugins/skee64.dll", "SKSE/Plugins/skeevr.dll", "RaceMenu.esp"] },
+      "scripts": ["NiOverride", "RaceMenuBase", "RaceMenu", "CharGen"] },
+
+    { "id": "consoleutil", "name": "ConsoleUtilSSE NG", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/76649",
+      "providedBy": { "data": ["SKSE/Plugins/ConsoleUtilSSE.dll"] },
+      "scripts": ["ConsoleUtil"] },
+
+    { "id": "sexlab", "name": "SexLab Framework", "url": null,
+      "providedBy": { "data": ["SexLab.esm"] },
+      "scripts": ["SexLab*", "ssl*"] },
+
+    { "id": "ostim", "name": "OStim Standalone", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/98163",
+      "providedBy": { "data": ["SKSE/Plugins/OStim.dll", "OStim.esp"] },
+      "scripts": ["OSexIntegrationMain", "OThread", "OThreadBuilder", "OActor", "OActorUtil", "OMetadata", "OLibrary",
+                  "OSANative", "OUtils", "OCSV", "OData", "OSKSE", "OEvent", "OFurniture", "OJSON", "OSequence",
+                  "OUndress", "OStimAddon", "OStimSubthread", "OSexBar", "OIntUtil", "OActionData", "OAIUtils"] },
+
+    { "id": "fnis", "name": "FNIS (скрипты FNIS.pex)", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/3038",
+      "providedBy": { "data": ["scripts/FNIS.pex"] },
+      "scripts": ["FNIS", "FNIS_aa", "FNISVersion"] },
+
+    { "id": "dylbill-papyrus-functions", "name": "Dylbills Papyrus Functions",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65410",
+      "providedBy": { "data": ["SKSE/Plugins/DbSkseFunctions.dll"] },
+      "scripts": ["DbSkseFunctions", "DbSkseEvents"] },
+
+    { "id": "nl-mcm", "name": "NL_MCM", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/49127",
+      "providedBy": { "data": ["scripts/nl_mcm.pex"] },
+      "scripts": ["nl_mcm", "nl_mcm_module", "nl_mcm_globalinfo"] },
+
+    { "id": "custom-skills", "name": "Custom Skills Framework",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/41780",
+      "providedBy": { "data": ["SKSE/Plugins/CustomSkills.dll"] },
+      "scripts": ["CustomSkills"] },
+
+    { "id": "iwant-widgets", "name": "iWant Widgets", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/36457",
+      "providedBy": { "data": ["scripts/iWant_Widgets.pex"] },
+      "scripts": ["iWant_Widgets"] },
+
+    { "id": "papyrus-ini-manipulator", "name": "Papyrus Ini Manipulator",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/65634",
+      "providedBy": { "data": ["SKSE/Plugins/PapyrusIniManipulator.dll"] },
+      "scripts": ["PapyrusIniManipulator"] },
+
+    { "id": "mfgfix", "name": "Mfg Fix", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/11669",
+      "providedBy": { "data": ["SKSE/Plugins/mfgfix.dll"] },
+      "scripts": ["MfgConsoleFunc", "MfgConsoleFuncExt"] },
+
+    { "id": "spid", "name": "Spell Perk Item Distributor (SPID)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/36869",
+      "providedBy": { "data": ["SKSE/Plugins/po3_SpellPerkItemDistributor.dll"] },
+      "content": ["*_distr.ini"] },
+
+    { "id": "kid", "name": "Keyword Item Distributor (KID)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/55728",
+      "providedBy": { "data": ["SKSE/Plugins/po3_KeywordItemDistributor.dll"] },
+      "content": ["*_kid.ini"] },
+
+    { "id": "bos", "name": "Base Object Swapper", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/60805",
+      "providedBy": { "data": ["SKSE/Plugins/po3_BaseObjectSwapper.dll"] },
+      "content": ["*_swap.ini"] },
+
+    { "id": "skypatcher", "name": "SkyPatcher", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/106659",
+      "providedBy": { "data": ["SKSE/Plugins/SkyPatcher.dll"] },
+      "content": ["skse/plugins/skypatcher/**"] },
+
+    { "id": "oar", "name": "Open Animation Replacer", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92109",
+      "providedBy": { "data": ["SKSE/Plugins/OpenAnimationReplacer.dll"] },
+      "content": ["meshes/**/openanimationreplacer/**"] },
+
+    { "id": "dar", "name": "Dynamic Animation Replacer", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/33746",
+      "providedBy": { "data": ["SKSE/Plugins/DynamicAnimationReplacer.dll"] } },
+
+    { "id": "dar-or-oar", "name": "Open Animation Replacer (или Dynamic Animation Replacer)",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/92109",
+      "anyOf": ["oar", "dar"],
+      "content": ["meshes/**/_customconditions/**"] },
+
+    { "id": "pandora", "name": "Pandora Behaviour Engine+", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133232",
+      "providedBy": { "data": ["Pandora Behaviour Engine+.exe", "Pandora Behaviour Engine.exe"], "exe": ["pandora"] } },
+
+    { "id": "nemesis", "name": "Nemesis Unlimited Behavior Engine",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/60033",
+      "providedBy": { "data": ["Nemesis Unlimited Behavior Engine.exe"], "exe": ["nemesis"] } },
+
+    { "id": "fnis-tool", "name": "FNIS (GenerateFNISforUsers)", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/3038",
+      "providedBy": { "data": ["tools/GenerateFNIS_for_Users/GenerateFNISforUsers.exe"], "exe": ["generatefnis"] } },
+
+    { "id": "behavior-engine", "name": "Движок поведения: Pandora, Nemesis или FNIS",
+      "url": "https://www.nexusmods.com/skyrimspecialedition/mods/133232",
+      "anyOf": ["pandora", "nemesis", "fnis-tool"],
+      "content": ["meshes/**/fnis_*_list.txt", "meshes/**/fnis_*_behavior.hkx", "nemesis_engine/mod/**", "pandora_engine/mod/**"] },
+
+    { "id": "bodyslide", "name": "BodySlide and Outfit Studio", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/201",
+      "severity": "optional",
+      "providedBy": { "data": ["CalienteTools/BodySlide/BodySlide x64.exe", "CalienteTools/BodySlide/BodySlide.exe"], "exe": ["bodyslide"] },
+      "content": ["calientetools/bodyslide/**"] },
+
+    { "id": "smp", "name": "FSMP - Faster HDT-SMP", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/57339",
+      "providedBy": { "data": ["SKSE/Plugins/hdtSMP64.dll", "SKSE/Plugins/hdtSMP64-AE.dll"] },
+      "content": ["skse/plugins/hdtskinnedmeshconfigs/**"],
+      "smpXml": ["per-vertex-shape", "per-triangle-shape", "bone-default", "generic-constraint", "stiffspring-constraint"] },
+
+    { "id": "cbpc", "name": "CBPC - Physics with Collisions", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/21224",
+      "providedBy": { "data": ["SKSE/Plugins/cbp.dll"] },
+      "content": ["skse/plugins/cbpcollisionconfig*.txt", "skse/plugins/cbpconfig*.txt"] },
+
+    { "id": "osl-aroused", "name": "OSL Aroused", "url": null, "severity": "optional",
+      "aliases": ["OSL Aroused", "OSLAroused", "OSL Aroused - Arousal Reborn"],
+      "providedBy": { "data": ["OSLAroused.esp"], "shims": ["scripts/OSLArousedNative.pex"] },
+      "scripts": ["OSLArousedNative"],
+      "sources": [
+        { "title": "LoversLab: OSL Aroused - Arousal Reborn SSE/AE (topic 184743)", "url": "https://www.loverslab.com/topic/184743-osl-aroused-arousal-reborn-sse-ae/" },
+        { "title": "Сборка владельца: OSubmissivePet 0.2.7 README (REQUIREMENTS) и скрипт OSLArousedNative.pex в «SYS - Babo OSL Aroused Shim (SLO NG)»", "url": "" },
+        { "title": "Сверка 19.11: НЕ отмечено проверенным — настоящего OSL Aroused нет в сборке (только переходник), набор файлов не подтверждён; SLA NG ставит пустышку OSLAroused.esp ('Dummy ESPs'), поэтому ESP — слабый признак", "url": "https://crajjjj.github.io/SexlabArousedNG/players/getting-started/" }
+      ],
+      "checked": null },
+
+    { "id": "sexlab-aroused-ng", "name": "SexLab Aroused NG", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/151502",
+      "severity": "optional",
+      "aliases": ["SexLab Aroused NG", "SLO Aroused NG", "SexLab Aroused", "SLA NG"],
+      "providedBy": { "data": ["SexLabAroused.esm", "SKSE/Plugins/SexlabArousedNG.dll"] },
+      "scripts": ["slaFrameworkScr", "slaUtilScr", "slaConfigScr", "slaMainScr"],
+      "sources": [
+        { "title": "Сборка владельца: meta.ini «GMPL - SLO Aroused NG» (modid 151502, SLO Aroused NG-151502-3-1-7)", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/151502" },
+        { "title": "SexLab Aroused NG documentation", "url": "https://crajjjj.github.io/SexlabArousedNG/" }
+      ],
+      "checked": "2026-11-19" },
+
+    { "id": "zaz", "name": "ZaZ Animation Pack", "url": null,
+      "aliases": ["ZaZ Animation Pack", "ZAP", "ZaZ Animation Packs"],
+      "providedBy": { "data": ["ZaZAnimationPack.esm"] },
+      "scripts": ["zbf*"],
+      "sources": [
+        { "title": "SexLab Wiki (SLP community): Animation Packs — ZaZ Animation Pack on LoversLab", "url": "https://slp-community.github.io/SexLab-Wiki/slp/animation-packs" },
+        { "title": "Сборка владельца: «BASE - ZaZ Animation Pack 8.0+ SE» (ZaZAnimationPack.esm, scripts zbf*.pex)", "url": "" }
+      ],
+      "checked": "2026-11-19" },
+
+    { "id": "omind", "name": "OMind", "url": null, "severity": "optional",
+      "aliases": ["OMind"],
+      "providedBy": { "data": ["OMind.esp", "SKSE/Plugins/OMind.dll"] },
+      "scripts": ["OMind_*"],
+      "sources": [
+        { "title": "Сборка владельца: «BASE - OMind» (OMind-WIP-v0.8.0.zip: OMind.esp, SKSE/Plugins/OMind.dll, OMind_*.pex); официальной публичной страницы нет (сверка 19.11: автор Lirael Atelier, Patreon)", "url": "" }
+      ],
+      "checked": "2026-11-19" },
+
+    { "id": "fuz-ro-doh", "name": "Fuz Ro D'oh", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/15109",
+      "severity": "optional",
+      "aliases": ["Fuz Ro D'oh", "Fuz Ro D-oh", "Fuz Ro Doh", "FuzRoDoh", "Fuz Ro D-oh - Silent Voice"],
+      "providedBy": { "data": ["SKSE/Plugins/Fuz Ro D'oh.dll"] },
+      "sources": [
+        { "title": "Сборка владельца: meta.ini «Fuz Ro D'oh» (modid 15109, Fuz Ro D'oh-15109-2-5)", "url": "https://www.nexusmods.com/skyrimspecialedition/mods/15109" }
+      ],
+      "checked": "2026-11-19" },
+
+    { "id": "skyrimnet", "name": "SkyrimNet", "url": null, "severity": "optional",
+      "aliases": ["SkyrimNet"],
+      "providedBy": { "data": ["SkyrimNet.esp", "SKSE/Plugins/SkyrimNet.dll"] },
+      "scripts": ["SkyrimNetApi"],
+      "sources": [
+        { "title": "GitHub: MinLL/SkyrimNet-GamePlugin", "url": "https://github.com/MinLL/SkyrimNet-GamePlugin" },
+        { "title": "Сборка владельца: «SkyrimNet Beta 28» (SkyrimNet.esp, SKSE/Plugins/SkyrimNet.dll, SkyrimNetApi.pex)", "url": "" }
+      ],
+      "checked": "2026-11-19" }
+  ]
+}

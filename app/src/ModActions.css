@@ -1,0 +1,474 @@
+/* app/src/ModActions.css */
+/* DXMod — MO2 parity, part 1: the mod list's right-click menu, «Ещё ▾», row badges, section colour and the dialogs
+   (ChatGPT, brief 54; small fixes by the lead). */
+
+.ma-menu {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  width: 238px;
+  max-width: calc(100vw - 12px);
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
+  font-size: 13px;
+}
+
+.ma-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ma-menu-item:hover:not(:disabled),
+.ma-menu-item:focus-visible {
+  outline: none;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.ma-menu-item:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.ma-menu-divider {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--line);
+}
+
+.ma-more-button {
+  white-space: nowrap;
+}
+
+.ma-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 6px;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.ma-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 160px;
+  min-width: 0;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ma-badge svg {
+  flex: none;
+}
+
+.ma-badge span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ma-badge--copy {
+  color: var(--accent);
+}
+
+.ma-badge--muted {
+  padding: 3px 5px;
+}
+
+.chapter-card.ma-colored {
+  box-shadow: inset 3px 0 0 var(--section-color, var(--line));
+  background: color-mix(in srgb, var(--section-color, var(--surface)) 9%, var(--surface));
+}
+
+:root[data-theme="dark"] .chapter-card.ma-colored {
+  background: color-mix(in srgb, var(--section-color, var(--surface)) 13%, var(--surface));
+}
+
+.ma-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ma-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.ma-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ma-field-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ma-input,
+.ma-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.ma-input:focus,
+.ma-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-tint);
+}
+
+.ma-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.ma-textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ma-description,
+.ma-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ma-description code {
+  color: var(--text);
+}
+
+.ma-counter {
+  align-self: flex-end;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ma-validation,
+.ma-error {
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ma-error {
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}
+
+.ma-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ma-dialog-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.ma-danger-button {
+  border-color: var(--danger) !important;
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .ma-danger-button {
+  color: #1b1520 !important;
+}
+
+.ma-location {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ma-color-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(20px, 1fr));
+  gap: 7px;
+}
+
+.ma-color-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 20px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.ma-color-swatch--selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ma-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ma-custom-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ma-custom-color input {
+  width: 34px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.ma-color-none {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ma-color-none--selected {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.ma-color-preview {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ma-color-preview__bar {
+  flex: none;
+  width: 5px;
+  align-self: stretch;
+  min-height: 18px;
+  border-radius: 4px;
+}
+
+.ma-progress {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line);
+}
+
+.ma-progress__value {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .2s ease;
+}
+
+.ma-progress--indeterminate .ma-progress__value {
+  width: 35%;
+  animation: ma-progress-move 1.2s ease-in-out infinite;
+}
+
+@keyframes ma-progress-move {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(310%); }
+}
+
+.ma-spinner {
+  animation: ma-spin .8s linear infinite;
+}
+
+@keyframes ma-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ma-export-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ma-format-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.ma-format-option--active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.ma-format-option input,
+.ma-check input {
+  accent-color: var(--accent);
+}
+
+.ma-format-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ma-format-option small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ma-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ma-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ma-preview-heading span {
+  color: var(--muted);
+}
+
+.ma-export-preview {
+  min-height: 230px;
+  max-height: 360px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  white-space: pre;
+  overflow: auto;
+}
+
+@media (max-width: 520px) {
+  .ma-color-grid {
+    grid-template-columns: repeat(5, minmax(28px, 1fr));
+  }
+
+  .ma-export-options {
+    grid-template-columns: 1fr;
+  }
+
+  .ma-dialog-actions {
+    justify-content: stretch;
+  }
+
+  .ma-dialog-actions button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-menu *,
+  .ma-dialog *,
+  .ma-dialog *::before,
+  .ma-dialog *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* MO2 parity part 3: a regular mod's colour and the Nexus answer. */
+.ma-color-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.ma-nexus-failed {
+  display: flex;
+  max-height: 320px;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

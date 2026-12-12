@@ -1,0 +1,274 @@
+/* «Рецепты» D2 «Установка из скачанного» (RecipeInstallRun.tsx): the look comes from RecipeExport.css (rex-). */
+
+.rir-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rir-root *,
+.rir-root *::before,
+.rir-root *::after {
+  box-sizing: border-box;
+}
+
+.rir-install-card,
+.rir-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.rir-install-card h3,
+.rir-result-card h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.rir-install-description,
+.rir-safety-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.rir-install-description strong {
+  color: var(--text);
+}
+
+.rir-safety-note {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.rir-profile-problem {
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rir-install-button {
+  align-self: flex-start;
+  min-width: 150px;
+}
+
+.rir-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent-tint);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rir-undo-confirm {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--line));
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+}
+
+.rir-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rir-actions .rex-button {
+  max-width: 100%;
+}
+
+.rir-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  color: var(--good);
+}
+
+.rir-result-heading > div {
+  min-width: 0;
+}
+
+.rir-result-card[data-state="failed"] .rir-result-heading {
+  color: var(--danger);
+}
+
+.rir-result-card[data-state="stopped"] .rir-result-heading {
+  color: color-mix(in srgb, #d69a32 72%, var(--text));
+}
+
+.rir-result-card[data-state="undone"] .rir-result-heading {
+  color: var(--muted);
+}
+
+.rir-result-profile {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rir-result-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rir-root .rex-decision-chip {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rir-root .rex-decision-chip__name {
+  overflow-wrap: anywhere;
+}
+
+.rir-root .rir-result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.rir-result-stats .rex-summary-stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rir-result-stats strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.rir-failed,
+.rir-result-warnings {
+  min-width: 0;
+}
+
+.rir-fomod {
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rir-fomod ul,
+.rir-plugins ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+
+.rir-fomod li,
+.rir-plugins li {
+  margin-top: 3px;
+}
+
+.rir-plugins {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rir-plugins summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rir-result-actions {
+  padding-top: 2px;
+}
+
+.rir-stopping {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rir-task-detail {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rir-root .rex-export-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.rir-root .rex-export-progress__heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rir-root .rex-progress__label {
+  font-size: 12px;
+}
+
+.rir-next-note {
+  padding: 2px 0 4px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .rir-root .rir-result-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rir-actions {
+    align-items: stretch;
+  }
+
+  .rir-actions .rex-button {
+    flex: 1 1 100%;
+  }
+
+  .rir-install-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rir-root *,
+  .rir-root *::before,
+  .rir-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.rir-fetch-options{display:grid;gap:6px;margin:4px 0 10px;font-size:12px;line-height:1.5}.rir-fetch-options label{display:flex;gap:8px;align-items:flex-start}.rir-fetch-options input{margin-top:2px;accent-color:var(--accent)}.rir-fetch-sub{padding-left:22px;color:var(--muted)}

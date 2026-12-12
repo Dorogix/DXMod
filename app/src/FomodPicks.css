@@ -1,0 +1,320 @@
+/* app/src/FomodPicks.css */
+/* DXMod — советы по выбору патчей в FOMOD. */
+
+.fp-badge,
+.fp-bar,
+.fp-bar * {
+  box-sizing: border-box;
+}
+
+.fp-badge,
+.fp-bar {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Бейдж у варианта */
+
+.fp-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.fp-badge svg {
+  display: block;
+  flex: none;
+}
+
+.fp-badge--auto {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.fp-badge--selected {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.fp-badge--suggested {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+/* Общая строка рекомендаций */
+
+.fp-bar {
+  display: grid;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.fp-bar--beginner {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.fp-bar--experienced {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.fp-bar--quiet,
+.fp-bar--complete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fp-bar--quiet svg,
+.fp-bar--complete svg {
+  flex: none;
+}
+
+.fp-bar--complete svg {
+  color: var(--good);
+}
+
+/* Заголовок и текст */
+
+.fp-bar__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.fp-bar__icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.fp-bar__message {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fp-bar__message strong {
+  font-weight: 700;
+}
+
+.fp-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fp-bar__top .fp-bar__main {
+  flex: 1 1 220px;
+}
+
+/* Кнопка рекомендации */
+
+.fp-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.fp-apply svg {
+  flex: none;
+}
+
+.fp-apply:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fp-apply:disabled {
+  cursor: not-allowed;
+}
+
+/* Раскрывашка «Почему» */
+
+.fp-reasons {
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.fp-reasons summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.fp-reasons summary::-webkit-details-marker {
+  display: none;
+}
+
+.fp-reasons summary::marker {
+  content: '';
+}
+
+.fp-reasons summary svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 180ms ease;
+}
+
+.fp-reasons[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.fp-reasons summary:hover {
+  color: var(--accent);
+}
+
+.fp-reasons summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* Причины и ожидающие варианты */
+
+.fp-reasons__list,
+.fp-pending-list {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 19px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.fp-reasons__list {
+  padding-top: 9px;
+}
+
+.fp-reasons__list li,
+.fp-pending-list li {
+  min-width: 0;
+  padding-left: 2px;
+  overflow-wrap: anywhere;
+}
+
+.fp-reasons__list strong,
+.fp-pending-list strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.fp-reasons__list li::marker,
+.fp-pending-list li::marker {
+  color: var(--accent);
+}
+
+/* Узкие окна */
+
+@media (max-width: 760px) {
+  .fp-bar {
+    padding: 10px;
+  }
+
+  .fp-bar__top {
+    align-items: flex-start;
+  }
+
+  .fp-apply {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .fp-bar__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fp-bar__top .fp-bar__main {
+    flex-basis: auto;
+  }
+
+  .fp-apply {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Уменьшение анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-badge,
+  .fp-badge *,
+  .fp-bar,
+  .fp-bar *,
+  .fp-bar *::before,
+  .fp-bar *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lead, review fixes: «Вернуть как было» for a replaced radio choice; the limits line. */
+
+.fp-restore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.fp-restore span {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fp-limits {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}

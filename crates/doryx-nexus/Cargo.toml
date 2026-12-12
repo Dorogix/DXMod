@@ -1,0 +1,28 @@
+[package]
+name = "doryx-nexus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DXMod Nexus Mods client: API v1, nxm links, API key in the Windows Credential Manager, download queue with MO2 .meta files, update checks"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Blocking HTTP with rustls (same crate and version as doryx-sort's masterlist download).
+ureq = "3"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
+
+[features]
+# `doryx_nexus::mock`: a loopback Nexus look-alike for tests of other crates (the app).
+mock = []
+# QA builds: honour the test overrides `DXMOD_NEXUS_API_BASE` (loopback only) and
+# `DXMOD_NEXUS_KEY_TARGET` in a release build too (debug builds always honour them). A release
+# build with it fails to compile unless DXMOD_ALLOW_QA_RELEASE=1 (build.rs, lib.rs): never shipped.
+qa = []
+
+[dev-dependencies]
+# Reads the written `.meta` back the way the installer does.
+doryx-install = { path = "../doryx-install", default-features = false, features = ["archive"] }

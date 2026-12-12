@@ -1,0 +1,363 @@
+/* app/src/UpdateDiff.css */
+/* DXMod — «Безопасное обновление», part 1 «Что изменится»: the card in the installer (ChatGPT, brief 55; fixes by the lead). */
+
+.ud-root {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--panel) 55%, var(--surface));
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ud-root[data-risk="risky"] {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
+}
+
+.ud-root * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ud-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ud-header h3 {
+  margin: 2px 0 3px;
+  font-size: 16px;
+}
+
+.ud-eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ud-version {
+  color: var(--muted);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ud-version span {
+  padding: 0 5px;
+}
+
+.ud-risk,
+.ud-tag,
+.ud-tool {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ud-risk--safe {
+  border-color: color-mix(in srgb, var(--good) 40%, var(--line));
+  background: color-mix(in srgb, var(--good) 12%, var(--surface));
+  color: var(--good);
+}
+
+.ud-risk--careful {
+  border-color: #d6a13e66;
+  background: #d6a13e1a;
+  color: #b07c1c;
+}
+
+:root[data-theme="dark"] .ud-risk--careful,
+:root[data-theme="dark"] .ud-tag--changed {
+  color: #e0b25a;
+}
+
+.ud-risk--risky {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--danger);
+}
+
+.ud-verdict {
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ud-mid-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  color: var(--danger);
+  line-height: 1.45;
+}
+
+.ud-mid-alert svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.ud-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding-left: 19px;
+  line-height: 1.45;
+}
+
+.ud-reasons li,
+.ud-detail-line,
+.ud-item,
+.ud-section p {
+  overflow-wrap: anywhere;
+}
+
+.ud-section p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ud-files {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ud-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ud-chevron-open {
+  transform: rotate(180deg);
+}
+
+.ud-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.ud-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ud-section h4 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.ud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.ud-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.ud-item__head strong {
+  overflow-wrap: anywhere;
+}
+
+.ud-tag {
+  padding: 2px 6px;
+  font-weight: 500;
+}
+
+.ud-tag--added {
+  color: var(--good);
+}
+
+.ud-tag--removed {
+  color: var(--danger);
+}
+
+.ud-tag--changed {
+  color: #b07c1c;
+}
+
+.ud-meta,
+.ud-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ud-tags {
+  gap: 6px;
+}
+
+.ud-detail-line {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ud-danger {
+  color: var(--danger);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ud-file-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ud-file-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ud-file-group code,
+.ud-note code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.ud-muted,
+.ud-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ud-tool {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ud-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.ud-consent input {
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.ud-loading,
+.ud-error {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ud-error .button {
+  align-self: flex-start;
+}
+
+.ud-loading span,
+.ud-error small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ud-error span {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.ud-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--line);
+}
+
+.ud-progress__value {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .2s ease;
+}
+
+.ud-progress--indeterminate .ud-progress__value {
+  width: 35%;
+  animation: ud-progress-move 1.2s ease-in-out infinite;
+}
+
+@keyframes ud-progress-move {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(310%); }
+}
+
+@media (max-width: 560px) {
+  .ud-header {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ud-root *,
+  .ud-root *::before,
+  .ud-root *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

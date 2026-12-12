@@ -1,0 +1,446 @@
+/* DXMod: «Разбор вылета». Все классы компонента имеют префикс cx-. */
+.cx-root {
+  --cx-critical: var(--danger);
+  --cx-warning: #94611f;
+  --cx-good: var(--good);
+  --cx-accent: var(--accent);
+  --cx-muted: var(--muted);
+  min-width: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] .cx-root {
+  --cx-critical: var(--danger);
+  --cx-warning: #efb56b;
+  --cx-good: var(--good);
+  --cx-accent: var(--accent);
+  --cx-muted: var(--muted);
+}
+
+.cx-root,
+.cx-root * {
+  box-sizing: border-box;
+}
+
+.cx-root button {
+  font: inherit;
+}
+
+.cx-root :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--cx-accent);
+  outline-offset: 3px;
+}
+
+.cx-root button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.cx-card {
+  width: 100%;
+  margin: 12px 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.cx-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cx-card__symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--cx-accent);
+}
+
+.cx-card__heading,
+.ch-screen .cx-root .cx-card__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.cx-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--cx-muted);
+}
+
+.cx-card__close:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--panel);
+}
+
+.cx-card__content {
+  display: grid;
+  gap: 15px;
+  padding: 16px;
+  min-width: 0;
+}
+
+/* Загрузка и ошибка */
+.cx-skeleton {
+  display: grid;
+  gap: 11px;
+  padding: 20px 16px 23px;
+}
+
+.cx-skeleton > span {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--panel), var(--surface), var(--panel));
+  background-size: 200% 100%;
+  animation: cx-shimmer 1.45s ease-in-out infinite;
+}
+
+.cx-skeleton > span:nth-child(2) { width: 84%; }
+.cx-skeleton > span:nth-child(3) { width: 62%; }
+
+.cx-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 16px;
+  padding: 11px 12px;
+  border: 1px solid var(--cx-critical);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--cx-critical) 8%, var(--surface));
+  color: var(--cx-critical);
+  overflow-wrap: anywhere;
+}
+
+.cx-error svg { flex: none; margin-top: 2px; }
+
+/* Основной результат */
+.cx-primary {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.cx-primary__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.cx-type-label {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--cx-muted);
+}
+
+.cx-confidence {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cx-confidence--high {
+  color: var(--cx-good);
+  background: color-mix(in srgb, var(--cx-good) 9%, var(--surface));
+}
+
+.cx-confidence--medium {
+  color: var(--cx-accent);
+  background: var(--accent-tint);
+}
+
+.cx-confidence--low {
+  color: var(--cx-warning);
+  background: color-mix(in srgb, var(--cx-warning) 9%, var(--surface));
+}
+
+.cx-primary__title,
+.ch-screen .cx-root .cx-primary__title {
+  margin: 0;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.cx-primary__text {
+  margin: 10px 0 0;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cx-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.cx-actions--compact { margin-top: 9px; }
+
+.cx-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cx-fixed {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cx-good) 7%, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cx-fixed svg { flex: none; margin-top: 1px; }
+
+/* Источники и доказательства */
+.cx-references {
+  display: grid;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.cx-details {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.cx-details > summary {
+  padding: 9px 12px;
+  color: var(--cx-accent);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cx-details[open] > summary { border-bottom: 1px solid var(--line); }
+
+.cx-evidence,
+.cx-sources {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 12px 30px;
+  margin: 0;
+  color: var(--cx-muted);
+  font-size: 12px;
+}
+
+.cx-evidence li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cx-sources a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  color: var(--cx-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.cx-sources a svg { flex: none; align-self: center; }
+.cx-sources a:hover { color: var(--text); }
+
+/* Неизвестный вылет */
+.cx-unknown {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.cx-unknown__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cx-unknown__title svg { flex: none; color: var(--cx-muted); }
+
+.cx-unknown__title h3,
+.ch-screen .cx-root .cx-unknown__title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.cx-unknown p {
+  margin: 9px 0 12px;
+  color: var(--cx-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Другие вероятные причины и замечания */
+.cx-group {
+  min-width: 0;
+}
+
+.cx-group__heading,
+.ch-screen .cx-root .cx-group__heading {
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--cx-muted);
+}
+
+.cx-alternatives,
+.cx-secondary-list {
+  display: grid;
+  gap: 7px;
+}
+
+.cx-alternative,
+.cx-secondary {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.cx-alternative__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.cx-alternative h4,
+.cx-secondary h4 {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cx-alternative__top h4 { flex: 1 1 180px; }
+
+.cx-secondary p {
+  margin: 5px 0 0;
+  color: var(--cx-muted);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Предыдущий вылет и подвал */
+.cx-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--accent-tint);
+}
+
+.cx-related p {
+  flex: 1 1 210px;
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.cx-related__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.cx-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--cx-muted);
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* The report row's two buttons (Объяснить + Открыть лог) */
+.ch-report-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+@keyframes cx-shimmer {
+  to { background-position-x: -200%; }
+}
+
+@media (max-width: 560px) {
+  .cx-card__content { padding: 12px; gap: 12px; }
+  .cx-card__header { padding: 12px; }
+  .cx-primary, .cx-unknown { padding: 12px; }
+  .cx-primary__title { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-root *,
+  .cx-root *::before,
+  .cx-root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

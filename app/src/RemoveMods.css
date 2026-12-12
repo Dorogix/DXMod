@@ -1,0 +1,97 @@
+/* app/src/RemoveMods.css */
+/* DXMod — «Удалить мод»: the confirm step (mod inspector and mod list). */
+
+.rm-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rm-panel h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rm-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rm-panel code {
+  color: var(--text);
+}
+
+.rm-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rm-more {
+  color: var(--muted);
+}
+
+.rm-error {
+  color: var(--danger) !important;
+}
+
+.rm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rm-actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rm-danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+:root[data-theme=dark] .rm-danger {
+  color: #1b1520;
+}
+
+.rm-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.inspector-remove {
+  margin-right: auto;
+  color: var(--danger);
+}
+
+.rm-spin {
+  animation: rm-rotate 1s linear infinite;
+}
+
+@keyframes rm-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-spin {
+    animation: none;
+  }
+}

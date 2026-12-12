@@ -1,0 +1,29 @@
+[package]
+name = "doryx-insight"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DXMod mod insight: what a mod needs to work (masters, SKSE, frameworks) and its category / automatic section"
+
+[dependencies]
+doryx-core = { path = "../doryx-core" }
+doryx-sort = { path = "../doryx-sort", default-features = false, features = ["mods"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Plugin headers (masters), same version as doryx-core.
+esplugin = "6"
+# Fast substring search in SKSE plugin DLLs.
+memchr = "2"
+rayon = "1"
+# Save doctor: zlib bodies of compressed saves (same flate2 as the app).
+flate2 = "1"
+# «Конфликты наглядно»: DDS previews (BC1–BC7 through the pure Rust `bcdec_rs`; no C++ encoder),
+# and the LZ4 frames of SSE `.bsa` entries (pinned to a release older than two weeks).
+image_dds = { version = "0.7", default-features = false }
+lz4_flex = { version = "=0.14.0", default-features = false, features = ["std", "safe-decode", "frame", "checked-decode", "safe-encode"] }
+# «Помощник установки»: `.docx` READMEs (word/document.xml), same zip as doryx-install.
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[features]
+# Plugin fixtures of `plugin_scan` for the app's tests.
+test-fixtures = []

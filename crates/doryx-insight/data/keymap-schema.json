@@ -1,0 +1,4659 @@
+{
+  "version": 1,
+  "fields": {
+    "_about": "Checked per-mod key schema for «Карта клавиш» (docs\\notes\\keymap-design.md §5). Facts only from the mod's own files or its public pages; every binding cites sources; checked = null until the fact-check agent fills it.",
+    "value": "{section, key, codes}: section = INI section / TOML table, null for an INI key before any section and for JSON (key = the JSON path then). Optional: items (code system of each element of a list / combo), table (enum / mouse-index values -> {code (SKSE numbering) | gameEvent, name}), accepts (documented forms of a name value), default (the value the mod uses when the setting is absent from the file), fixed (a key the mod hard-codes, with section = key = null), unbound (on a modifier spec).",
+    "codes": "dik = DirectInput scan code 1-255 (decimal or 0x hex); skse = DIK + SKSE mouse 256-265 + gamepad 266-281; vk = Windows virtual-key code; name = key name (see accepts); mouse-index = mouse button number (see table); flag = 0/1 or true/false; enum = see table; list = several codes pressed together (items = their system); combo = '+'-joined codes pressed together (items = their system).",
+    "devices": "on a value / gamepad / also setting: the devices whose codes the mod reads from it - keyboard, mouse, gamepad. Absent = keyboard only (DXMod refuses to write a mouse or gamepad button there). Filled from the checked facts: codes skse = keyboard + mouse + gamepad (the source documents SKSE's numbering for that setting); dik, vk, list, combo = keyboard; mouse-index = mouse; name = what the mod's own comment says (SKSE Menu Framework: ToggleKey 'for keyboard', ToggleKeyGamePad 'for Gamepad'). Not given for enum tables (their values are game events, not key codes).",
+    "modifiers": "ctrl / shift / alt -> a setting spec (usually flag) or {fixed: true} when the mod always requires that modifier (optional keys: the settings that define which physical keys count); key -> a setting holding any key used as a held modifier (Wheeler, PhotoMode, Console++, dMenu, BTPS); combo -> an enum setting whose table gives the modifier key.",
+    "trigger": "press | hold | double | modifier (a key held together with another key or the game's Activate).",
+    "triggerBy": "optional {section, key, table: raw value -> trigger | 'off'} when a setting chooses the trigger.",
+    "contextsBy": "optional {section, key, equals, then, else}: contexts chosen by a setting.",
+    "followsGame": "optional {value, event}: that raw value means 'the game's own key for this controlmap event'.",
+    "enabledBy": "{section, key, equals} or null: the binding is active only when that setting equals the value (compare case-insensitively; 1/true are the mod's own spelling).",
+    "unbound": "raw values the mod documents as 'no key'; empty = not documented (DXMod must not unbind then). These are the value setting's: a gamepad setting written in the same code system takes them too; an also setting and a modifier carry their own unbound (none = DXMod does not unbind it).",
+    "match": "path = the key file (VFS path); dll = the plugin that must be present (null: no DLL); settings (mcm-helper only) = the MCM Helper user file whose [section] key holds the value, with the config folder's settings.ini as the default.",
+    "format": "ini | toml | json | mcm-helper (refinements of MCM Helper keymap controls: title, contexts, trigger, modifiers).",
+    "note": "optional Russian text for the binding panel."
+  },
+  "files": [
+    {
+      "mod": "Wheeler",
+      "match": {
+        "path": "SKSE\\Plugins\\wheeler\\Controls.ini",
+        "dll": "SKSE\\Plugins\\wheeler.dll"
+      },
+      "format": "ini",
+      "copies": [
+        "SKSE\\Plugins\\wheeler\\Controls.defaults.ini"
+      ],
+      "bindings": [
+        {
+          "id": "toggle",
+          "title": "Открыть / закрыть колесо",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "toggleWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "InputBindings.MKB",
+              "key": "toggleWheelModifier",
+              "codes": "skse",
+              "unbound": [
+                "0"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay",
+            "inventory",
+            "magic",
+            "favorites"
+          ],
+          "enabledBy": null,
+          "note": "Короткое нажатие открывает колесо до следующего нажатия; если держать дольше ToggleHoldThreshold, колесо закроется при отпускании. Открытое из инвентаря или меню магии — режим правки; в избранном — если EnableOpenInFavoritesMenu = true.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            },
+            {
+              "title": "README Wheeler: правка колеса — когда оно открыто в инвентаре или меню магии",
+              "url": "https://github.com/D7ry/wheeler"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-pad",
+          "title": "Открыть / закрыть колесо",
+          "value": {
+            "section": "InputBindings.GamePad",
+            "key": "toggleWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "InputBindings.GamePad",
+              "key": "toggleWheelModifier",
+              "codes": "skse",
+              "unbound": [
+                "0"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay",
+            "inventory",
+            "magic",
+            "favorites"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            },
+            {
+              "title": "README Wheeler: правка колеса — когда оно открыто в инвентаре или меню магии",
+              "url": "https://github.com/D7ry/wheeler"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-inventory-pad",
+          "title": "Открыть / закрыть колесо в инвентаре",
+          "value": {
+            "section": "InputBindings.GamePad",
+            "key": "toggleWheelIfInInventory",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "InputBindings.GamePad",
+              "key": "toggleWheelIfInInventoryModifier",
+              "codes": "skse",
+              "unbound": [
+                "0"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "note": "Работает только при открытом инвентаре или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-world-pad",
+          "title": "Открыть / закрыть колесо вне инвентаря",
+          "value": {
+            "section": "InputBindings.GamePad",
+            "key": "toggleWheelIfNotInInventory",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "InputBindings.GamePad",
+              "key": "toggleWheelIfNotInInventoryModifier",
+              "codes": "skse",
+              "unbound": [
+                "0"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Работает только когда инвентарь и меню магии закрыты.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "edit-hints",
+          "title": "Показать / скрыть подсказки правки",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "toggleEditHints",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "toggleEditHints",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "next-wheel",
+          "title": "Следующее колесо",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "nextWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "nextWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "prev-wheel",
+          "title": "Предыдущее колесо",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "prevWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "prevWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "next-item",
+          "title": "Следующий предмет в ячейке",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "nextItem",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "nextItem",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "prev-item",
+          "title": "Предыдущий предмет в ячейке",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "prevItem",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "prevItem",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "activate-primary",
+          "title": "Применить предмет (основное действие); в правке — добавить",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "activatePrimary",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "activatePrimary",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "activate-secondary",
+          "title": "Применить предмет (второе действие); в правке — удалить",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "activateSecondary",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "activateSecondary",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "add-wheel",
+          "title": "Добавить колесо (правка)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "addWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "addWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "add-entry",
+          "title": "Добавить пустую ячейку (правка)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "addEmptyEntry",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "addEmptyEntry",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "entry-forward",
+          "title": "Сдвинуть ячейку вперёд (правка)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "moveEntryForward",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "moveEntryForward",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "entry-back",
+          "title": "Сдвинуть ячейку назад (правка)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "moveEntryBack",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "moveEntryBack",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "wheel-forward",
+          "title": "Сдвинуть колесо вперёд (правка)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "moveWheelForward",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "moveWheelForward",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "wheel-back",
+          "title": "Сдвинуть колесо назад (правка)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "moveWheelBack",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "InputBindings.GamePad",
+            "key": "moveWheelBack",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "note": "Работает в режиме правки: колесо открыто из инвентаря или меню магии.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "close",
+          "title": "Закрыть колесо",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "closeWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "close-alt",
+          "title": "Закрыть колесо (вторая клавиша)",
+          "value": {
+            "section": "InputBindings.MKB",
+            "key": "closeWheelAlt",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "exit-pad",
+          "title": "Закрыть колесо",
+          "value": {
+            "section": "InputBindings.GamePad",
+            "key": "exitWheel",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "wheel"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Wheeler Controls.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Wheeler (колесо стрел)",
+      "match": {
+        "path": "SKSE\\Plugins\\wheeler\\AmmoWheel.ini",
+        "dll": "SKSE\\Plugins\\wheeler.dll"
+      },
+      "format": "ini",
+      "copies": [
+        "SKSE\\Plugins\\wheeler\\AmmoWheel.defaults.ini"
+      ],
+      "bindings": [
+        {
+          "id": "ammo-toggle",
+          "title": "Открыть колесо стрел",
+          "value": {
+            "section": "Input",
+            "key": "ToggleKeyMKB",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "Input",
+              "key": "ModifierKeyMKB",
+              "codes": "skse",
+              "unbound": [
+                "0"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "Enabled",
+            "equals": "true"
+          },
+          "note": "Колесо стрел и болтов; при RequireWeaponEquipped = true — только с луком или арбалетом в руках.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Ammo Wheel.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": null
+        },
+        {
+          "id": "ammo-toggle-mouse",
+          "title": "Открыть колесо стрел (кнопка мыши)",
+          "value": {
+            "section": "Input",
+            "key": "ToggleMouseButton",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "Enabled",
+            "equals": "true"
+          },
+          "note": "Колесо стрел и болтов; при RequireWeaponEquipped = true — только с луком или арбалетом в руках.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Ammo Wheel.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": null
+        },
+        {
+          "id": "ammo-toggle-pad",
+          "title": "Открыть колесо стрел",
+          "value": {
+            "section": "Input",
+            "key": "ToggleKeyGamepad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "Input",
+              "key": "ModifierButtonGamepad",
+              "codes": "skse",
+              "unbound": [
+                "0"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "Enabled",
+            "equals": "true"
+          },
+          "note": "Колесо стрел и болтов; при RequireWeaponEquipped = true — только с луком или арбалетом в руках.",
+          "sources": [
+            {
+              "title": "описания клавиш в файле мода: SKSE\\Plugins\\dmenu\\customSettings\\Ammo Wheel.json (Wheeler - Refined)",
+              "url": null
+            },
+            {
+              "title": "исходный код Wheeler: клавиатура = код DirectInput, мышь = 256 + кнопка, геймпад = 266 + кнопка",
+              "url": "https://github.com/D7ry/wheeler/blob/main/src/bin/UserInput/Input.cpp"
+            }
+          ],
+          "checked": null
+        }
+      ]
+    },
+    {
+      "mod": "Risa's All In One Menu",
+      "match": {
+        "path": "SKSE\\Plugins\\RisaAllInOneMenu\\Settings\\RisaAllInOneMenu.ini",
+        "dll": "SKSE\\Plugins\\RisaAllInOneMenu.dll"
+      },
+      "format": "ini",
+      "copies": [
+        "SKSE\\Plugins\\RisaAllInOneMenu\\Defaults\\RisaAllInOneMenu.ini"
+      ],
+      "bindings": [
+        {
+          "id": "open",
+          "title": "Открыть меню Risa",
+          "value": {
+            "section": "General",
+            "key": "HotkeyDIK",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "ctrl": {
+              "section": "General",
+              "key": "HotkeyCtrl",
+              "codes": "flag"
+            },
+            "shift": {
+              "section": "General",
+              "key": "HotkeyShift",
+              "codes": "flag"
+            },
+            "alt": {
+              "section": "General",
+              "key": "HotkeyAlt",
+              "codes": "flag"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "HotkeyIsGamepad",
+            "equals": "0"
+          },
+          "note": "Двойное или тройное нажатие и удержание включаются настройками HotkeyDoubleTap, HotkeyTripleTap, HotkeyHold (сейчас 0).",
+          "sources": [
+            {
+              "title": "имя настройки HotkeyDIK и строки в DLL мода (мод различает коды DIK и VK: «DIK=0x… VK=0x…»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "SKSE Menu Framework",
+      "match": {
+        "path": "SKSE\\Plugins\\SKSEMenuFramework.ini",
+        "dll": "SKSE\\Plugins\\SKSEMenuFramework.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "toggle",
+          "title": "Открыть меню SKSE Menu Framework",
+          "value": {
+            "section": "General",
+            "key": "ToggleKey",
+            "codes": "name",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "triggerBy": {
+            "section": "General",
+            "key": "ToggleMode",
+            "table": {
+              "SINGLEPRESS": "press",
+              "HOLD": "hold",
+              "DOUBLEPRESS": "double",
+              "OFF": "off"
+            }
+          },
+          "note": "Способ нажатия задаёт ToggleMode: SinglePress, Hold, DoublePress; OFF выключает клавишу.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-pad",
+          "title": "Открыть меню SKSE Menu Framework",
+          "value": {
+            "section": "General",
+            "key": "ToggleKeyGamePad",
+            "codes": "name",
+            "devices": [
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "double",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "triggerBy": {
+            "section": "General",
+            "key": "ToggleModeGamePad",
+            "table": {
+              "SINGLEPRESS": "press",
+              "HOLD": "hold",
+              "DOUBLEPRESS": "double",
+              "OFF": "off"
+            }
+          },
+          "note": "Способ нажатия задаёт ToggleModeGamePad; OFF выключает кнопку (меню закрывается кнопкой B).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "dMenu NG",
+      "match": {
+        "path": "SKSE\\Plugins\\dmenu\\dmenu.ini",
+        "dll": "SKSE\\Plugins\\dmenu.dll"
+      },
+      "format": "ini",
+      "copies": [
+        "SKSE\\Plugins\\dMenu\\dmenu.defaults.ini"
+      ],
+      "bindings": [
+        {
+          "id": "open",
+          "title": "Открыть dMenu",
+          "value": {
+            "section": "UI",
+            "key": "key_toggle_dmenu_mkb",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "UI",
+              "key": "key_toggle_modifier_mkb",
+              "codes": "skse"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "В файле осталась и прежняя настройка key_toggle_dmenu (от старого dMenu).",
+          "sources": [
+            {
+              "title": "строки в DLL мода «dMenu NG» (dmenu.dll читает key_toggle_dmenu_mkb, key_toggle_modifier_mkb, key_toggle_dmenu_gamepad, key_toggle_modifier_gamepad, key_toggle_hints_gamepad) и его translations.txt («Toggle (MKB)», «Modifier (MKB)», «Toggle (Gamepad)», «Modifier (Gamepad)», «Hints Show/Hide (Gamepad)»)",
+              "url": null
+            },
+            {
+              "title": "исходный код исходного dMenu: нумерация клавиш (клавиатура DIK, мышь +256, геймпад +266)",
+              "url": "https://github.com/D7ry/dMenu/blob/main/src/bin/InputListener.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "open-pad",
+          "title": "Открыть dMenu",
+          "value": {
+            "section": "UI",
+            "key": "key_toggle_dmenu_gamepad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "UI",
+              "key": "key_toggle_modifier_gamepad",
+              "codes": "skse"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "строки в DLL мода «dMenu NG» (dmenu.dll читает key_toggle_dmenu_mkb, key_toggle_modifier_mkb, key_toggle_dmenu_gamepad, key_toggle_modifier_gamepad, key_toggle_hints_gamepad) и его translations.txt («Toggle (MKB)», «Modifier (MKB)», «Toggle (Gamepad)», «Modifier (Gamepad)», «Hints Show/Hide (Gamepad)»)",
+              "url": null
+            },
+            {
+              "title": "исходный код исходного dMenu: нумерация клавиш (клавиатура DIK, мышь +256, геймпад +266)",
+              "url": "https://github.com/D7ry/dMenu/blob/main/src/bin/InputListener.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "hints-pad",
+          "title": "Показать / скрыть подсказки dMenu",
+          "value": {
+            "section": "UI",
+            "key": "key_toggle_hints_gamepad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Действует в окне dMenu.",
+          "sources": [
+            {
+              "title": "строки в DLL мода «dMenu NG» (dmenu.dll читает key_toggle_dmenu_mkb, key_toggle_modifier_mkb, key_toggle_dmenu_gamepad, key_toggle_modifier_gamepad, key_toggle_hints_gamepad) и его translations.txt («Toggle (MKB)», «Modifier (MKB)», «Toggle (Gamepad)», «Modifier (Gamepad)», «Hints Show/Hide (Gamepad)»)",
+              "url": null
+            },
+            {
+              "title": "исходный код исходного dMenu: нумерация клавиш (клавиатура DIK, мышь +256, геймпад +266)",
+              "url": "https://github.com/D7ry/dMenu/blob/main/src/bin/InputListener.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Open Animation Replacer",
+      "match": {
+        "path": "SKSE\\Plugins\\OpenAnimationReplacer.ini",
+        "dll": "SKSE\\Plugins\\OpenAnimationReplacer.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "ui",
+          "title": "Открыть окно OAR",
+          "value": {
+            "section": "UI",
+            "key": "uToggleUIKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "ctrl": {
+              "section": "UI",
+              "key": "uToggleUIKeyCtrl",
+              "codes": "flag"
+            },
+            "shift": {
+              "section": "UI",
+              "key": "uToggleUIKeyShift",
+              "codes": "flag"
+            },
+            "alt": {
+              "section": "UI",
+              "key": "uToggleUIKeyAlt",
+              "codes": "flag"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Ctrl / Shift / Alt должны совпасть точно: при uToggleUIKeyShift = 1 клавиша без Shift окно не откроет. Esc закрывает окно.",
+          "sources": [
+            {
+              "title": "исходный код OAR: чтение uToggleUIKey / uToggleUIKeyCtrl / Shift / Alt, по умолчанию 0x18 (O) + Shift",
+              "url": "https://github.com/ersh1/OpenAnimationReplacer/blob/main/src/Settings.cpp"
+            },
+            {
+              "title": "исходный код OAR: клавиша сравнивается с кодом DirectInput, модификаторы — точное совпадение",
+              "url": "https://github.com/ersh1/OpenAnimationReplacer/blob/main/src/UI/UIManager.cpp"
+            }
+          ],
+          "checked": null
+        }
+      ]
+    },
+    {
+      "mod": "Immersive Equipment Displays",
+      "match": {
+        "path": "SKSE\\Plugins\\ImmersiveEquipmentDisplays.ini",
+        "dll": "SKSE\\Plugins\\ImmersiveEquipmentDisplays.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "ui",
+          "title": "Открыть окно IED",
+          "value": {
+            "section": "GUI",
+            "key": "ToggleKeys",
+            "codes": "combo",
+            "devices": [
+              "keyboard"
+            ],
+            "items": "dik"
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "GUI",
+            "key": "OverrideToggleKeys",
+            "equals": "true"
+          },
+          "note": "Клавиша из файла действует при OverrideToggleKeys = true, иначе — та, что задана в окне IED; окно включает [GUI] Enabled = true. В меню на паузе окно открывается только при EnableInMenus = true. 0x67 — F16: такой клавиши на обычной клавиатуре нет; это значение велит поставить ручная настройка Risa's All In One Menu, чтобы IED открывался из её меню.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "readme Risa's All In One Menu «Manual Hotkey Setup Guide.txt»: для ручной настройки задать ToggleKeys=0x67 и OverrideToggleKeys=true",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Simple Dual Sheath",
+      "match": {
+        "path": "SKSE\\Plugins\\SimpleDualSheath.ini",
+        "dll": "SKSE\\Plugins\\SimpleDualSheath.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "shield-on-back",
+          "title": "Щит на спине: вкл / выкл",
+          "value": {
+            "section": "ShieldOnBack",
+            "key": "ToggleKeys",
+            "codes": "combo",
+            "devices": [
+              "keyboard"
+            ],
+            "items": "dik"
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Работает, если в [ShieldOnBack] Flags есть Player. Пример из файла мода: Left Shift+V = 0x2A+0x2F.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "SSE Display Tweaks",
+      "match": {
+        "path": "SKSE\\Plugins\\SSEDisplayTweaks.ini",
+        "dll": "SKSE\\Plugins\\SSEDisplayTweaks.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "osd",
+          "title": "Показать / скрыть OSD (FPS)",
+          "value": {
+            "section": "OSD",
+            "key": "ToggleKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "combo": {
+              "section": "OSD",
+              "key": "ComboKey",
+              "codes": "enum",
+              "table": {
+                "1": {
+                  "code": 42,
+                  "name": "Left Shift"
+                },
+                "2": {
+                  "code": 54,
+                  "name": "Right Shift"
+                },
+                "3": {
+                  "code": 29,
+                  "name": "Left Control"
+                },
+                "4": {
+                  "code": 157,
+                  "name": "Right Control"
+                },
+                "5": {
+                  "code": 56,
+                  "name": "Left Alt"
+                },
+                "6": {
+                  "code": 184,
+                  "name": "Right Alt"
+                },
+                "7": {
+                  "code": 219,
+                  "name": "Left Win"
+                },
+                "8": {
+                  "code": 220,
+                  "name": "Right Win"
+                }
+              }
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": {
+            "section": "OSD",
+            "key": "Enable",
+            "equals": "true"
+          },
+          "note": "ComboKey = 1 и ToggleKey = 0xD2 — это Left Shift + Insert (пример из файла мода).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Crash Logger",
+      "match": {
+        "path": "SKSE\\Plugins\\CrashLogger.ini",
+        "dll": "SKSE\\Plugins\\CrashLogger.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "thread-dump",
+          "title": "Снять дамп потоков при зависании",
+          "value": {
+            "section": "Debug",
+            "key": "Thread Dump Hotkey",
+            "codes": "list",
+            "devices": [
+              "keyboard"
+            ],
+            "items": "vk"
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "global"
+          ],
+          "enabledBy": {
+            "section": "Debug",
+            "key": "Enable Thread Dump Hotkey",
+            "equals": "true"
+          },
+          "note": "Все коды списка нажимаются вместе: 17, 16, 123 = Ctrl + Shift + F12. Работает и когда игра зависла.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "коды VK: Microsoft «Virtual-Key Codes»",
+              "url": "https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "MCM Unlocked",
+      "match": {
+        "path": "SKSE\\Plugins\\MCM-Unlocked.ini",
+        "dll": "SKSE\\Plugins\\MCM-Unlocked.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "reset",
+          "title": "Сбросить состояние MCM (с Ctrl)",
+          "value": {
+            "section": "Input",
+            "key": "iResetKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "ctrl": {
+              "fixed": true
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "mcm"
+          ],
+          "enabledBy": null,
+          "note": "Клавиша нажимается при зажатом Ctrl.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "rename",
+          "title": "Переименовать пункт MCM (кнопка мыши)",
+          "value": {
+            "section": "Input",
+            "key": "iRenameKey",
+            "codes": "mouse-index",
+            "devices": [
+              "mouse"
+            ],
+            "table": {
+              "1": {
+                "code": 257,
+                "name": "Right mouse button"
+              },
+              "2": {
+                "code": 258,
+                "name": "Middle mouse button"
+              }
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "mcm"
+          ],
+          "enabledBy": null,
+          "note": "Номер кнопки мыши: 1 — правая, 2 — средняя (по описанию мода).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "reorder",
+          "title": "Переставить пункт MCM (кнопка мыши)",
+          "value": {
+            "section": "Input",
+            "key": "iReorderKey",
+            "codes": "mouse-index",
+            "devices": [
+              "mouse"
+            ],
+            "table": {
+              "1": {
+                "code": 257,
+                "name": "Right mouse button"
+              },
+              "2": {
+                "code": 258,
+                "name": "Middle mouse button"
+              }
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "mcm"
+          ],
+          "enabledBy": null,
+          "note": "Номер кнопки мыши: 1 — правая, 2 — средняя (по описанию мода).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "ConsolePlusPlus",
+      "match": {
+        "path": "SKSE\\Plugins\\po3_ConsolePlusPlus.ini",
+        "dll": "SKSE\\Plugins\\po3_ConsolePlusPlus.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "paste",
+          "title": "Вставить текст из буфера в консоль",
+          "value": {
+            "section": "CopyPaste",
+            "key": "iSecondaryKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "CopyPaste",
+              "key": "iPrimaryKey",
+              "codes": "dik"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "console"
+          ],
+          "enabledBy": {
+            "section": "Settings",
+            "key": "bCopyPaste",
+            "equals": "true"
+          },
+          "note": "Две клавиши вместе: iPrimaryKey (по умолчанию Left Ctrl) + iSecondaryKey (по умолчанию V).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Use Or Take (файл Oblivion Interaction Icons)",
+      "match": {
+        "path": "SKSE\\Plugins\\po3_UseOrTake.ini",
+        "dll": "SKSE\\Plugins\\po3_UseOrTake.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "alternate",
+          "title": "Другое действие при активации (держать)",
+          "value": {
+            "section": "Settings",
+            "key": "Alternate action hotkey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "gamepad": {
+            "section": "Settings",
+            "key": "Alternate action hotkey (Gamepad)",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "modifier",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Держите вместе с клавишей «Активировать»: другое действие (надеть, выпить, съесть…); если держать дольше Hotkey hold duration — второе действие. Пример из файла мода: 280 — левый курок геймпада.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "исходный код Use Or Take: клавиатура — код DirectInput, мышь +256, геймпад — номер SKSE (GamepadMaskToKeycode)",
+              "url": "https://github.com/powerof3/UseOrTake/blob/master/src/Manager.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Clutter Settler NG",
+      "match": {
+        "path": "SKSE\\Plugins\\ClutterSettlerNG.ini",
+        "dll": "SKSE\\Plugins\\ClutterSettlerNG.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "settle",
+          "title": "Вернуть разбросанные предметы на места",
+          "value": {
+            "section": "Hotkey",
+            "key": "KeyDXScanCode",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Проверяются предметы в радиусе [Clean] Radius вокруг игрока.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "settle-refresh",
+          "title": "Вернуть предметы с обновлением 3D и физики (с Shift)",
+          "value": {
+            "section": "Hotkey",
+            "key": "KeyDXScanCode",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "shift": {
+              "fixed": true,
+              "keys": [
+                {
+                  "section": "Hotkey",
+                  "key": "LeftShiftDXScanCode",
+                  "codes": "dik"
+                },
+                {
+                  "section": "Hotkey",
+                  "key": "RightShiftDXScanCode",
+                  "codes": "dik"
+                }
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Shift + клавиша; какие клавиши считаются Shift, задают LeftShiftDXScanCode и RightShiftDXScanCode.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "TK Dodge RE (Addon)",
+      "match": {
+        "path": "SKSE\\Plugins\\tk-dodge.toml",
+        "dll": "SKSE\\Plugins\\TK_Dodge_RE.dll"
+      },
+      "format": "toml",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "dodge",
+          "title": "Уворот",
+          "value": {
+            "section": "Settings",
+            "key": "uDodgeKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Этот файл читает DLL из «TK Dodge RE Addon»; файл tk-dodge_custom.toml, если появится, перекрывает его. Настройку DodgeHotkey из TK Dodge RE.ini эта DLL не читает.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "строки в DLL мода «TK Dodge RE Addon»: читает Data/SKSE/Plugins/tk-dodge.toml и tk-dodge_custom.toml",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Torch NG",
+      "match": {
+        "path": "SKSE\\Plugins\\TorchNG.ini",
+        "dll": "SKSE\\Plugins\\TorchNG.dll"
+      },
+      "format": "ini",
+      "copies": [
+        "SKSE\\Plugins\\TorchNG.defaults.ini"
+      ],
+      "bindings": [
+        {
+          "id": "torch-key",
+          "title": "Факел: положить или бросить (двойное нажатие)",
+          "value": {
+            "section": "Immersion",
+            "key": "dropTorchKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [
+            "0",
+            "0x0"
+          ],
+          "trigger": "double",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Двойное нажатие кладёт горящий факел; с поднятым факелом или в блоке готовит бросок. С выживанием факела (immersionEnabled) удержание гасит или зажигает факел в руке.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "set-down",
+          "title": "Факел: положить одним нажатием",
+          "value": {
+            "section": "Immersion",
+            "key": "singlePressDropKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [
+            "0",
+            "0x0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "equip",
+          "title": "Факел: взять или убрать",
+          "value": {
+            "section": "Immersion",
+            "key": "torchEquipToggleKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [
+            "0",
+            "0x0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Unsearched Corpses Indicator",
+      "match": {
+        "path": "SKSE\\Plugins\\UnsearchedCorpsesIndicator.ini",
+        "dll": "SKSE\\Plugins\\UnsearchedCorpsesIndicator.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "toggle",
+          "title": "Значки неосмотренных тел: вкл / выкл",
+          "value": {
+            "section": null,
+            "key": "iToggleKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Sleep In Bed",
+      "match": {
+        "path": "SKSE\\Plugins\\SleepInBedSKSE.ini",
+        "dll": "SKSE\\Plugins\\SleepInBedSKSE.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "sleep",
+          "title": "Меню сна в кровати",
+          "value": {
+            "section": "Input",
+            "key": "iSleepKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "furniture"
+          ],
+          "enabledBy": null,
+          "followsGame": {
+            "value": "-1",
+            "event": "Wait"
+          },
+          "note": "-1 — та же клавиша, что у «Ждать» в игре. Работает, когда персонаж лежит в кровати.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Recoiling Buns",
+      "match": {
+        "path": "SKSE\\Plugins\\RecoilingBuns.ini",
+        "dll": "SKSE\\Plugins\\RecoilingBuns.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "test",
+          "title": "Тестовая волна (проверка мода)",
+          "value": {
+            "section": "General",
+            "key": "TestKey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Нужно стоять ближе 400 единиц к женскому персонажу.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Portal Lights Runtime Patcher",
+      "match": {
+        "path": "SKSE\\Plugins\\PortalLightsRuntimePatcher.ini",
+        "dll": "SKSE\\Plugins\\PortalLightsRuntimePatcher.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "audit",
+          "title": "Проверка света в помещении (аудит)",
+          "value": {
+            "section": "Debug",
+            "key": "AuditHotkey",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Нажимать, стоя в освещённом помещении; результат выводится на экран.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Native Mesh Light Flicker Fix",
+      "match": {
+        "path": "SKSE\\Plugins\\NativeMeshLightFlickerFix.ini",
+        "dll": "SKSE\\Plugins\\NativeMeshLightFlickerFix.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "menu",
+          "title": "Открыть меню NMLFF",
+          "value": {
+            "section": "Overlay",
+            "key": "ToggleKey",
+            "codes": "name",
+            "devices": [
+              "keyboard"
+            ],
+            "accepts": [
+              "F1-F24",
+              "END",
+              "HOME",
+              "INSERT",
+              "DELETE",
+              "PAGEUP",
+              "PAGEDOWN",
+              "буквы",
+              "цифры",
+              "код VK"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Читается при запуске игры. Число в значении — код Windows VK.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "RaZkolbaS",
+      "match": {
+        "path": "SKSE\\Plugins\\RaZkolbaS.ini",
+        "dll": "SKSE\\Plugins\\RaZkolbaS.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "menu",
+          "title": "Открыть меню RaZkolbaS",
+          "value": {
+            "section": "Hotkeys",
+            "key": "ToggleOverlay",
+            "codes": "name",
+            "devices": [
+              "keyboard"
+            ],
+            "accepts": [
+              "End",
+              "Insert",
+              "Home",
+              "PageUp",
+              "PageDown",
+              "Delete",
+              "Tab",
+              "F1-F12",
+              "код VK (hex или десятичный)"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Новая клавиша действует после перезапуска игры. Число в значении — код Windows VK.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "readme мода: INI-SETTINGS.md, README.md («Press End for settings»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "nr-off",
+          "title": "Нейрорендеринг (NR): выключить",
+          "value": {
+            "section": null,
+            "key": null,
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ],
+            "fixed": "26"
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": {
+            "section": "Hotkeys",
+            "key": "EnableNRHotkeys",
+            "equals": "true"
+          },
+          "note": "Клавиша [ задана в моде и не меняется; включается EnableNRHotkeys = true, работает и при закрытом меню.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "readme мода: INI-SETTINGS.md, README.md («Press End for settings»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "nr-on",
+          "title": "Нейрорендеринг (NR): включить",
+          "value": {
+            "section": null,
+            "key": null,
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ],
+            "fixed": "27"
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": {
+            "section": "Hotkeys",
+            "key": "EnableNRHotkeys",
+            "equals": "true"
+          },
+          "note": "Клавиша ] задана в моде и не меняется; включается EnableNRHotkeys = true, работает и при закрытом меню.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "readme мода: INI-SETTINGS.md, README.md («Press End for settings»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Skyrim Souls RE",
+      "match": {
+        "path": "SKSE\\Plugins\\SkyrimSoulsRE.ini",
+        "dll": "SKSE\\Plugins\\SkyrimSoulsRE.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "fav-tab-left",
+          "title": "Избранное SkyUI: вкладка влево (геймпад)",
+          "value": {
+            "section": "CONTROLS",
+            "key": "iFavoritesTabLeft",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "note": "Номер кнопки геймпада; по умолчанию LB (274).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "fav-tab-right",
+          "title": "Избранное SkyUI: вкладка вправо (геймпад)",
+          "value": {
+            "section": "CONTROLS",
+            "key": "iFavoritesTabRight",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "note": "Номер кнопки геймпада; по умолчанию RB (275).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "FP Camera Settle",
+      "match": {
+        "path": "SKSE\\Plugins\\FPCameraSettle.ini",
+        "dll": "SKSE\\Plugins\\FPCameraSettle.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "lean-left",
+          "title": "Наклон влево",
+          "value": {
+            "section": "Lean",
+            "key": "iLeftScancode",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "Lean",
+            "key": "bManualEnabled",
+            "equals": "true"
+          },
+          "triggerBy": {
+            "section": "Lean",
+            "key": "iManualMode",
+            "table": {
+              "0": "hold",
+              "1": "press"
+            }
+          },
+          "note": "Ручной наклон включает [Lean] bManualEnabled = true (и [Lean] bEnabled = true). iManualMode: 0 — держать, 1 — переключать. Сейчас влево стоит 18 (E), вправо 16 (Q), хотя пример в комментарии мода обратный (0x10 = Q для левого).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "lean-right",
+          "title": "Наклон вправо",
+          "value": {
+            "section": "Lean",
+            "key": "iRightScancode",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "Lean",
+            "key": "bManualEnabled",
+            "equals": "true"
+          },
+          "triggerBy": {
+            "section": "Lean",
+            "key": "iManualMode",
+            "table": {
+              "0": "hold",
+              "1": "press"
+            }
+          },
+          "note": "Ручной наклон включает [Lean] bManualEnabled = true (и [Lean] bEnabled = true). iManualMode: 0 — держать, 1 — переключать. Сейчас влево стоит 18 (E), вправо 16 (Q), хотя пример в комментарии мода обратный (0x10 = Q для левого).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "SkyParkour",
+      "match": {
+        "path": "SKSE\\Plugins\\SkyParkourNG.ini",
+        "dll": "SKSE\\Plugins\\SkyParkourNG.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "parkour",
+          "title": "Паркур",
+          "value": {
+            "section": "MCM",
+            "key": "iPresetKeyIndex",
+            "codes": "enum",
+            "table": {
+              "0": {
+                "gameEvent": "Jump",
+                "name": "Jump Key"
+              },
+              "1": {
+                "gameEvent": "Sprint",
+                "name": "Sprint Key"
+              },
+              "2": {
+                "gameEvent": "Activate",
+                "name": "Activate Key"
+              }
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "MCM",
+            "key": "bUsePresetKey",
+            "equals": "true"
+          },
+          "note": "Мод берёт клавишу игры: 0 — прыжок, 1 — бег (спринт), 2 — активация. Подойти к уступу и нажать; в воздухе держать, чтобы зацепиться. При bUsePresetKey = false действует своя клавиша iCustomKeybind — её систему кодов мод не описывает.",
+          "sources": [
+            {
+              "title": "файл перевода MCM мода: Interface\\Translations\\SkyParkour_English.txt ($PresetKey0 Jump Key, $PresetKey1 Sprint Key, $PresetKey2 Activate Key; «Use a key from game's control map»)",
+              "url": null
+            },
+            {
+              "title": "строки в DLL мода: iPresetKeyIndex, bUsePresetKey, iCustomKeybind, $PresetKey0…$PresetKey2",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Faster Objects",
+      "match": {
+        "path": "SKSE\\Plugins\\SkyrimPrecombines.ini",
+        "dll": "SKSE\\Plugins\\SkyrimPrecombines.dll"
+      },
+      "format": "ini",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "precombines",
+          "title": "Объединённые меши: вкл / выкл (разработчик)",
+          "value": {
+            "section": "Developer",
+            "key": "toggle_key",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ],
+            "default": "68"
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "Developer",
+            "key": "bDeveloperShortcuts",
+            "equals": "1"
+          },
+          "note": "Клавиши разработчика: только в игре и не при зажатых Ctrl, Alt или Shift; переключённое не сохраняется. По умолчанию F10.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "hiz",
+          "title": "Отсечение Hi-Z: вкл / выкл (разработчик)",
+          "value": {
+            "section": "Developer",
+            "key": "hiz_toggle_key",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ],
+            "default": "66"
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "Developer",
+            "key": "bDeveloperShortcuts",
+            "equals": "1"
+          },
+          "note": "Клавиши разработчика: только в игре и не при зажатых Ctrl, Alt или Shift; переключённое не сохраняется. По умолчанию F8, только не в VR.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "hiz-objects",
+          "title": "Проверки Hi-Z по объектам: вкл / выкл (разработчик)",
+          "value": {
+            "section": "Developer",
+            "key": "hiz_geometry_toggle_key",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ],
+            "default": "65"
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "Developer",
+            "key": "bDeveloperShortcuts",
+            "equals": "1"
+          },
+          "note": "Клавиши разработчика: только в игре и не при зажатых Ctrl, Alt или Shift; переключённое не сохраняется. По умолчанию F7, только не в VR.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "box-test",
+          "title": "Проверка видимости на видеокарте: вкл / выкл (разработчик)",
+          "value": {
+            "section": "Developer",
+            "key": "box_occlusion_toggle_key",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ],
+            "default": "64"
+          },
+          "unbound": [
+            "0"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "Developer",
+            "key": "bDeveloperShortcuts",
+            "equals": "1"
+          },
+          "note": "Клавиши разработчика: только в игре и не при зажатых Ctrl, Alt или Shift; переключённое не сохраняется. По умолчанию F6, только не в VR.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "SmoothCam",
+      "match": {
+        "path": "SKSE\\Plugins\\SmoothCam.json",
+        "dll": "SKSE\\Plugins\\SmoothCam.dll"
+      },
+      "format": "json",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "shoulder-swap",
+          "title": "Сменить плечо камеры",
+          "value": {
+            "section": null,
+            "key": "shoulderSwapKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Клавиши SmoothCam меняются в MCM мода; -1 (любое отрицательное) — клавиша не назначена.",
+          "sources": [
+            {
+              "title": "исходный код SmoothCam: клавиши сравниваются с кодом SKSE (клавиатура DIK, мышь +0x100, геймпад GamepadMaskToKeycode), только значения ≥ 0, только не в меню и только в момент нажатия",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/source/thirdperson.cpp"
+            },
+            {
+              "title": "исходный код SmoothCam: по умолчанию все пять клавиш = -1",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/include/config.h"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "offset-group",
+          "title": "Своя группа смещений камеры: вкл / выкл",
+          "value": {
+            "section": null,
+            "key": "toggleUserDefinedOffsetGroupKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Клавиши SmoothCam меняются в MCM мода; -1 (любое отрицательное) — клавиша не назначена.",
+          "sources": [
+            {
+              "title": "исходный код SmoothCam: клавиши сравниваются с кодом SKSE (клавиатура DIK, мышь +0x100, геймпад GamepadMaskToKeycode), только значения ≥ 0, только не в меню и только в момент нажатия",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/source/thirdperson.cpp"
+            },
+            {
+              "title": "исходный код SmoothCam: по умолчанию все пять клавиш = -1",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/include/config.h"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "z-offset",
+          "title": "Смещение камеры по высоте: вкл / выкл",
+          "value": {
+            "section": null,
+            "key": "applyZOffsetKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Клавиши SmoothCam меняются в MCM мода; -1 (любое отрицательное) — клавиша не назначена.",
+          "sources": [
+            {
+              "title": "исходный код SmoothCam: клавиши сравниваются с кодом SKSE (клавиатура DIK, мышь +0x100, геймпад GamepadMaskToKeycode), только значения ≥ 0, только не в меню и только в момент нажатия",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/source/thirdperson.cpp"
+            },
+            {
+              "title": "исходный код SmoothCam: по умолчанию все пять клавиш = -1",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/include/config.h"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "mod-toggle",
+          "title": "SmoothCam: вкл / выкл",
+          "value": {
+            "section": null,
+            "key": "modToggleKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Клавиши SmoothCam меняются в MCM мода; -1 (любое отрицательное) — клавиша не назначена.",
+          "sources": [
+            {
+              "title": "исходный код SmoothCam: клавиши сравниваются с кодом SKSE (клавиатура DIK, мышь +0x100, геймпад GamepadMaskToKeycode), только значения ≥ 0, только не в меню и только в момент нажатия",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/source/camera.cpp"
+            },
+            {
+              "title": "исходный код SmoothCam: по умолчанию все пять клавиш = -1",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/include/config.h"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "next-preset",
+          "title": "Следующий пресет камеры",
+          "value": {
+            "section": null,
+            "key": "nextPresetKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Клавиши SmoothCam меняются в MCM мода; -1 (любое отрицательное) — клавиша не назначена.",
+          "sources": [
+            {
+              "title": "исходный код SmoothCam: клавиши сравниваются с кодом SKSE (клавиатура DIK, мышь +0x100, геймпад GamepadMaskToKeycode), только значения ≥ 0, только не в меню и только в момент нажатия",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/source/camera.cpp"
+            },
+            {
+              "title": "исходный код SmoothCam: по умолчанию все пять клавиш = -1",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam/blob/master/SmoothCam/include/config.h"
+            },
+            {
+              "title": "README SmoothCam: клавишу следующего пресета нужно задать в каждом пресете",
+              "url": "https://github.com/mwilsnd/SkyrimSE-SmoothCam"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Penetration Physics (accurate-penetration)",
+      "match": {
+        "path": "SKSE\\Plugins\\accurate-penetration.toml",
+        "dll": "SKSE\\Plugins\\AccuratePenetration.dll"
+      },
+      "format": "toml",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "pause",
+          "title": "Приостановить мод",
+          "value": {
+            "section": "Hotkeys",
+            "key": "Pause",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "shift": {
+              "section": "Hotkeys",
+              "key": "HotkeyWhileHoldingShiftOnly",
+              "codes": "flag"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "console"
+          ],
+          "enabledBy": null,
+          "contextsBy": {
+            "section": "Hotkeys",
+            "key": "ConsoleOnly",
+            "equals": "true",
+            "then": [
+              "console"
+            ],
+            "else": [
+              "unknown"
+            ]
+          },
+          "note": "При HotkeyWhileHoldingShiftOnly = true клавиша работает только с зажатым Shift. При ConsoleOnly = true — только при открытой консоли.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "таблица кодов, на которую ссылается файл мода",
+              "url": "https://www.nexusmods.com/skyrimspecialedition/articles/7704"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "reload",
+          "title": "Перечитать настройки мода",
+          "value": {
+            "section": "Hotkeys",
+            "key": "Reload",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "shift": {
+              "section": "Hotkeys",
+              "key": "HotkeyWhileHoldingShiftOnly",
+              "codes": "flag"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "console"
+          ],
+          "enabledBy": null,
+          "contextsBy": {
+            "section": "Hotkeys",
+            "key": "ConsoleOnly",
+            "equals": "true",
+            "then": [
+              "console"
+            ],
+            "else": [
+              "unknown"
+            ]
+          },
+          "note": "При HotkeyWhileHoldingShiftOnly = true клавиша работает только с зажатым Shift. При ConsoleOnly = true — только при открытой консоли.",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "таблица кодов, на которую ссылается файл мода",
+              "url": "https://www.nexusmods.com/skyrimspecialedition/articles/7704"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "select-actor",
+          "title": "Выбрать персонажа для настройки",
+          "value": {
+            "section": "Hotkeys",
+            "key": "SelectActor",
+            "codes": "dik",
+            "devices": [
+              "keyboard"
+            ]
+          },
+          "modifiers": {
+            "shift": {
+              "section": "Hotkeys",
+              "key": "HotkeyWhileHoldingShiftOnly",
+              "codes": "flag"
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "При HotkeyWhileHoldingShiftOnly = true клавиша работает только с зажатым Shift. ConsoleOnly на эту клавишу не действует (по описанию мода — только на Pause и Reload).",
+          "sources": [
+            {
+              "title": "комментарии в файле мода",
+              "url": null
+            },
+            {
+              "title": "таблица кодов, на которую ссылается файл мода",
+              "url": "https://www.nexusmods.com/skyrimspecialedition/articles/7704"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "PhotoMode",
+      "match": {
+        "path": "MCM\\Config\\PhotoMode\\config.json",
+        "dll": "SKSE\\Plugins\\po3_PhotoMode.dll",
+        "settings": "MCM\\Settings\\PhotoMode.ini"
+      },
+      "format": "mcm-helper",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "open",
+          "title": "Открыть фоторежим",
+          "value": {
+            "section": "Controls",
+            "key": "iOpenPhotoModeKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "Controls",
+              "key": "iOpenPhotoModeKeyModifier",
+              "codes": "skse",
+              "unbound": [
+                "-1"
+              ]
+            }
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "note": "Фоторежим открывается и из меню паузы (bOpenFromPauseMenu).",
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "open-modifier",
+          "title": "Модификатор открытия фоторежима",
+          "value": {
+            "section": "Controls",
+            "key": "iOpenPhotoModeKeyModifier",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "modifier",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "next-tab",
+          "title": "Фоторежим: следующая вкладка",
+          "value": {
+            "section": "Controls",
+            "key": "iNextTabKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "prev-tab",
+          "title": "Фоторежим: предыдущая вкладка",
+          "value": {
+            "section": "Controls",
+            "key": "iPreviousTabKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "take-photo",
+          "title": "Сделать снимок",
+          "value": {
+            "section": "Controls",
+            "key": "iTakePhotoKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-menus",
+          "title": "Фоторежим: скрыть / показать меню",
+          "value": {
+            "section": "Controls",
+            "key": "iToggleMenusKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "freeze-time",
+          "title": "Фоторежим: остановить время",
+          "value": {
+            "section": "Controls",
+            "key": "iFreezeTimeKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "reset",
+          "title": "Фоторежим: сброс",
+          "value": {
+            "section": "Controls",
+            "key": "iResetKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "pan-camera",
+          "title": "Вращать камеру мышью (держать)",
+          "value": {
+            "section": "Controls",
+            "key": "iPanCameraKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "hold",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "open-pad",
+          "title": "Открыть фоторежим",
+          "value": {
+            "section": "Controls",
+            "key": "iOpenPhotoModeGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "Controls",
+              "key": "iOpenPhotoModeGamePadModifier",
+              "codes": "skse",
+              "unbound": [
+                "-1"
+              ]
+            }
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "open-modifier-pad",
+          "title": "Модификатор открытия фоторежима",
+          "value": {
+            "section": "Controls",
+            "key": "iOpenPhotoModeGamePadModifier",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "modifier",
+          "contexts": [
+            "unknown"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "next-tab-pad",
+          "title": "Фоторежим: следующая вкладка",
+          "value": {
+            "section": "Controls",
+            "key": "iNextTabGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "prev-tab-pad",
+          "title": "Фоторежим: предыдущая вкладка",
+          "value": {
+            "section": "Controls",
+            "key": "iPreviousTabGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "take-photo-pad",
+          "title": "Сделать снимок",
+          "value": {
+            "section": "Controls",
+            "key": "iTakePhotoGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-menus-pad",
+          "title": "Фоторежим: скрыть / показать меню",
+          "value": {
+            "section": "Controls",
+            "key": "iToggleMenusGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "freeze-time-pad",
+          "title": "Фоторежим: остановить время",
+          "value": {
+            "section": "Controls",
+            "key": "iFreezeTimeGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "reset-pad",
+          "title": "Фоторежим: сброс",
+          "value": {
+            "section": "Controls",
+            "key": "iResetGamePad",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "photo"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\PhotoMode\\config.json и Interface\\Translations\\PhotoMode_ENGLISH.txt",
+              "url": null
+            },
+            {
+              "title": "исходный код PhotoMode: коды SKSE (мышь +256, геймпад GamepadMaskToKeycode); -1 — нет клавиши; открытие — точное сочетание клавиши и модификатора",
+              "url": "https://github.com/powerof3/PhotoMode/blob/master/src/PhotoMode/Hotkeys.cpp"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "SkyUI",
+      "match": {
+        "path": "MCM\\Config\\SkyUI_SE\\config.json",
+        "dll": null,
+        "settings": "MCM\\Settings\\SkyUI_SE.ini"
+      },
+      "format": "mcm-helper",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "search",
+          "title": "Поиск в списке предметов",
+          "value": {
+            "section": "Controls",
+            "key": "iSearchKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "switch-tab",
+          "title": "Сменить вкладку списка предметов",
+          "value": {
+            "section": "Controls",
+            "key": "iSwitchTabKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "equip-mode",
+          "title": "Режим экипировки в списке предметов",
+          "value": {
+            "section": "Controls",
+            "key": "iEquipModeKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "switch-tab-pad",
+          "title": "Сменить вкладку списка предметов",
+          "value": {
+            "section": "Controls",
+            "key": "iSwitchTabButton",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "prev-column-pad",
+          "title": "Предыдущая колонка списка",
+          "value": {
+            "section": "Controls",
+            "key": "iPreviousColumnButton",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "next-column-pad",
+          "title": "Следующая колонка списка",
+          "value": {
+            "section": "Controls",
+            "key": "iNextColumnButton",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "sort-order-pad",
+          "title": "Порядок сортировки списка",
+          "value": {
+            "section": "Controls",
+            "key": "iSortOrderButton",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "inventory",
+            "magic"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-add",
+          "title": "Избранное: добавить в группу / убрать",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupAddKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-use",
+          "title": "Избранное: применить группу",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-icon",
+          "title": "Избранное: значок группы",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteSetIconKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-equip-state",
+          "title": "Избранное: запомнить экипировку группы",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteEquipStateKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "toggle-focus",
+          "title": "Избранное: переключить фокус",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteToggleFocusKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "favorites"
+          ],
+          "enabledBy": null,
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-1",
+          "title": "Применить группу избранного 1",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey1",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-2",
+          "title": "Применить группу избранного 2",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey2",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-3",
+          "title": "Применить группу избранного 3",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey3",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-4",
+          "title": "Применить группу избранного 4",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey4",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-5",
+          "title": "Применить группу избранного 5",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey5",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-6",
+          "title": "Применить группу избранного 6",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey6",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-7",
+          "title": "Применить группу избранного 7",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey7",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "group-8",
+          "title": "Применить группу избранного 8",
+          "value": {
+            "section": "Controls",
+            "key": "iFavoriteGroupUseHotkey8",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": null,
+          "note": "Применяет группу избранного вне меню (SkyUI проверяет, что меню не открыто).",
+          "sources": [
+            {
+              "title": "файл MCM Helper для SkyUI: MCM\\Config\\SkyUI_SE\\config.json (разделы «Item List», «Favorites Menu», «Favorite Groups»)",
+              "url": null
+            },
+            {
+              "title": "исходный код SkyUI: клавиши групп в меню избранного (по умолчанию F, R, LAlt, T, Space) передаются в это меню; горячие клавиши групп (по умолчанию 59 F1 … 62 F4, -1 — не назначена) срабатывают только вне меню",
+              "url": "https://github.com/schlangster/skyui/blob/master/dist/Data/Scripts/Source/SKI_FavoritesManager.psc"
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    },
+    {
+      "mod": "Better Third Person Selection",
+      "match": {
+        "path": "MCM\\Config\\BetterThirdPersonSelection\\config.json",
+        "dll": "SKSE\\Plugins\\BetterThirdPersonSelection.dll",
+        "settings": "MCM\\Settings\\BetterThirdPersonSelection.ini"
+      },
+      "format": "mcm-helper",
+      "copies": [],
+      "bindings": [
+        {
+          "id": "cycle-modifier",
+          "title": "Перебор объектов: модификатор (держать)",
+          "value": {
+            "section": "General",
+            "key": "iObjectCycleModifierKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "unbound": [
+            "-1"
+          ],
+          "trigger": "modifier",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "bEnableObjectCycle",
+            "equals": "1"
+          },
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\BetterThirdPersonSelection\\config.json, settings.ini и Interface\\Translations\\BetterThirdPersonSelection_english.txt («[modifier key] + [object cycling up/down key]», «RECOMMENDED TO LEAVE ON MOUSEWHEEL»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "cycle-up",
+          "title": "Перебор объектов в зоне выбора: вверх",
+          "value": {
+            "section": "General",
+            "key": "iCycleUpKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "General",
+              "key": "iObjectCycleModifierKey",
+              "codes": "skse",
+              "unbound": [
+                "-1"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "bEnableObjectCycle",
+            "equals": "1"
+          },
+          "note": "Работает вместе с модификатором (iObjectCycleModifierKey).",
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\BetterThirdPersonSelection\\config.json, settings.ini и Interface\\Translations\\BetterThirdPersonSelection_english.txt («[modifier key] + [object cycling up/down key]», «RECOMMENDED TO LEAVE ON MOUSEWHEEL»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        },
+        {
+          "id": "cycle-down",
+          "title": "Перебор объектов в зоне выбора: вниз",
+          "value": {
+            "section": "General",
+            "key": "iCycleDownKey",
+            "codes": "skse",
+            "devices": [
+              "keyboard",
+              "mouse",
+              "gamepad"
+            ]
+          },
+          "modifiers": {
+            "key": {
+              "section": "General",
+              "key": "iObjectCycleModifierKey",
+              "codes": "skse",
+              "unbound": [
+                "-1"
+              ]
+            }
+          },
+          "unbound": [],
+          "trigger": "press",
+          "contexts": [
+            "gameplay"
+          ],
+          "enabledBy": {
+            "section": "General",
+            "key": "bEnableObjectCycle",
+            "equals": "1"
+          },
+          "note": "Работает вместе с модификатором (iObjectCycleModifierKey).",
+          "sources": [
+            {
+              "title": "файлы мода: MCM\\Config\\BetterThirdPersonSelection\\config.json, settings.ini и Interface\\Translations\\BetterThirdPersonSelection_english.txt («[modifier key] + [object cycling up/down key]», «RECOMMENDED TO LEAVE ON MOUSEWHEEL»)",
+              "url": null
+            }
+          ],
+          "checked": {
+            "by": "independent-accuracy",
+            "on": "2026-11-19"
+          }
+        }
+      ]
+    }
+  ],
+  "factCheck": {
+    "on": "2026-11-19",
+    "note": "independent-accuracy x2 against the mods' own files on the build; OAR ui and Wheeler ammo-wheel keys left unchecked (code system / file not confirmed)"
+  }
+}

@@ -1,0 +1,68 @@
+[package]
+name = "dxmod-setup"
+version.workspace = true
+description = "DXMod setup: installs, updates and removes DXMod (DoryX installer)"
+authors = ["DoryX"]
+autobins = false
+# `tauri build` (the CLI) and `cargo run` start the window, not the packer.
+default-run = "DXMod-Setup"
+edition.workspace = true
+license.workspace = true
+
+# One crate, two programs:
+# * `DXMod-Setup.exe` — the installer window (Tauri); the payload (zip of dist-release\DXMod\) is
+#   appended to this exe by `tools\package-setup.sh`;
+# * `dxmod-setup-pack.exe` — the console packer that appends the payload (used by that script).
+[lib]
+name = "dxmod_setup"
+path = "src/lib.rs"
+
+# The tests live in the library (no WebView there); the two programs have none.
+[[bin]]
+name = "DXMod-Setup"
+path = "src/app/main.rs"
+test = false
+
+[[bin]]
+name = "dxmod-setup-pack"
+path = "src/bin/pack.rs"
+test = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# The window (`src\app` only; the library has no Tauri code).
+tauri = { version = "2", features = [] }
+# The native folder picker («Выбрать папку…»).
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The payload is a zip (the same zip as the app and doryx-install).
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# SHA-256 of the payload (trailer check) and of the shortcuts we create.
+sha2 = "0.10"
+# `platform::process_image` / `find_processes`: is DXMod running from the target folder.
+doryx-core = { path = "../crates/doryx-core" }
+
+[target.'cfg(windows)'.dependencies]
+# HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\DXMod («Программы и компоненты»).
+winreg = "0.56"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+# Production build: the window comes from the embedded `app\dist-installer`, not the dev server.
+# `tools\package-setup.sh` builds with it (the Tauri CLI turns it on by itself).
+custom-protocol = ["tauri/custom-protocol"]
+
+[lints.cargo]
+# The window's crates (tauri-plugin-dialog) are used by the `DXMod-Setup` program only; the
+# library's test build does not see them.
+unused_dependencies = "allow"

@@ -1,0 +1,215 @@
+/* «Рецепты» C: the step «Проверка на Nexus» of the export; the look comes from RecipeExport.css (rex-). */
+.rck-root {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+}
+
+.rck-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rck-checked {
+  color: var(--good);
+  font-size: 12px;
+}
+
+.rck-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rck-muted {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rck-root .rck-chip {
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.rck-root .rck-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.rck-tone {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.rck-tone[data-state="ok"] {
+  color: var(--good);
+}
+
+.rck-tone[data-state="old"],
+.rck-tone[data-state="choose"] {
+  color: color-mix(in srgb, #d69a32 72%, var(--text));
+}
+
+.rck-tone[data-state="archived"],
+.rck-tone[data-state="removed"],
+.rck-tone[data-state="not-found"],
+.rck-tone[data-state="page-gone"] {
+  color: var(--danger);
+}
+
+.rck-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rck-state {
+  gap: 6px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rck-spin {
+  flex: 0 0 auto;
+  animation: rck-spin 1s linear infinite;
+}
+
+.rck-left-out > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.rck-left-out__mod {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rck-root .rck-left-out .rex-text-button,
+.rck-root .rck-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.rck-row {
+  min-width: 0;
+}
+
+.rck-root .rck-row .rex-mod-row__main {
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 260px);
+}
+
+.rck-row__content {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rck-row__title,
+.rck-row__line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.rck-root .rck-row .rex-mod-row__name {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.rck-page {
+  font-size: 12px;
+}
+
+.rck-page svg {
+  flex: 0 0 auto;
+}
+
+.rck-file-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rck-how {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rck-how[data-how="version"] {
+  border-color: color-mix(in srgb, #d69a32 42%, var(--line));
+  color: color-mix(in srgb, #d69a32 72%, var(--text));
+}
+
+.rck-adult {
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rck-root .rck-row__decision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rck-picker {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rck-picker select {
+  width: 100%;
+  min-width: 0;
+}
+
+@keyframes rck-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .rck-root .rck-row .rex-mod-row__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rck-spin {
+    animation: none;
+  }
+}
